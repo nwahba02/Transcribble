@@ -15,10 +15,6 @@ db_connection = mysql.connector.connect(
 
 cursor = db_connection.cursor(dictionary=True)
 
-# Welcome route
-@app.route('/')
-def welcome():
-    return render_template('welcome.html')
 
 # Login route
 @app.route('/login', methods=['GET', 'POST'])

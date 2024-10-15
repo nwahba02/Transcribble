@@ -11,11 +11,8 @@
     <title>Senior Project</title>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta content="Webflow" name="generator" />
-    <link
-      href="https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/css/senior-project-219713.webflow.8518b2fb5.css"
-      rel="stylesheet"
-      type="text/css"
-    />
+    <link href="{{ url_for('static', filename='home.css') }}" rel="stylesheet" type="text/css" />
+
     <script type="text/javascript">
       !(function (o, c) {
         var n = c.documentElement,
@@ -59,8 +56,10 @@
             <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
               <ul role="list" class="nav-menu w-list-unstyled">
                 <li><a href="#" class="nav-link">Home</a></li>
-                <li><a href="#" class="nav-link">Explore Stories</a></li>
-                <li><a href="#" class="nav-link">Write a Story</a></li>
+                <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a>
+                </li>
+                <li><a href="{{ url_for('write') }}" class="nav-link">Write a Story</a>
+                </li>
                 <li><a href="#" class="nav-link">Help</a></li>
                 <li>
                   <div
@@ -89,7 +88,7 @@
                 </li>
                 <li class="mobile-margin-top-10">
                   <div class="nav-button-wrapper">
-                    <a href="#" class="button-primary w-button">Log in</a>
+                    <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
                   </div>
                 </li>
               </ul>
@@ -111,7 +110,7 @@
               to get started, or challenge yourself with AI-generated prompts
               featuring three random words.
             </p>
-            <a href="#" class="button-primary-4 w-button">Start writing...</a>
+            <a href="{{ url_for('write') }}" class="button-primary-4 w-button">Start writing...</a>
           </div>
         </div>
       </section>

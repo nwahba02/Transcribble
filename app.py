@@ -15,10 +15,11 @@ db_connection = mysql.connector.connect(
 )
 cursor = db_connection.cursor(dictionary=True)
 '''
+
 # Default route
 @app.route('/')
 def default():
-    return redirect(url_for('login'))  # Redirect to the login page
+    return redirect(url_for('home')) # Redirect to the homepage route
 
 # Login route
 @app.route('/login')
@@ -31,9 +32,9 @@ def register():
     return render_template('register.html')
 
 # Homepage route 
-@app.route('/homepage')
-def homepage():
-    return render_template('homepage.html')
+@app.route('/home')
+def home():
+    return render_template('home.html')
 
 # Write a Story route 
 @app.route('/write')

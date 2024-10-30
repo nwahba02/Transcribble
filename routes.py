@@ -51,23 +51,39 @@ def home():
     return render_template('home.html')
 
 # Write a Story route
-@app.route('/write')
-def write():
-    return render_template('write.html')
+@app.route('/step1')
+def step1():
+    return render_template('step1.html')
+
+@app.route('/step2')
+def step2():
+    return render_template('step2.html')
+
+@app.route('/step3')
+def step3():
+    return render_template('step3.html')
 
 # Read a Story route
 @app.route('/read')
 def read():
     return render_template('read.html')
 
+# Read a Story route
+@app.route('/settings')
+def settings():
+    return render_template('settings.html')
+
 # Story Dashboard route
 @app.route('/dashboard')
 def dashboard():
-    if 'user_id' not in session:
-        return redirect(url_for('login'))
     return render_template('dashboard.html')
 
 # User Profile route
-@app.route('/user')
-def user():
-    return render_template('user.html')
+@app.route('/UserDraft')
+def UserDraft():
+    return render_template('UserDraft.html')
+
+# User Profile route
+@app.route('/UserProfile')
+def UserProfile():
+    return render_template('UserProfile.html')

@@ -79,50 +79,46 @@
                 loading="lazy"
                 alt=""
             /></a>
-            <nav role="navigation" class="nav-menu-wrapper-3 w-nav-menu">
-              <ul role="list" class="nav-menu-2 w-list-unstyled">
-                <li><a href="#" class="nav-link-4">My Profile</a></li>
-                <li>
-                  <a href="#" target="_blank" class="button-2 w-button"
-                    >Drafts</a
-                  ><a href="#" class="button-3 w-button">Create!</a
-                  ><a href="#" target="_blank" class="button w-button"
-                    >Archives</a
-                  >
-                </li>
-                <li><a href="#" class="nav-link-4">Following</a></li>
-                <li>
-                  <div
-                    data-hover="false"
-                    data-delay="0"
-                    class="nav-dropdown-4 w-dropdown"
-                  >
-                    <div class="nav-dropdown-toggle-4 w-dropdown-toggle">
-                      <div
-                        class="nav-dropdown-icon-4 w-icon-dropdown-toggle"
-                      ></div>
-                      <div>Settings</div>
-                    </div>
-                    <nav
-                      class="nav-dropdown-list-4 shadow-three mobile-shadow-hide w-dropdown-list"
-                    >
-                      <a href="#" class="nav-dropdown-link-4 w-dropdown-link"
-                        >Resource Link 1</a
-                      ><a href="#" class="nav-dropdown-link-4 w-dropdown-link"
-                        >Resource Link 2</a
-                      ><a href="#" class="nav-dropdown-link-4 w-dropdown-link"
-                        >Resource Link 3</a
-                      >
-                    </nav>
-                  </div>
-                </li>
-                <li class="mobile-margin-top-13">
-                  <div class="nav-button-wrapper-2">
-                    <a href="#" class="button-primary-5 w-button">Logout</a>
-                  </div>
-                </li>
+            <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
+              <ul role="list" class="nav-menu w-list-unstyled">
+                  <li>
+                      <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                  </li>
+                  <li>
+                      <a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a>
+                  </li>
+                  <li>
+                      <a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a>
+                  </li>
+                  <li>
+                      <a href="#" class="nav-link">Help</a>
+                  </li>
+                  <li>
+                      <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
+                          <div class="nav-dropdown-toggle w-dropdown-toggle">
+                              <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                              <div class="text-block">Account</div>
+                          </div>
+                          <nav
+            class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list"
+          >
+            <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link"
+              >Account Settings</a
+            ><a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link"
+              >My Drafts</a
+            ><a href="#" class="nav-dropdown-link w-dropdown-link"
+              >Log out</a
+            >
+          </nav>
+                      </div>
+                  </li>
+                  <li class="mobile-margin-top-10">
+                      <div class="nav-button-wrapper">
+                          <a href="{{ url_for('login') }}" class="button-primary w-button">Log In</a>
+                      </div>
+                  </li>
               </ul>
-            </nav>
+          </nav>
             <div class="menu-button-4 w-nav-button">
               <div class="w-icon-nav-menu"></div>
             </div>

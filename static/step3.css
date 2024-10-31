@@ -200,8 +200,10 @@ html {
   }
   
   .w-icon-arrow-down:before, .w-icon-dropdown-toggle:before {
-    content: "î˜ƒ";
-  }
+    content: "▼"; /* Direct down arrow character */
+    font-size: 12px; /* Adjust size as needed */
+    margin-left: 5px; /* Optional spacing */
+ }
   
   .w-icon-file-upload-remove:before {
     content: "î¤€";

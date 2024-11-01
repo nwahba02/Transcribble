@@ -2,6 +2,7 @@ html {
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
     font-family: sans-serif;
+    overflow-y: scroll; /* Forces scrollbar to appear on all pages */
   }
   
   body {

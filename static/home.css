@@ -2190,7 +2190,7 @@ html {
     color: #fff;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background-color: #1a1b1f;
+    background-color: #7a1ea1;
     padding: 12px 25px;
     font-size: 12px;
     line-height: 20px;
@@ -2209,7 +2209,7 @@ html {
   .team-slider {
     background-color: #f5f7fa;
     border-bottom: 1px solid #e4ebf3;
-    padding: 80px 30px;
+    padding: 30px 30px;
     position: relative;
   }
   
@@ -2218,6 +2218,7 @@ html {
     max-width: 940px;
     margin-left: auto;
     margin-right: auto;
+    padding: 100px 30px;
   }
   
   .centered-heading {
@@ -2940,6 +2941,9 @@ html {
     max-width: 940px;
     margin-left: auto;
     margin-right: auto;
+    font-family: system-ui;
+    font-size: 20px;
+    line-height: 1.5;
   }
   
   .hero-wrapper-two {
@@ -2961,11 +2965,15 @@ html {
     color: #fff;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background-color: #1a1b1f;
+    background-color: #08AEEA;
     padding: 12px 25px;
     font-size: 12px;
     line-height: 20px;
     transition: all .2s;
+    font-weight: bold;
+    font-family: system-ui;
+    border-radius: 10px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
   }
   
   .button-primary-4:hover {

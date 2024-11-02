@@ -23,15 +23,7 @@
             (n.className += t + "touch");
       })(window, document);
     </script>
-    <link
-      href="https://cdn.prod.website-files.com/img/favicon.ico"
-      rel="shortcut icon"
-      type="image/x-icon"
-    />
-    <link
-      href="https://cdn.prod.website-files.com/img/webclip.png"
-      rel="apple-touch-icon"
-    />
+    
   </head>
   <body>
     <div class="navbar-no-shadow">
@@ -39,19 +31,19 @@
           role="banner" class="navbar-no-shadow-container w-nav">
           <div class="container-regular">
               <div class="navbar-wrapper"><a href="#" class="navbar-brand w-nav-brand"><img
-                          src="https://cdn.prod.website-files.com/62434fa732124a0fb112aab4/62434fa732124a332512aaee_placeholder-1.svg"
-                          loading="lazy" alt="" /></a>
+                          src="{{ url_for('static', filename='png/small_logo.png') }}"
+                          loading="lazy" alt="" width="60" height="auto" /></a>
                   <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
                       <ul role="list" class="nav-menu w-list-unstyled">
                           <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
                           <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
                           <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
-                          <li><a href="#" class="nav-link">Help</a></li>
+                          <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
                           <li>
                               <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                   <div class="nav-dropdown-toggle w-dropdown-toggle">
                                       <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                      <div>Acount</div>
+                                      <div>Account</div>
                                   </div>
                                   <nav
                                   class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list"
@@ -80,10 +72,13 @@
       </div>
   </div>
     <section class="team-slider">
-      <section class="hero-without-image">
+
         <div class="container-5">
           <div class="hero-wrapper-two">
-            <h1>Welcome to TranScribble</h1>
+            <a href="#" class="navbar-brand w-nav-brand"><img
+              src="{{ url_for('static', filename='png/large_logo.png') }}"
+              loading="lazy" alt="" width="600" height="auto" /></a>
+            <h1></h1>
             <p class="margin-bottom-24px-2">
               Unleash your imagination by writing short stories. Choose a genre
               to get started, or challenge yourself with AI-generated prompts
@@ -92,7 +87,7 @@
             <a href="{{ url_for('step1') }}" class="button-primary-4 w-button">Start writing...</a>
           </div>
         </div>
-      </section>
+      
       <div class="container">
         <h2 class="centered-heading">Explore More Stories...</h2>
         <div
@@ -351,7 +346,7 @@
         <div class="container-2">
           <h2 class="centered-heading-2">Authors of the Month</h2>
           <p class="centered-subheading-2">
-            Authors who got the best reviews and ratings
+            Authors who've revcieved the best reviews and ratings
           </p>
           <div
             data-delay="4000"

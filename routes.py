@@ -5,7 +5,7 @@ from models import add_user, verify_user, get_user_by_email, get_user_by_usernam
 # Default route
 @app.route('/')
 def default():
-    return redirect(url_for('home'))
+    return redirect(url_for('about'))
 
 # Login route
 @app.route('/login', methods=['GET', 'POST'])
@@ -87,3 +87,8 @@ def UserDraft():
 @app.route('/UserProfile')
 def UserProfile():
     return render_template('UserProfile.html')
+
+# User Profile route
+@app.route('/about')
+def about():
+    return render_template('about.html')

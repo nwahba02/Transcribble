@@ -224,7 +224,7 @@ html {
   
   body {
     color: #333;
-    background-color: #fff;
+    background-color: #EFF3F7;
     min-height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;
@@ -2055,7 +2055,9 @@ html {
     top: 0;
     left: 0;
   }
-  
+  .navbar-no-shadow{
+    background-color: white;
+  }
   .navbar-no-shadow-container {
     z-index: 5;
     background-color: #0000;

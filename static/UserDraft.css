@@ -224,7 +224,7 @@ html {
   
   body {
     color: #333;
-    background-color: #fff;
+    background-color: #EFF3F7;
     min-height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;
@@ -2084,7 +2084,10 @@ html {
     align-items: stretch;
     display: flex;
   }
-  
+
+  .navbar-no-shadow{
+    background-color: white;
+  }
   .navbar-no-shadow-container {
     z-index: 5;
     background-color: #0000;
@@ -2242,7 +2245,7 @@ html {
   }
   
   .container {
-    background-color: #fff9f4;
+    background-color: #F0FAFF;
     border-radius: 10px;
     width: 100%;
     max-width: 940px;
@@ -2282,6 +2285,7 @@ html {
     padding-top: 24px;
     padding-bottom: 24px;
     display: grid;
+    background-color: #dcf4ff;
   }
   
   .comparison-title {
@@ -2342,7 +2346,7 @@ html {
   }
   
   .button {
-    background-color: #e6ab7e;
+    background-color: #7a1ea1;
     border-radius: 8px;
     flex: 0 auto;
     margin-top: 15px;
@@ -2352,7 +2356,7 @@ html {
   }
   
   .button-2 {
-    background-color: #e6ab7e;
+    background-color: #08AEEA;
     border-radius: 8px;
     margin-top: 15px;
     margin-left: 10px;

@@ -7,6 +7,7 @@ html {
   
   body {
     margin: 0;
+    background-color: #EFF3F7;
   }
   
   article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
@@ -224,7 +225,7 @@ html {
   
   body {
     color: #333;
-    background-color: #fff;
+    background-color: #EFF3F7;
     min-height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;
@@ -2055,7 +2056,9 @@ html {
     top: 0;
     left: 0;
   }
-  
+  .navbar-no-shadow{
+    background-color: white;
+  }
   .navbar-no-shadow-container {
     z-index: 5;
     background-color: #0000;
@@ -2308,6 +2311,7 @@ html {
     width: 100%;
     padding: 25px 5%;
     display: flex;
+    background-color: #EFF3F7;
   }
   
   .tooltip-svg {
@@ -2332,6 +2336,7 @@ html {
     font-weight: 600;
     line-height: 1;
     display: flex;
+    background-color: white;
   }
   
   .number-step.active {

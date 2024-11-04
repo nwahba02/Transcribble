@@ -7,6 +7,7 @@ html {
   
   body {
     margin: 0;
+    background-color: #EFF3F7;
   }
   
   article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
@@ -224,7 +225,7 @@ html {
   
   body {
     color: #333;
-    background-color: #fff;
+    background-color: #EFF3F7;
     min-height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;
@@ -2071,7 +2072,7 @@ html {
   
   body {
     color: #333;
-    background-color: #fff;
+    background-color: #EFF3F7;
     min-height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;
@@ -2122,6 +2123,10 @@ html {
     width: 100%;
     padding: 25px 5%;
     display: flex;
+  }
+
+  .section-big{
+    background-color: #EFF3F7;
   }
   
   .section.pad-50 {
@@ -6775,7 +6780,9 @@ html {
     left: -66.3203px;
     transform: rotate(-30deg);
   }
-  
+  .navbar-no-shadow{
+    background-color: white;
+  }
   .navbar-no-shadow-container {
     z-index: 5;
     background-color: #0000;

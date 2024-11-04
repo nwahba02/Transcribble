@@ -16,6 +16,7 @@ def login():
         user = verify_user(email, password)
         if user:
             session['user_id'] = user['id']
+            session['username'] = user['username']  # Store username in session
             flash('Login successful!', 'success')
             return redirect(url_for('home'))
         else:
@@ -92,3 +93,9 @@ def UserProfile():
 @app.route('/about')
 def about():
     return render_template('about.html')
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash("You have been logged out.", "info")
+    return redirect(url_for('home'))

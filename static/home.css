@@ -1280,6 +1280,7 @@ html {
     box-shadow: none;
   }
   
+  
   .w-slider-arrow-left, .w-slider-arrow-right {
     cursor: pointer;
     color: #fff;
@@ -1335,6 +1336,14 @@ html {
     display: block !important;
   }
   
+  .w-dropdown-list {
+    display: none;
+}
+
+ .w-dropdown-list.show {
+    display: block;
+}
+
   .w-dropdown {
     text-align: left;
     z-index: 900;
@@ -2303,7 +2312,7 @@ html {
     position: static;
     bottom: -60px;
   }
-  
+
   .team-circles {
     border-bottom: 1px solid #e4ebf3;
     padding: 80px 30px;
@@ -2368,10 +2377,11 @@ html {
   }
   
   .testimonial-slider-small {
-    background-color: #f5f7fa;
+    background-color: #EFF3F7;
     border-bottom: 1px solid #e4ebf3;
-    padding: 80px 30px;
+    padding: 20px 30px;
     position: relative;
+    margin-top: 50px;
   }
   
   .testimonial-slider {
@@ -2973,9 +2983,26 @@ html {
     font-weight: bold;
     font-family: system-ui;
     border-radius: 10px;
+    margin-top: 10px;
     box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
   }
-  
+  .button-primary-5 {
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: #08AEEA;
+    padding: 12px 25px;
+    font-size: 12px;
+    line-height: 20px;
+    transition: all .2s;
+    font-weight: bold;
+    font-family: system-ui;
+    border-radius: 10px;
+    position: relative;
+    margin-top: -50px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
+
+  }
   .button-primary-4:hover {
     color: #fff;
     background-color: #32343a;

@@ -1372,6 +1372,13 @@ html {
     bottom: 0;
     right: 0;
   }
+  .w-dropdown-list {
+    display: none;
+}
+
+ .w-dropdown-list.show {
+    display: block;
+}
   
   .w-dropdown-list {
     background: #ddd;
@@ -2072,7 +2079,7 @@ html {
   
   body {
     color: #333;
-    background-color: #EFF3F7;
+    background-color: #eff3F7;
     min-height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;

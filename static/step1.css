@@ -1378,6 +1378,13 @@ html {
     bottom: 0;
     right: 0;
   }
+  .w-dropdown-list {
+    display: none;
+}
+
+ .w-dropdown-list.show {
+    display: block;
+}
   
   .w-dropdown-list {
     background: #ddd;

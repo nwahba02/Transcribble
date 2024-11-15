@@ -2172,7 +2172,10 @@ html {
     margin-left: auto;
     margin-right: auto;
   }
-  
+  .bold-username {
+    font-weight: bold;
+}
+
   .nav-dropdown-icon {
     margin-right: 10px;
   }
@@ -2348,8 +2351,8 @@ html {
   
   .number-step.active {
     color: #fff;
-    background-color: #7a1ea1;
-    border-color: #7a1ea1;
+    background-color: #08AEEA;
+    border-color: #08AEEA;
   }
   
   .tooltip-diamond {
@@ -2377,7 +2380,7 @@ html {
     z-index: 2;
     color: #072524;
     vertical-align: baseline;
-    background-color: #fff;
+    background-color: #EFF3F7;
     border-radius: 3px;
     margin-bottom: 0;
     padding-left: 6px;
@@ -2496,7 +2499,7 @@ html {
   
   .button {
     color: #fff;
-    background-color: #7a1ea1;
+    background-color: #08AEEA;
     border-radius: 10px;
     justify-content: center;
     align-items: center;

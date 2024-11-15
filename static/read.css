@@ -2108,7 +2108,7 @@
     color: #fff;
     letter-spacing: 2px;
     text-transform: uppercase;
-    background-color: #7a1ea1;
+    background-color: #08AEEA ;
     padding: 12px 25px;
     font-size: 12px;
     line-height: 20px;
@@ -2170,7 +2170,10 @@
     margin-left: auto;
     margin-right: auto;
   }
-  
+  .bold-username {
+    font-weight: bold;
+}
+
   .nav-dropdown-icon {
     margin-right: 10px;
   }
@@ -2508,7 +2511,7 @@
   
   .button {
     color: #fff;
-    background-color: #7a1ea1;
+    background-color: #08AEEA ;
     border-radius: 10px;
     justify-content: center;
     align-items: center;
@@ -2665,7 +2668,7 @@
   }
   
   .subheader.text-brand {
-    color: #7a1ea1;
+    color: #08AEEA ;
     font-size: 23px;
     font-weight: 600;
   }
@@ -2706,6 +2709,20 @@
     align-items: flex-start;
     display: flex;
   }
+  .wrap_content-left a {
+    font-family: 'system-ui', sans-serif; /* Replace with your desired font */
+    font-size: 16px; /* Adjust size as needed */
+    color: #08AEEA; /* Optional: Change text color */
+    text-decoration: none; /* Optional: Remove underline */
+}
+
+.wrap_content-left p {
+  font-family: 'system-ui', serif; /* Replace with your desired font */
+  font-size: 18px; /* Adjust size as needed */
+  color: #333; /* Optional: Change text color */
+  line-height: 1.5; /* Optional: Adjust line spacing */
+}
+
   
   .paragraph {
     opacity: .9;

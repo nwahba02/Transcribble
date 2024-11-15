@@ -190,11 +190,13 @@ html {
   }
   
   .w-icon-slider-right:before {
-    content: "î˜€";
+    content: "⟶";
+    color:#000
   }
   
   .w-icon-slider-left:before {
-    content: "î˜";
+    content: "⟵";
+    color:#000
   }
   
   .w-icon-nav-menu:before {

@@ -2171,6 +2171,10 @@ html {
     margin-left: auto;
     margin-right: auto;
   }
+  .bold-username {
+    font-weight: bold;
+}
+
   
   .nav-dropdown-icon {
     margin-right: 10px;

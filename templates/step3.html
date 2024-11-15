@@ -10,6 +10,7 @@
     <title>TranScribble - Write A Story (3)</title>
     
     <!-- Link to External CSS for Styling -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='step3.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
@@ -41,13 +42,14 @@
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
                                         <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div>{{ session['username'] }}</div>
+                                        <div class="bold-username">{{ session['username'] }}</div>
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                        <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                        <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                    </nav>
+                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
+                                  </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -118,9 +120,9 @@
                 
                 <!-- Save Draft and Submit Story Buttons -->
                 <div class="form-row margin-bottom">
-                    <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Save Draft" onclick="goToNextStep()" />
+                    <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Save Draft" onclick="goToDrafts()" />
                 </div>
-                <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Submit Story" onclick="goToNextStep()" />
+                <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Submit Story" onclick="goToProfile()" />
             </form>
         </div>
     </div>
@@ -130,8 +132,12 @@
 
     <!-- JavaScript for Navigation -->
     <script type="text/javascript">
-        function goToNextStep() {
-            window.location.href = "{{ url_for('home') }}";
+        function goToProfile() {
+            window.location.href = "{{ url_for('UserProfile') }}";
+        }
+
+        function goToDrafts() {
+            window.location.href = "{{ url_for('UserDraft') }}";
         }
     </script>
 </body>

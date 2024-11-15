@@ -9,6 +9,7 @@
     <title>TranScribble - Write A Story (1)</title>
     
     <!-- Link to External CSS for Styling -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='step1.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
@@ -40,13 +41,14 @@
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
                                         <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div>{{ session['username'] }}</div>
+                                        <div class="bold-username">{{ session['username'] }}</div>
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                        <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                        <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                    </nav>
+                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
+                                  </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -75,7 +77,7 @@
             <div class="form-block_medium w-form">
                 
                 <!-- Step Form for Selecting Difficulty and Genre -->
-                <form id="stepForm" data-ms-form="profile" name="wf-form-signup" data-name="signup" method="get" class="form-container">
+                <form id="stepForm" action="{{ url_for('step2') }}" data-ms-form="profile" name="wf-form-signup" data-name="signup" method="get" class="form-container">
                     <div class="spacer-30"></div>
                     
                     <!-- Step Indicator -->
@@ -92,18 +94,18 @@
                     <!-- Difficulty Selection -->
                     <div class="input-wrapper">
                         <label for="field-2" class="input-label">Difficulty</label>
-                        <select id="field-2" name="field-2" data-name="Field 2" required="" data-ms-member="department" class="input w-select">
+                        <select id="field-2" name="difficulty" data-name="Field 2" required data-ms-member="department" class="input w-select">
                             <option value="">Select one...</option>
-                            <option value="First">Easy</option>
-                            <option value="Second">Medium</option>
-                            <option value="Third">Hard</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
                         </select>
                     </div>
-
+                
                     <!-- Genre Selection -->
                     <div class="input-wrapper">
                         <label for="field-3" class="input-label">Genre</label>
-                        <select id="field-3" name="field-2" data-name="Field 2" data-ms-member="department" class="input w-select">
+                        <select id="field-3" name="genre" data-name="Field 3" required data-ms-member="department" class="input w-select">
                             <option value="">Select one...</option>
                             <option value="Horror">Horror</option>
                             <option value="Romance">Romance</option>
@@ -118,18 +120,13 @@
                     </div>
                     
                     <!-- Button to Proceed to Next Step -->
-                    <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Next Step" onclick="goToNextStep()" />
+                    <input type="submit" data-wait="Please wait..." class="button in-form w-button" value="Next Step">
                 </form>
+                
             </div>
         </div>
     </section>
 
-    <!-- JavaScript for Step Navigation -->
-    <script type="text/javascript">
-        function goToNextStep() {
-            window.location.href = "{{ url_for('step2') }}";
-        }
-    </script>
    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
 </body>
 

@@ -10,6 +10,7 @@
     <title>TranScribble - Write A Story (2)</title>
     
     <!-- Link to External CSS for Styling -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='step2.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
@@ -41,13 +42,14 @@
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
                                         <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div>{{ session['username'] }}</div>
+                                        <div class="bold-username">{{ session['username'] }}</div>
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                        <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                        <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                    </nav>
+                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
+                                  </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -74,7 +76,7 @@
     <section>
         <div class="section">
             <div class="form-block_medium w-form">
-                    
+                <form action="{{ url_for('step3') }}" method="get">
                     <div class="spacer-30"></div>
                     
                     <!-- Step Indicator -->
@@ -91,20 +93,22 @@
                     <!-- Title Input -->
                     <div class="input-wrapper">
                         <label for="Text-2" class="input-label">Title</label>
-                        <input class="input w-input" maxlength="256" name="Text-2" data-name="Text 2"
-                            placeholder="Example Text" type="text" id="Text-2" data-ms-member="title" required="" />
+                        <input class="input w-input" maxlength="256" name="title" data-name="Title"
+                            placeholder="Example Text" type="text" id="Text-2" data-ms-member="title" required />
                     </div>
-
+                
                     <!-- Description Text Area -->
                     <div class="input-wrapper">
                         <label for="field-3" class="input-label_rte">Description</label>
-                        <textarea class="input w-input" maxlength="5000" name="field-3" data-name="field"
-                            placeholder="Example Text" id="field-3" data-ms-member="description"></textarea>
+                        <textarea class="input w-input" maxlength="5000" name="description" data-name="Description"
+                            placeholder="Example Text" id="field-3" data-ms-member="description" required></textarea>
                     </div>
-
+                
                     <!-- Button to Proceed to Next Step -->
-                    <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Next Step" onclick="goToNextStep()" />
+                    <input type="submit" data-wait="Please wait..." class="button in-form w-button" value="Next Step">
                 </form>
+                
+                
                 
             </div>
         </div>
@@ -112,13 +116,6 @@
 
     <!-- Scripts -->
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
-
-    <!-- JavaScript for Step Navigation -->
-    <script type="text/javascript">
-        function goToNextStep() {
-            window.location.href = "{{ url_for('step3') }}";
-        }
-    </script>
 </body>
 
 </html>

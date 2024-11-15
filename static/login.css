@@ -2218,6 +2218,9 @@ textarea.w-input, textarea.w-select {
   border-radius: 5px;
   outline: 2px solid #0050bd;
 }
+.bold-username {
+  font-weight: bold;
+}
 
 .nav-dropdown-icon {
   margin-right: 10px;

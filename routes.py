@@ -1,6 +1,17 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
 from models import add_user, verify_user, get_user_by_email, get_user_by_username
+from functools import wraps
+
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            flash("You need to log in to access this page.", "warning")
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
 
 # Default route
 @app.route('/')
@@ -53,19 +64,23 @@ def home():
 
 # Write a Story route
 @app.route('/step1')
+@login_required
 def step1():
     return render_template('step1.html')
 
 @app.route('/step2')
+@login_required
 def step2():
     return render_template('step2.html')
 
 @app.route('/step3')
+@login_required
 def step3():
     return render_template('step3.html')
 
 # Read a Story route
 @app.route('/read')
+@login_required
 def read():
     return render_template('read.html')
 
@@ -97,5 +112,4 @@ def about():
 @app.route('/logout')
 def logout():
     session.clear()
-    flash("You have been logged out.", "info")
     return redirect(url_for('home'))

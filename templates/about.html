@@ -9,6 +9,7 @@
     <title>TranScribble - About</title>
     
     <!-- Link to External CSS for Styling -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='about.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
@@ -40,13 +41,14 @@
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
                                         <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div>{{ session['username'] }}</div>
+                                        <div class="bold-username">{{ session['username'] }}</div>
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                        <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                        <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                    </nav>
+                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
+                                  </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -116,10 +118,7 @@
         </div>
     </section>
 
-    <script
-    src="{{ url_for('static', filename='scripts/transcribble.js') }}"
-    type="text/javascript"
-  ></script>
+    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
    
 </body>
 

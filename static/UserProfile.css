@@ -1191,8 +1191,6 @@ html {
   .w-slider {
     text-align: center;
     clear: both;
-    -webkit-tap-highlight-color: #0000;
-    tap-highlight-color: #0000;
     background: #ddd;
     height: 300px;
     position: relative;
@@ -3494,6 +3492,34 @@ html {
     line-height: 1.5;
   }
   
+  .combine-faq1_question {
+    position: relative;
+    padding-left: 25px; /* Space for the icon */
+    cursor: pointer;
+  }
+
+  .combine-faq1_question::before {
+    content: '+'; /* Default to plus */
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px; /* Icon size */
+    color: #333; /* Icon color */
+    transition: transform 0.2s ease;
+  }
+
+  .combine-faq1_accordion.active .combine-faq1_question::before {
+    content: '-'; /* Change to minus sign when active */
+  }
+
+  .combine-faq1_answer {
+    display: none; /* Hide by default */
+  }
+
+  .combine-faq1_accordion.active .combine-faq1_answer {
+    display: block; /* Show when active */
+  }
   .combine-faq1_answer {
     overflow: hidden;
   }
@@ -3643,19 +3669,20 @@ html {
   }
   
   .button-4 {
-    box-shadow: inset -5px 6px 9px 0 #76cae5, inset -3px 3px 3px 3px var(--untitled-ui--white);
-    outline-offset: 0px;
-    text-align: justify;
+    margin-left: 145px;
+    color: #fff;
     letter-spacing: 2px;
     text-transform: uppercase;
-    word-break: normal;
-    -webkit-text-fill-color: inherit;
-    background-color: #d582f3;
-    background-clip: border-box;
-    outline: 3px solid #f18fa1;
-    font-family: Oswald, sans-serif;
-    font-style: normal;
-    font-weight: 600;
+    background-color: #08AEEA;
+    padding: 12px 25px;
+    font-size: 12px;
+    line-height: 20px;
+    transition: all .2s;
+    font-weight: bold;
+    font-family: system-ui;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
   }
   
   @media screen and (min-width: 1440px) {

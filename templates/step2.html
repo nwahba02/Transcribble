@@ -76,7 +76,7 @@
     <section>
         <div class="section">
             <div class="form-block_medium w-form">
-                <form action="{{ url_for('step3') }}" method="get">
+                <form action="{{ url_for('step2') }}" method="get">
                     <div class="spacer-30"></div>
                     
                     <!-- Step Indicator -->
@@ -92,23 +92,26 @@
                     
                     <!-- Title Input -->
                     <div class="input-wrapper">
-                        <label for="Text-2" class="input-label">Title</label>
-                        <input class="input w-input" maxlength="256" name="title" data-name="Title"
-                            placeholder="Example Text" type="text" id="Text-2" data-ms-member="title" required />
+                        <label for="title" class="input-label">Title</label>
+                        <input class="input w-input" maxlength="256" name="title"
+                            placeholder="Example Text" type="text" id="title" required />
                     </div>
                 
                     <!-- Description Text Area -->
                     <div class="input-wrapper">
-                        <label for="field-3" class="input-label_rte">Description</label>
-                        <textarea class="input w-input" maxlength="5000" name="description" data-name="Description"
-                            placeholder="Example Text" id="field-3" data-ms-member="description" required></textarea>
+                        <label for="description" class="input-label_rte">Description</label>
+                        <textarea class="input w-input" maxlength="5000" name="description"
+                            placeholder="Example Text" id="description" required></textarea>
                     </div>
                 
                     <!-- Button to Proceed to Next Step -->
                     <input type="submit" data-wait="Please wait..." class="button in-form w-button" value="Next Step">
                 </form>
-                
-                
+                <div class="spacer-10"></div>
+                <a href="{{ url_for('step1') }}" class="button in-form w-button">Previous Step</a>
+
+
+
                 
             </div>
         </div>

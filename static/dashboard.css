@@ -6588,6 +6588,11 @@ html {
     margin-bottom: 10px;
     padding: 25px;
   }
+  .title-category-wrapper {
+    display: flex;
+    align-items: center; /* Vertically align the category and title */
+    gap: 10px; /* Adds space between the category and the title */
+  }
   
   .logo-img {
     width: 25px;
@@ -6613,13 +6618,14 @@ html {
   }
   
   .category-box {
+    display: inline-block;
     background-color: #bff1e4;
     border-radius: 5px;
     margin-top: 0;
     margin-bottom: 0;
     padding: 3px 10px;
     font-weight: 300;
-  }
+}
   
   .category-box.lm-10 {
     text-transform: capitalize;

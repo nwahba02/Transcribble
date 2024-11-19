@@ -77,10 +77,8 @@
         <div class="form-block_medium w-form">
             
             <!-- Step Form for Writing Story -->
-            <form id="wf-form-signup" name="wf-form-signup" data-name="signup" method="get" data-ms-form="profile"
-                class="form-container" data-wf-page-id="672176ff83ded93f425e30f7"
-                data-wf-element-id="548df5ee-295a-1255-d369-4d5b0ae162a9">
-                
+            <form action="{{ url_for('step3') }}" method="post" class="form-container">
+    
                 <div class="spacer-30"></div>
                 
                 <!-- Step Indicator -->
@@ -110,20 +108,21 @@
                         </div>
                     </div>
                 </div>
-
+            
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
                     <label for="field-3" class="input-label">Write your story</label>
-                    <textarea class="textarea w-input" maxlength="5000" name="field-3" data-name="field"
-                        placeholder="Start writing your story here..." id="field-3" data-ms-member="story"></textarea>
+                    <textarea class="textarea w-input" maxlength="5000" name="content" data-name="field"
+                        placeholder="Start writing your story here..." id="field-3" data-ms-member="story" required></textarea>
                 </div>
                 
                 <!-- Save Draft and Submit Story Buttons -->
                 <div class="form-row margin-bottom">
                     <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Save Draft" onclick="goToDrafts()" />
                 </div>
-                <input type="button" data-wait="Please wait..." class="button in-form w-button" value="Submit Story" onclick="goToProfile()" />
+                <button type="submit" data-wait="Please wait..." class="button in-form w-button">Submit Story</button>
             </form>
+            
         </div>
     </div>
 

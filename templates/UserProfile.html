@@ -1,392 +1,134 @@
 <!DOCTYPE html>
+<html lang="en">
 
-  <head>
-    <meta charset="utf-8" />
-    <title>TranScribble - Profile Page</title>
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='UserProfile.css') }}" rel="stylesheet" type="text/css">
+<head>
+  <meta charset="utf-8" />
+  <title>TranScribble - Profile Page</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
+  <link href="{{ url_for('static', filename='UserProfile.css') }}" rel="stylesheet" type="text/css">
+</head>
 
-  </head>
-  <body class="body">
-    <div class="navbar-no-shadow">
-      <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
-          role="banner" class="navbar-no-shadow-container w-nav">
-          <div class="container-regular">
-              <div class="navbar-wrapper">
-                  <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                      <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="" width="60" height="auto" />
-                  </a>
-                  <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
-                      <ul role="list" class="nav-menu w-list-unstyled">
-                          <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
-                          <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
-                          <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
-                          <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
-  
-                          {% if 'username' in session %}
-                          <!-- Show Account dropdown with username when logged in -->
-                          <li>
-                            <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
-                                <div class="nav-dropdown-toggle w-dropdown-toggle">
-                                    <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                    <div class="bold-username">{{ session['username'] }}</div>
-                                </div>
-                                <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                  <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                  <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
-                                  <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                  <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                              </nav>
-                            </div>
-                        </li>
-                          {% else %}
-                          <!-- Show Log in button when not logged in -->
-                          <li class="mobile-margin-top-10">
-                              <div class="nav-button-wrapper">
-                                  <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
-                              </div>
-                          </li>
-                          {% endif %}
-                      </ul>
+<body class="body">
+  <!-- Navbar Section -->
+  <div class="navbar-no-shadow">
+    <div class="navbar-no-shadow-container w-nav">
+      <div class="container-regular">
+        <div class="navbar-wrapper">
+          <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
+            <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="Logo" width="60" />
+          </a>
+          <nav class="nav-menu-wrapper w-nav-menu">
+            <ul class="nav-menu w-list-unstyled">
+              <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
+              <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
+              <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
+              <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
+
+              {% if 'username' in session %}
+              <li>
+                <div class="nav-dropdown w-dropdown">
+                  <div class="nav-dropdown-toggle w-dropdown-toggle">
+                    <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                    <div class="bold-username">{{ session['username'] }}</div>
+                  </div>
+                  <nav class="nav-dropdown-list w-dropdown-list">
+                    <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                    <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                    <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                    <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
                   </nav>
-                  <div class="menu-button w-nav-button">
-                      <div class="w-icon-nav-menu"></div>
-                  </div>
-              </div>
-          </div>
+                </div>
+              </li>
+              {% else %}
+              <li>
+                <div class="nav-button-wrapper">
+                  <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
+                </div>
+              </li>
+              {% endif %}
+            </ul>
+          </nav>
+        </div>
       </div>
+    </div>
   </div>
-    <div class="div-block-2">
-      <img
-        src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg"
-        alt=""
-        width="135"
-        class="image-4"
-      />
-      <h3 class="heading-2">user_name</h3>
-      <div class="div-block-3">
-        <a href="#" class="button-4 w-button">FOLLOW</a>
-      </div>
-      <section class="combine-section_faq1">
-        <div class="combine-padding-global">
-          <div class="combine-padding-section-medium">
-            <div class="combine-container-small">
-              <div class="combine-text-align-center">
-                <div class="combine-space-medium"></div>
-              </div>
-            </div>
-            <div class="combine-space-large"></div>
-            <div class="combine-container-medium">
-              <div class="combine-faq1_component">
-                <div
-                  id="w-node-_25dd57b4-22a1-8b89-6dac-a5509d44590f-4d87f94c"
-                  class="combine-faq1_accordion"
-                >
-                  <div class="combine-faq1_question">
-                    <div class="combine-faq1_expander">
-                      <div class="combine-icon_color4">
-                        <div class="combine-icon_small w-embed">
-                          <svg
-                            width="currentWidth"
-                            height="currentHeight"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g clip-path="url(#clip0_677_666)">
-                              <path
-                                d="M8 1.77777V14.2222"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                              <path
-                                d="M1.77783 8H14.2223"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_677_666">
-                                <rect
-                                  width="16"
-                                  height="16"
-                                  fill="currentColor"
-                                />
-                              </clipPath>
-                            </defs>
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="combine-faq1_title">About Me</div>
-                  </div>
-                  <div class="combine-faq1_answer">
-                    <p class="combine-text-size-regular">
-                     hi
-                    </p>
-                    <div class="combine-space-medium"></div>
-                  </div>
+
+  <!-- Profile Section -->
+  <div class="div-block-2">
+    <h3 class="heading-2">username</h3>
+    <a href="#" class="button-4 w-button">FOLLOW</a>
+  </div>
+
+  <!-- FAQ Section -->
+  <section class="combine-section_faq1">
+    <div class="combine-container-medium">
+      <div class="combine-faq1_component">
+        <!-- About Me Section -->
+        <div class="combine-faq1_accordion">
+          <div class="combine-faq1_question">
+            <div class="combine-faq1_title">About Me</div>
+          </div>
+          <div class="combine-faq1_answer">
+            <p class="combine-text-size-regular">Hi, this is your bio!</p>
+          </div>
+        </div>
+
+        <!-- Submitted Stories Section -->
+        <div class="combine-faq1_accordion">
+          <div class="combine-faq1_question">
+            <div class="combine-faq1_title">Submitted Stories</div>
+          </div>
+          <div class="combine-faq1_answer">
+            <div class="w-slider" data-autoplay="true" data-duration="500">
+              <div class="w-slider-mask">
+                <div class="w-slide">
+                  <div class="text-block-2">Story 1</div>
+                  <blockquote class="block-quote">"Brief Quote from Story 1"</blockquote>
                 </div>
-                <div
-                  id="w-node-_25dd57b4-22a1-8b89-6dac-a5509d44591a-4d87f94c"
-                  class="combine-faq1_accordion"
-                >
-                  <div class="combine-faq1_question">
-                    <div class="combine-faq1_expander">
-                      <div class="combine-icon_color4">
-                        <div class="combine-icon_small w-embed">
-                          <svg
-                            width="currentWidth"
-                            height="currentHeight"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g clip-path="url(#clip0_677_666)">
-                              <path
-                                d="M8 1.77777V14.2222"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                              <path
-                                d="M1.77783 8H14.2223"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_677_666">
-                                <rect
-                                  width="16"
-                                  height="16"
-                                  fill="currentColor"
-                                />
-                              </clipPath>
-                            </defs>
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="combine-faq1_title">Submitted Stories</div>
-                  </div>
-                  <div class="combine-faq1_answer">
-                    <div class="combine-space-medium"></div>
-                    <div
-                      data-delay="4000"
-                      data-animation="slide"
-                      class="w-slider"
-                      data-autoplay="true"
-                      data-easing="ease"
-                      data-hide-arrows="false"
-                      data-disable-swipe="false"
-                      data-autoplay-limit="0"
-                      data-nav-spacing="3"
-                      data-duration="500"
-                      data-infinite="true"
-                    >
-                      <div class="w-slider-mask">
-                        <div class="w-slide">
-                          <img
-                            src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg"
-                            alt=""
-                            id="w-node-_954e833e-8d04-2bc3-b084-7a6627a13443-4d87f94c"
-                            class="image-5"
-                          />
-                          <div class="text-block-2">Story 1</div>
-                          <div
-                            class="w-layout-blockcontainer container-6 w-container"
-                          >
-                            <blockquote class="block-quote">
-                              Brief Quote from Story<br />
-                            </blockquote>
-                          </div>
-                        </div>
-                        <div class="w-slide">
-                          <img
-                            src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg"
-                            alt=""
-                            id="w-node-_1d0e2864-d587-6d17-22bc-7298d43f187f-4d87f94c"
-                            class="image-5-copy"
-                          />
-                          <div class="text-block-2">Story 1</div>
-                          <div
-                            class="w-layout-blockcontainer container-6 w-container"
-                          >
-                            <blockquote class="block-quote">
-                              Brief Quote from Story<br />
-                            </blockquote>
-                          </div>
-                        </div>
-                        <div class="w-slide">
-                          <img
-                            src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg"
-                            alt=""
-                            id="w-node-_5e0bd56a-dbda-b13e-f90d-7b8b29381637-4d87f94c"
-                            class="image-5-copy"
-                          />
-                          <div class="text-block-2-copy">Story 1</div>
-                          <div
-                            class="w-layout-blockcontainer container-6 w-container"
-                          >
-                            <blockquote class="block-quote">
-                              Brief Quote from Story<br />
-                            </blockquote>
-                          </div>
-                        </div>
-                        <div class="w-slide">
-                          <img
-                            src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg"
-                            alt=""
-                            id="w-node-fe214299-db6b-793e-52cd-e6f28352eb72-4d87f94c"
-                            class="image-5-copy"
-                          />
-                          <div class="text-block-2-copy">Story 1</div>
-                          <div
-                            class="w-layout-blockcontainer container-6 w-container"
-                          >
-                            <blockquote class="block-quote">
-                              Brief Quote from Story<br />
-                            </blockquote>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="w-slider-arrow-left">
-                        <div class="w-icon-slider-left"></div>
-                      </div>
-                      <div class="w-slider-arrow-right">
-                        <div class="w-icon-slider-right"></div>
-                      </div>
-                      <div class="w-slider-nav w-round w-num"></div>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  id="w-node-_25dd57b4-22a1-8b89-6dac-a5509d445925-4d87f94c"
-                  class="combine-faq1_accordion"
-                >
-                  <div class="combine-faq1_question">
-                    <div class="combine-faq1_expander">
-                      <div class="combine-icon_color4">
-                        <div class="combine-icon_small w-embed">
-                          <svg
-                            width="currentWidth"
-                            height="currentHeight"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g clip-path="url(#clip0_677_666)">
-                              <path
-                                d="M8 1.77777V14.2222"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                              <path
-                                d="M1.77783 8H14.2223"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_677_666">
-                                <rect
-                                  width="16"
-                                  height="16"
-                                  fill="currentColor"
-                                />
-                              </clipPath>
-                            </defs>
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="combine-faq1_title">Point Earned</div>
-                  </div>
-                  <div class="combine-faq1_answer">
-                    <p class="combine-text-size-regular">POINTS</p>
-                    <div class="combine-space-medium"></div>
-                  </div>
-                </div>
-                <div
-                  id="w-node-_25dd57b4-22a1-8b89-6dac-a5509d445930-4d87f94c"
-                  class="combine-faq1_accordion"
-                >
-                  <div class="combine-faq1_question">
-                    <div class="combine-faq1_expander">
-                      <div class="combine-icon_color4">
-                        <div class="combine-icon_small w-embed">
-                          <svg
-                            width="currentWidth"
-                            height="currentHeight"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <g clip-path="url(#clip0_677_666)">
-                              <path
-                                d="M8 1.77777V14.2222"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                              <path
-                                d="M1.77783 8H14.2223"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                              />
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_677_666">
-                                <rect
-                                  width="16"
-                                  height="16"
-                                  fill="currentColor"
-                                />
-                              </clipPath>
-                            </defs>
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="combine-faq1_title">Followers</div>
-                  </div>
-                  <div class="combine-faq1_answer">
-                    <ol role="list" class="list-2 w-list-unstyled">
-                      <li>
-                        <p class="combine-text-size-regular">other_user</p>
-                      </li>
-                      <li>
-                        <p class="combine-text-size-regular">other_user</p>
-                      </li>
-                      <li>
-                        <p class="combine-text-size-regular">other_user</p>
-                      </li>
-                    </ol>
-                    <div class="combine-space-medium"></div>
-                  </div>
+                <div class="w-slide">
+                  <div class="text-block-2">Story 2</div>
+                  <blockquote class="block-quote">"Brief Quote from Story 2"</blockquote>
                 </div>
               </div>
+              <div class="w-slider-arrow-left">
+                <div class="w-icon-slider-left"></div>
+              </div>
+              <div class="w-slider-arrow-right">
+                <div class="w-icon-slider-right"></div>
+              </div>
+              <div class="w-slider-nav w-round"></div>
             </div>
           </div>
         </div>
-      </section>
+
+        <!-- Points Earned Section -->
+        <div class="combine-faq1_accordion">
+          <div class="combine-faq1_question">
+            <div class="combine-faq1_title">Points Earned</div>
+          </div>
+          <div class="combine-faq1_answer">
+            <p class="combine-text-size-regular">Points: 100</p>
+          </div>
+        </div>
+
+        <!-- Followers Section -->
+        <div class="combine-faq1_accordion">
+          <div class="combine-faq1_question">
+            <div class="combine-faq1_title">Followers</div>
+          </div>
+          <div class="combine-faq1_answer">
+            <ol class="list-2 w-list-unstyled">
+              <li>other_user1</li>
+              <li>other_user2</li>
+              <li>other_user3</li>
+            </ol>
+          </div>
+        </div>
+      </div>
     </div>
-    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
-    
-  </body>
+  </section>
+
+  <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
+</body>
+
 </html>

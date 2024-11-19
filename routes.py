@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-from models import add_user, verify_user, get_user_by_email, get_user_by_username
+from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story
 from functools import wraps
 
 def login_required(f):
@@ -63,20 +63,66 @@ def home():
     return render_template('home.html')
 
 # Write a Story route
-@app.route('/step1')
-@login_required
+@app.route('/step1', methods=['GET'])
 def step1():
+    genre = request.args.get('genre')
+    difficulty = request.args.get('difficulty')
+
+    if genre and difficulty:
+        session['genre'] = genre
+        session['difficulty'] = difficulty
+        return redirect(url_for('step2'))
+    
     return render_template('step1.html')
 
-@app.route('/step2')
-@login_required
-def step2():
-    return render_template('step2.html')
 
-@app.route('/step3')
-@login_required
+
+@app.route('/step2', methods=['GET'])
+def step2():
+    # Retrieve query parameters from the URL
+    title = request.args.get('title')
+    description = request.args.get('description')
+
+    if title and description:
+        session['title'] = title
+        session['description'] = description
+        return redirect(url_for('step3'))
+
+    return render_template('step2.html')  # Render step2 form if parameters are not present
+
+
+
+
+@app.route('/step3', methods=['GET', 'POST'])
 def step3():
-    return render_template('step3.html')
+    if request.method == 'POST':
+        content = request.form.get('content')  # Retrieve content from the form
+        print("hi")
+        if content:
+            save_story(
+                session['user_id'],
+                session.get('genre'),
+                session.get('difficulty'),
+                session.get('title'),
+                session.get('description'),
+                content
+            )
+            
+            # Clear session data after saving the story
+            session.pop('genre', None)
+            session.pop('difficulty', None)
+            session.pop('title', None)
+            session.pop('description', None)
+            
+            return redirect(url_for('UserProfile'))
+        
+    
+    return render_template('step3.html')  # Render the story writing form
+
+
+
+
+
 
 # Read a Story route
 @app.route('/read')
@@ -90,9 +136,10 @@ def settings():
     return render_template('settings.html')
 
 # Story Dashboard route
-@app.route('/dashboard')
+@app.route('/dashboard', methods=['GET'])
 def dashboard():
     return render_template('dashboard.html')
+
 
 # User Profile route
 @app.route('/UserDraft')

@@ -3003,6 +3003,7 @@ html {
     font-family: system-ui;
     border-radius: 10px;
     position: relative;
+    margin-left: 320px;
     margin-top: -50px;
     box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
 

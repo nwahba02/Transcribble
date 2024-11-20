@@ -112,7 +112,7 @@
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
                     <label for="field-3" class="input-label">Write your story</label>
-                    <textarea class="textarea w-input" maxlength="5000" name="content" data-name="field"
+                    <textarea class="textarea w-input" maxlength="10000" name="content" data-name="field"
                         placeholder="Start writing your story here..." id="field-3" data-ms-member="story" required></textarea>
                 </div>
                 
@@ -131,9 +131,6 @@
 
     <!-- JavaScript for Navigation -->
     <script type="text/javascript">
-        function goToProfile() {
-            window.location.href = "{{ url_for('UserProfile') }}";
-        }
 
         function goToDrafts() {
             window.location.href = "{{ url_for('UserDraft') }}";

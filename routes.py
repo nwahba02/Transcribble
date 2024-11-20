@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story
+from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story, cursor, db_connection
 from functools import wraps
 
 def login_required(f):
@@ -97,7 +97,6 @@ def step2():
 def step3():
     if request.method == 'POST':
         content = request.form.get('content')  # Retrieve content from the form
-        print("hi")
         if content:
             save_story(
                 session['user_id'],
@@ -120,25 +119,95 @@ def step3():
     return render_template('step3.html')  # Render the story writing form
 
 
-
-
-
-
 # Read a Story route
-@app.route('/read')
-@login_required
-def read():
-    return render_template('read.html')
+@app.route('/read/<int:story_id>')
+def read(story_id):
+    query = """
+        SELECT stories.id, stories.title, stories.description, stories.content, 
+               users.id AS user_id, users.username AS author_name
+        FROM stories 
+        JOIN users ON stories.user_id = users.id 
+        WHERE stories.id = %s
+    """
+    cursor.execute(query, (story_id,))
+    story = cursor.fetchone()  # Ensure you're using a DictCursor for dictionary results
 
-# Read a Story route
-@app.route('/settings')
+    if story is None:
+        return "Story not found", 404
+
+    return render_template('read.html', story=story)
+
+
+
+
+@app.route('/settings', methods=['GET', 'POST'])
 def settings():
-    return render_template('settings.html')
+    if request.method == 'POST':
+        # Get the form data
+        first_name = request.form.get('first_name')
+        last_name = request.form.get('last_name')
+        username = request.form.get('username')
+        bio = request.form.get('bio')
+        user_id = session.get('user_id')  # Assuming the user's ID is stored in the session
+
+        # Update the user's details in the database
+        query = """
+            UPDATE users 
+            SET first_name = %s, last_name = %s, username = %s, bio = %s
+            WHERE id = %s
+        """
+        cursor.execute(query, (first_name, last_name, username, bio, user_id))
+        db_connection.commit()  # Commit the transaction
+
+        # Update the session with the new username
+        session['username'] = username
+
+        # Redirect or show success message
+        return redirect(url_for('UserProfile', user_id=user_id))
+
+    # Fetch current user settings to prefill the form
+    user_id = session.get('user_id')
+    query = "SELECT first_name, last_name, username, bio FROM users WHERE id = %s"
+    cursor.execute(query, (user_id,))
+    user = cursor.fetchone()
+
+    return render_template('settings.html', user=user)
+
+
 
 # Story Dashboard route
-@app.route('/dashboard', methods=['GET'])
+
+@app.route('/dashboard')
 def dashboard():
-    return render_template('dashboard.html')
+    name_filter = request.args.get('name', '')
+    genre_filter = request.args.get('field', '')
+
+    # Query to fetch stories along with their authors' usernames and IDs
+    query = """
+        SELECT stories.id, stories.title, stories.genre, stories.description, 
+               users.id AS user_id, users.username AS author_name
+        FROM stories
+        JOIN users ON stories.user_id = users.id
+        WHERE 1=1
+    """
+    params = []
+
+    if name_filter:
+        query += " AND stories.title LIKE %s"
+        params.append(f"%{name_filter}%")
+    if genre_filter:
+        query += " AND stories.genre = %s"
+        params.append(genre_filter)
+
+    cursor.execute(query, params)
+    stories = cursor.fetchall()
+
+    return render_template('dashboard.html', stories=stories)
+
+
+
+
+
 
 
 # User Profile route
@@ -147,9 +216,59 @@ def UserDraft():
     return render_template('UserDraft.html')
 
 # User Profile route
-@app.route('/UserProfile')
-def UserProfile():
-    return render_template('UserProfile.html')
+@app.route('/user_profile')
+@app.route('/user_profile/<int:user_id>')
+def UserProfile(user_id=None):
+    if user_id is None:
+        # If no user_id is provided, show the current logged-in user's profile
+        user_id = session.get('user_id')  # Ensure user_id is stored in session after login
+        if not user_id:
+            return redirect(url_for('login'))  # Redirect to login if not authenticated
+
+    # Fetch user details including the id to pass to the template
+    user_query = """
+        SELECT id, username, bio, points_earned 
+        FROM users 
+        WHERE id = %s
+    """
+    cursor.execute(user_query, (user_id,))
+    user = cursor.fetchone()
+
+    if user is None:
+        return "User not found", 404
+
+    # Fetch user's submitted stories
+    stories_query = """
+        SELECT id, title, description 
+        FROM stories 
+        WHERE user_id = %s
+    """
+    cursor.execute(stories_query, (user_id,))
+    stories = cursor.fetchall()
+
+    return render_template('UserProfile.html', user=user, stories=stories)
+
+
+@app.route('/delete_story/<int:story_id>', methods=['POST'])
+def delete_story(story_id):
+    user_id = session.get('user_id')  # Ensure the user is logged in
+
+    # Check if the story belongs to the logged-in user
+    check_query = "SELECT * FROM stories WHERE id = %s AND user_id = %s"
+    cursor.execute(check_query, (story_id, user_id))
+    story = cursor.fetchone()
+
+    if not story:
+        return "You are not authorized to delete this story.", 403
+
+    # Delete the story
+    delete_query = "DELETE FROM stories WHERE id = %s"
+    cursor.execute(delete_query, (story_id,))
+    db_connection.commit()
+
+    return redirect(url_for('UserProfile', user_id=user_id))
+
+
 
 # User Profile route
 @app.route('/about')

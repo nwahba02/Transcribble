@@ -55,21 +55,24 @@
 
   <!-- Profile Section -->
   <div class="div-block-2">
-    <h3 class="heading-2">username</h3>
-    <a href="#" class="button-4 w-button">FOLLOW</a>
+    <h3 class="heading-2">{{ user['username'] }}</h3> <!-- Dynamic Username -->
+    <a href="#" class="button-4 w-button">FOLLOW</a> <!-- Placeholder Follow Button -->
   </div>
 
   <!-- FAQ Section -->
   <section class="combine-section_faq1">
     <div class="combine-container-medium">
       <div class="combine-faq1_component">
+
         <!-- About Me Section -->
         <div class="combine-faq1_accordion">
           <div class="combine-faq1_question">
             <div class="combine-faq1_title">About Me</div>
           </div>
           <div class="combine-faq1_answer">
-            <p class="combine-text-size-regular">Hi, this is your bio!</p>
+            <p class="combine-text-size-regular">
+              {{ user['bio'] or 'This user has not written a bio yet.' }}
+            </p>
           </div>
         </div>
 
@@ -79,27 +82,34 @@
             <div class="combine-faq1_title">Submitted Stories</div>
           </div>
           <div class="combine-faq1_answer">
-            <div class="w-slider" data-autoplay="true" data-duration="500">
-              <div class="w-slider-mask">
-                <div class="w-slide">
-                  <div class="text-block-2">Story 1</div>
-                  <blockquote class="block-quote">"Brief Quote from Story 1"</blockquote>
+            {% if stories %}
+            <ul>
+              {% for story in stories %}
+              <li>
+                <h3>{{ story['title'] }}</h3>
+                <p>{{ story['description'] }}</p>
+                <div class="button-container">
+                  <a href="{{ url_for('read', story_id=story['id']) }}" class="text-link-arrow">Read More</a>
+
+                  <!-- Show Delete Link Only for Owner -->
+                  {% if session['user_id'] == user['id'] %}
+                  <form action="{{ url_for('delete_story', story_id=story['id']) }}" method="POST"
+                    style="display:inline;">
+                    <a href="#" class="delete-link"
+                      onclick="if(confirm('Are you sure you want to delete this story?')) { this.closest('form').submit(); } return false;">Delete</a>
+                  </form>
+                  {% endif %}
                 </div>
-                <div class="w-slide">
-                  <div class="text-block-2">Story 2</div>
-                  <blockquote class="block-quote">"Brief Quote from Story 2"</blockquote>
-                </div>
-              </div>
-              <div class="w-slider-arrow-left">
-                <div class="w-icon-slider-left"></div>
-              </div>
-              <div class="w-slider-arrow-right">
-                <div class="w-icon-slider-right"></div>
-              </div>
-              <div class="w-slider-nav w-round"></div>
-            </div>
+              </li>
+
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p>No stories submitted yet.</p>
+            {% endif %}
           </div>
         </div>
+
 
         <!-- Points Earned Section -->
         <div class="combine-faq1_accordion">
@@ -107,7 +117,7 @@
             <div class="combine-faq1_title">Points Earned</div>
           </div>
           <div class="combine-faq1_answer">
-            <p class="combine-text-size-regular">Points: 100</p>
+            <p class="combine-text-size-regular">Points: {{ user['points_earned'] }}</p>
           </div>
         </div>
 
@@ -117,13 +127,18 @@
             <div class="combine-faq1_title">Followers</div>
           </div>
           <div class="combine-faq1_answer">
+            {% if followers %}
             <ol class="list-2 w-list-unstyled">
-              <li>other_user1</li>
-              <li>other_user2</li>
-              <li>other_user3</li>
+              {% for follower in followers %}
+              <li>{{ follower['username'] }}</li>
+              {% endfor %}
             </ol>
+            {% else %}
+            <p>No followers yet.</p>
+            {% endif %}
           </div>
         </div>
+
       </div>
     </div>
   </section>

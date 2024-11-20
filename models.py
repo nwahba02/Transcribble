@@ -40,9 +40,6 @@ def get_user_by_username(username):
     return cursor.fetchone()
 
 def save_story(user_id, genre, difficulty, title, description, content):
-
-    print("test")
-
     query = """
         INSERT INTO stories (user_id, genre, difficulty, title, description, content) 
         VALUES (%s, %s, %s, %s, %s, %s)

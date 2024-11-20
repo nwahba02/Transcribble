@@ -74,27 +74,26 @@
 
     <!-- Story Header Section -->
     <div class="section">
-        <div class="container">
-            <div id="w-node-_3ef7d3cc-c9c8-564b-5bb6-682f534b417f-425e30f7" class="wrap_content-left">
+        <div class="container smaller">
+            <div class="wrap_content-left">
                 <div class="spacer-10"></div>
-                <h1>Name of Story</h1>
-                <a href="{{ url_for('UserProfile') }}">Author Name</a>
+                <h1>{{ story['title'] }}</h1> <!-- Story Title -->
+                  <p><strong>Author:</strong> 
+                    <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}">{{ story['author_name'] }}</a>
+                </p>
                 <div class="spacer-10"></div>
-                <p>Description of story</p>
+                <div class="category-box">{{ story['genre'] }}</div> <!-- Story Genre -->
+                <p>{{ story['description'] }}</p> <!-- Story Description -->
             </div>
         </div>
     </div>
 
-    <!-- Prompt to Log in for Reviewing Section -->
-    <section data-ms-content="!members" class="section">
+    <section class="section">
         <div class="container">
             <div>
-                <div>
-                    <div class="subheader text-brand">Story</div>
-                    <div class="spacer-10"></div>
-                </div>
-                <p class="paragraph">Create an account or log in to leave a review.</p>
-                <div class="spacer-30"></div>
+                <div class="subheader text-brand">Story</div>
+                <div class="spacer-10"></div>
+                <p class="paragraph">{{ story['content'] }}</p> <!-- Full Story Content -->
             </div>
         </div>
     </section>

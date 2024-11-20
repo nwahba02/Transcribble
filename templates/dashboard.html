@@ -133,29 +133,36 @@
                 <!-- Shows When A Story Is Found-->
                 <div class="spacer-20"></div>
                 <div class="w-dyn-list">
-                  <div role="list" class="w-dyn-items">
-                    <div role="listitem" class="w-dyn-item">
-                      <div class="company-profile">
-                        <div class="title-category-wrapper">
-                          <h3 class="h3">Story Title</h3>
-                          <div class="category-box">Horror</div>
+                    {% if stories %}
+                    <div role="list" class="w-dyn-items">
+                        {% for story in stories %}
+                        <div class="company-profile">
+                            <div class="title-category-wrapper">
+                                <h3 class="h3">{{ story['title'] }}</h3> <!-- Title -->
+                                <div class="category-box">{{ story['genre'] }}</div> <!-- Genre -->
+                            </div>
+                            <p class="paragraph">{{ story['description'] }}</p> <!-- Description -->
+                            
+                            <!-- Clickable Author Name -->
+                            <p class="author-name">
+                                By: <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}">{{ story['author_name'] }}</a>
+                            </p>
+                
+                            <div class="spacer-20"></div>
+                            <a href="{{ url_for('read', story_id=story['id']) }}" class="link _16px">Read Story</a>
                         </div>
-                        <p class="paragraph">This is a brief description of the story.</p>
-                        <div class="spacer-20"></div>
-                        <a href="{{ url_for('read') }}" class="link _16px">Read Story</a>
-                      </div>
+                        {% endfor %}
                     </div>
-                  </div>
+                    {% else %}
+                    <div class="spacer-20"></div>
+                    <div class="w-dyn-list">
+                        <div class="w-dyn-empty">
+                            <div>No items found.</div>
+                        </div>
+                    </div>
+                    {% endif %}
                 </div>
                 
-                
-                <!-- Shows When No Results are found-->
-                <div class="spacer-20"></div>
-                <div class="w-dyn-list">
-                    <div class="w-dyn-empty">
-                        <div>No items found.</div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

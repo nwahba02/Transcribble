@@ -87,9 +87,7 @@
                 
                 <!-- Profile Form for Editing Account Information -->
                 <div class="form-block w-form">
-                    <form id="wf-form-signup" name="wf-form-signup" data-name="signup" method="get"
-                        data-ms-form="profile" class="profile-container" data-wf-page-id="672176ff83ded93f425e30f7"
-                        data-wf-element-id="1d3f8f3c-4719-5ae7-7fa0-24ff386a39f2">
+                    <form id="wf-form-signup" name="wf-form-signup" method="POST" action="{{ url_for('settings') }}" class="profile-container">
                         
                         <!-- General Info Section -->
                         <h1 class="h1-small">General Info</h1>
@@ -101,23 +99,24 @@
                         <div class="form-row">
                             <div class="input-wrapper mr-15">
                                 <label for="First-Name" class="input-label">First Name</label>
-                                <input class="input w-input" maxlength="256" name="First-Name-4"
-                                    data-name="First Name 4" placeholder="" type="text" id="First-Name-4"
-                                    data-ms-member="first-name" required="" />
+                                <input class="input w-input" maxlength="256" name="first_name" 
+                                    value="{{ user['first_name'] }}" placeholder="First Name" 
+                                    type="text" id="First-Name" required />
                             </div>
                             <div class="input-wrapper">
                                 <label for="Last-Name" class="input-label">Last Name</label>
-                                <input class="input w-input" maxlength="256" name="Last-Name-4"
-                                    data-name="Last Name 4" placeholder="" type="text" id="Last-Name-4"
-                                    data-ms-member="last-name" required="" />
+                                <input class="input w-input" maxlength="256" name="last_name" 
+                                    value="{{ user['last_name'] }}" placeholder="Last Name" 
+                                    type="text" id="Last-Name" required />
                             </div>
                         </div>
 
                         <!-- Username Field -->
                         <div class="input-wrapper">
-                            <label for="Phone" class="input-label">Username</label>
-                            <input class="input w-input" maxlength="256" name="Phone-2" data-name="Phone 2" placeholder=""
-                                type="text" id="Phone-2" data-ms-member="phone" required="" />
+                            <label for="Username" class="input-label">Username</label>
+                            <input class="input w-input" maxlength="256" name="username" 
+                                value="{{ user['username'] }}" placeholder="Username" 
+                                type="text" id="Username" required />
                         </div>
 
                         <div class="spacer-20"></div>
@@ -130,8 +129,8 @@
                             </div>
                             <div class="input-wrapper">
                                 <label for="Bio" class="input-label">About Me</label>
-                                <textarea class="input w-input" maxlength="5000" name="Bio-2" data-name="Bio 2"
-                                    placeholder="" data-ms-member="bio"></textarea>
+                                <textarea class="input w-input" maxlength="5000" name="bio" 
+                                    placeholder="Tell us about yourself..." id="Bio">{{ user['bio'] }}</textarea>
                                 <div class="input-note">Brief description about yourself.</div>
                             </div>
                         </div>

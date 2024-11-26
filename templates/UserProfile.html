@@ -66,11 +66,27 @@
   </div>
 
 
-  <!-- Profile Section -->
   <div class="div-block-2">
     <h3 class="heading-2">{{ user['username'] }}</h3> <!-- Dynamic Username -->
-    <a href="#" class="button-4 w-button">FOLLOW</a> <!-- Placeholder Follow Button -->
+  
+    <!-- Display Follow/Unfollow button based on follow status -->
+    {% if user['id'] != current_user_id %}
+      {% if is_following %}
+        <!-- Show Followed button -->
+        <form action="{{ url_for('unfollow_user', followed_id=user['id']) }}" method="POST">
+          <button type="submit" class="button-4 w-button">FOLLOWED</button>
+        </form>
+      {% else %}
+        <!-- Show Follow button -->
+        <form action="{{ url_for('follow_user', followed_id=user['id']) }}" method="POST">
+          <button type="submit" class="button-4 w-button">FOLLOW</button>
+        </form>
+      {% endif %}
+    {% endif %}
   </div>
+  
+
+
 
   <!-- FAQ Section -->
   <section class="combine-section_faq1">
@@ -134,23 +150,24 @@
           </div>
         </div>
 
-        <!-- Followers Section -->
-        <div class="combine-faq1_accordion">
-          <div class="combine-faq1_question">
-            <div class="combine-faq1_title">Followers</div>
-          </div>
-          <div class="combine-faq1_answer">
-            {% if followers %}
-            <ol class="list-2 w-list-unstyled">
-              {% for follower in followers %}
-              <li>{{ follower['username'] }}</li>
-              {% endfor %}
-            </ol>
-            {% else %}
-            <p>No followers yet.</p>
-            {% endif %}
-          </div>
-        </div>
+       <!-- Followers Section -->
+<div class="combine-faq1_accordion">
+  <div class="combine-faq1_question">
+    <div class="combine-faq1_title">Followers</div>
+  </div>
+  <div class="combine-faq1_answer">
+    {% if followers %}
+    <ol class="list-2 w-list-unstyled">
+      {% for follower in followers %}
+      <li>{{ follower['username'] }}</li> <!-- Display follower's username -->
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p>No followers yet.</p>
+    {% endif %}
+  </div>
+</div>
+
 
       </div>
     </div>

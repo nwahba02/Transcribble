@@ -288,6 +288,9 @@ def UserProfile(user_id=None):
         if not user_id:
             return redirect(url_for('login'))  # Redirect to login if not authenticated
 
+    # Get the currently logged-in user's ID from the session
+    current_user_id = session.get('user_id')
+
     # Fetch user details including the id to pass to the template
     user_query = """
         SELECT id, username, bio, points_earned 
@@ -309,7 +312,73 @@ def UserProfile(user_id=None):
     cursor.execute(stories_query, (user_id,))
     stories = cursor.fetchall()
 
-    return render_template('UserProfile.html', user=user, stories=stories)
+    # Fetch the followers of the user
+    followers_query = """
+        SELECT users.id, users.username 
+        FROM followers
+        JOIN users ON followers.follower_id = users.id
+        WHERE followers.followed_id = %s
+    """
+    cursor.execute(followers_query, (user_id,))
+    followers = cursor.fetchall()
+
+    # Check if the current user is following this profile user
+    follow_status_query = """
+        SELECT 1 FROM followers 
+        WHERE follower_id = %s AND followed_id = %s
+    """
+    cursor.execute(follow_status_query, (current_user_id, user_id))
+    is_following = cursor.fetchone() is not None
+
+    return render_template(
+        'UserProfile.html',
+        user=user,
+        stories=stories,
+        followers=followers,           # Pass followers data to the template
+        current_user_id=current_user_id,
+        is_following=is_following
+    )
+
+
+
+@app.route('/follow/<int:followed_id>', methods=['POST'])
+def follow_user(followed_id):
+    follower_id = session.get('user_id')
+    if not follower_id:
+        return redirect(url_for('login'))  # Ensure user is logged in
+
+    # Check if the user is already followed
+    follow_check_query = """
+        SELECT 1 FROM followers WHERE follower_id = %s AND followed_id = %s
+    """
+    cursor.execute(follow_check_query, (follower_id, followed_id))
+    already_followed = cursor.fetchone()
+
+    if not already_followed:
+        # Add follow record to the database
+        follow_query = """
+            INSERT INTO followers (follower_id, followed_id) VALUES (%s, %s)
+        """
+        cursor.execute(follow_query, (follower_id, followed_id))
+        db_connection.commit()
+
+    return redirect(url_for('UserProfile', user_id=followed_id))
+
+
+@app.route('/unfollow/<int:followed_id>', methods=['POST'])
+def unfollow_user(followed_id):
+    follower_id = session.get('user_id')
+    if not follower_id:
+        return redirect(url_for('login'))  # Ensure user is logged in
+
+    # Remove follow record from the database
+    unfollow_query = """
+        DELETE FROM followers WHERE follower_id = %s AND followed_id = %s
+    """
+    cursor.execute(unfollow_query, (follower_id, followed_id))
+    db_connection.commit()
+
+    return redirect(url_for('UserProfile', user_id=followed_id))
 
 
 @app.route('/delete_story/<int:story_id>', methods=['POST'])

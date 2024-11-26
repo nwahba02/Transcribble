@@ -141,7 +141,6 @@ def edit_draft(draft_id):
 
     user_id = session['user_id']
     try:
-        cursor = get_db().cursor()
 
         # Fetch the draft details
         draft_query = """

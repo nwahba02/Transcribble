@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story, cursor, db_connection
+from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story,update_draft, cursor, db_connection
 from functools import wraps
 
 def login_required(f):
@@ -91,32 +91,83 @@ def step2():
     return render_template('step2.html')  # Render step2 form if parameters are not present
 
 
-
-
 @app.route('/step3', methods=['GET', 'POST'])
 def step3():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
+
     if request.method == 'POST':
-        content = request.form.get('content')  # Retrieve content from the form
+        content = request.form.get('content')  # Retrieve story content from the form
+        save_draft = request.form.get('save_draft')  # Check if "Save Draft" was clicked
+        draft_id = session.get('draft_id')  # Retrieve draft ID if editing an existing draft
+
+        # Save as draft or as a completed story
         if content:
-            save_story(
-                session['user_id'],
-                session.get('genre'),
-                session.get('difficulty'),
-                session.get('title'),
-                session.get('description'),
-                content
-            )
-            
-            # Clear session data after saving the story
-            session.pop('genre', None)
-            session.pop('difficulty', None)
-            session.pop('title', None)
-            session.pop('description', None)
-            
-            return redirect(url_for('UserProfile'))
-        
-    
-    return render_template('step3.html')  # Render the story writing form
+            user_id = session['user_id']
+            genre = session.get('genre')
+            difficulty = session.get('difficulty')
+            title = session.get('title')
+            description = session.get('description')
+
+            if save_draft:  # If saving as a draft
+                if draft_id:  # Update existing draft
+                    update_draft(draft_id, genre, difficulty, title, description, content)
+                else:  # Save new draft
+                    draft_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=True)
+                    session['draft_id'] = draft_id  # Store the new draft ID in the session
+                return redirect(url_for('UserDraft'))  # Redirect to "My Drafts"
+            else:  # If submitting as a completed story
+                save_story(user_id, genre, difficulty, title, description, content, is_draft=False)
+                # Clear session data after saving the story
+                session.pop('genre', None)
+                session.pop('difficulty', None)
+                session.pop('title', None)
+                session.pop('description', None)
+                session.pop('content', None)
+                session.pop('draft_id', None)  # Clear draft ID from session
+                return redirect(url_for('UserProfile'))  # Redirect to user profile
+
+    # Preload draft content if available
+    content = session.get('content', '')  # Retrieve content if coming from a draft
+    return render_template('step3.html', content=content)  # Render the story writing form
+
+
+
+
+@app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])
+def edit_draft(draft_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
+
+    user_id = session['user_id']
+    try:
+        cursor = get_db().cursor()
+
+        # Fetch the draft details
+        draft_query = """
+            SELECT genre, difficulty, title, description, content 
+            FROM stories 
+            WHERE id = %s AND user_id = %s AND is_draft = TRUE
+        """
+        cursor.execute(draft_query, (draft_id, user_id))
+        draft = cursor.fetchone()
+
+        if draft is None:
+            return "Draft not found", 404
+
+        # Store draft details in the session
+        session['genre'] = draft['genre']
+        session['difficulty'] = draft['difficulty']
+        session['title'] = draft['title']
+        session['description'] = draft['description']
+        session['content'] = draft['content']  # Include the story content
+        session['draft_id'] = draft_id  # Store draft ID for updates
+
+        # Redirect to step3 for editing
+        return redirect(url_for('step3'))
+    except Exception as e:
+        app.logger.error(f"Error loading draft: {e}")
+        return "An error occurred while loading the draft.", 500
 
 
 # Read a Story route
@@ -204,16 +255,29 @@ def dashboard():
 
     return render_template('dashboard.html', stories=stories)
 
-
-
-
-
-
-
 # User Profile route
 @app.route('/UserDraft')
 def UserDraft():
-    return render_template('UserDraft.html')
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Redirect if not logged in
+
+    user_id = session['user_id']
+    try:
+        # Fetch drafts for the logged-in user
+        drafts_query = """
+            SELECT id, title, description 
+            FROM stories 
+            WHERE user_id = %s AND is_draft = TRUE
+        """
+        cursor.execute(drafts_query, (user_id,))
+        drafts = cursor.fetchall()
+
+    except Exception as e:
+        app.logger.error(f"Error fetching drafts: {e}")
+        return "An error occurred while fetching your drafts.", 500
+
+    return render_template('UserDraft.html', drafts=drafts)
+
 
 # User Profile route
 @app.route('/user_profile')
@@ -268,9 +332,26 @@ def delete_story(story_id):
 
     return redirect(url_for('UserProfile', user_id=user_id))
 
+@app.route('/delete_draft/<int:draft_id>', methods=['POST'])
+def delete_draft(draft_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Redirect if not logged in
 
+    user_id = session['user_id']
+    try:
+        # Ensure the user owns the draft
+        delete_query = """
+            DELETE FROM stories 
+            WHERE id = %s AND user_id = %s AND is_draft = TRUE
+        """
+        cursor.execute(delete_query, (draft_id, user_id))
+        db_connection.commit()
+    except Exception as e:
+        app.logger.error(f"Error deleting draft: {e}")
+        return "An error occurred while deleting the draft.", 500
 
-# User Profile route
+    return redirect(url_for('UserDraft'))
+
 @app.route('/about')
 def about():
     return render_template('about.html')

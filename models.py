@@ -39,11 +39,26 @@ def get_user_by_username(username):
     cursor.execute(query, (username,))
     return cursor.fetchone()
 
-def save_story(user_id, genre, difficulty, title, description, content):
-    query = """
-        INSERT INTO stories (user_id, genre, difficulty, title, description, content) 
-        VALUES (%s, %s, %s, %s, %s, %s)
+def save_story(user_id, genre, difficulty, title, description, content, is_draft=False):
     """
-    cursor.execute(query, (user_id, genre, difficulty, title, description, content))
+    Save a story to the database. Returns the ID of the new story.
+    """
+    query = """
+        INSERT INTO stories (user_id, genre, difficulty, title, description, content, is_draft) 
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
+    """
+    cursor.execute(query, (user_id, genre, difficulty, title, description, content, is_draft))
     db_connection.commit()
+    return cursor.lastrowid  # Return the ID of the newly created story
 
+def update_draft(draft_id, genre, difficulty, title, description, content):
+    """
+    Update an existing draft in the database.
+    """
+    query = """
+        UPDATE stories 
+        SET genre = %s, difficulty = %s, title = %s, description = %s, content = %s 
+        WHERE id = %s AND is_draft = TRUE
+    """
+    cursor.execute(query, (genre, difficulty, title, description, content, draft_id))
+    db_connection.commit()

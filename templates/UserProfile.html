@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<html lang="en">
 
 <head>
   <meta charset="utf-8" />
@@ -8,30 +7,37 @@
   <link href="{{ url_for('static', filename='UserProfile.css') }}" rel="stylesheet" type="text/css">
 </head>
 
-<body class="body">
+<body>
   <!-- Navbar Section -->
   <div class="navbar-no-shadow">
-    <div class="navbar-no-shadow-container w-nav">
+    <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
+      role="banner" class="navbar-no-shadow-container w-nav">
       <div class="container-regular">
         <div class="navbar-wrapper">
+
+          <!-- Logo and Home Link -->
           <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-            <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="Logo" width="60" />
+            <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="TranScribble Logo"
+              width="60" height="auto" />
           </a>
-          <nav class="nav-menu-wrapper w-nav-menu">
-            <ul class="nav-menu w-list-unstyled">
+
+          <!-- Navigation Menu Links -->
+          <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
+            <ul role="list" class="nav-menu w-list-unstyled">
               <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
               <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
               <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
               <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
 
               {% if 'username' in session %}
+              <!-- Show Account dropdown with username when logged in -->
               <li>
-                <div class="nav-dropdown w-dropdown">
+                <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                   <div class="nav-dropdown-toggle w-dropdown-toggle">
                     <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
                     <div class="bold-username">{{ session['username'] }}</div>
                   </div>
-                  <nav class="nav-dropdown-list w-dropdown-list">
+                  <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
                     <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
                     <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
                     <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
@@ -40,7 +46,8 @@
                 </div>
               </li>
               {% else %}
-              <li>
+              <!-- Show Log in button when not logged in -->
+              <li class="mobile-margin-top-10">
                 <div class="nav-button-wrapper">
                   <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
                 </div>
@@ -48,10 +55,16 @@
               {% endif %}
             </ul>
           </nav>
+
+          <!-- Mobile Menu Button -->
+          <div class="menu-button w-nav-button">
+            <div class="w-icon-nav-menu"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+
 
   <!-- Profile Section -->
   <div class="div-block-2">

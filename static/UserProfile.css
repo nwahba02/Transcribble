@@ -405,7 +405,9 @@ button {
 .w-dropdown-list {
   display: none
 }
-
+.w-dropdown-list.show {
+  display: block
+}
 .w-dropdown-list {
   background: #ddd;
   min-width: 100%;
@@ -876,10 +878,6 @@ a {
   margin-right: 10px
 }
 
-.nav-dropdown-list-2 {
-  background-color: #fff;
-  border-radius: 12px
-}
 
 .nav-dropdown-link-2 {
   padding-top: 5px;
@@ -1009,10 +1007,6 @@ a {
   margin-right: 10px
 }
 
-.nav-dropdown-list-3 {
-  background-color: #fff;
-  border-radius: 12px
-}
 
 .nav-dropdown-link-3 {
   padding-top: 5px;
@@ -1204,10 +1198,6 @@ a {
   margin-right: 10px
 }
 
-.nav-dropdown-list-4 {
-  background-color: #fff;
-  border-radius: 12px
-}
 
 .nav-dropdown-link-4 {
   padding-top: 5px;
@@ -1469,6 +1459,7 @@ a {
   margin-top: 10px;
   box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
 }
+
 
 @media screen and (max-width:991px) {
   .nav-menu-wrapper {

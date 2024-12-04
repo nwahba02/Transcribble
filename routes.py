@@ -3,16 +3,6 @@ from app import app
 from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story,update_draft, cursor, db_connection
 from functools import wraps
 
-def login_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'user_id' not in session:
-            flash("You need to log in to access this page.", "warning")
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
-
-
 # Default route
 @app.route('/')
 def default():
@@ -65,6 +55,8 @@ def home():
 # Write a Story route
 @app.route('/step1', methods=['GET'])
 def step1():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
     genre = request.args.get('genre')
     difficulty = request.args.get('difficulty')
 
@@ -79,6 +71,8 @@ def step1():
 
 @app.route('/step2', methods=['GET'])
 def step2():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
     # Retrieve query parameters from the URL
     title = request.args.get('title')
     description = request.args.get('description')
@@ -172,6 +166,8 @@ def edit_draft(draft_id):
 # Read a Story route
 @app.route('/read/<int:story_id>')
 def read(story_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
     query = """
         SELECT stories.id, stories.title, stories.description, stories.content, 
                users.id AS user_id, users.username AS author_name
@@ -192,6 +188,8 @@ def read(story_id):
 
 @app.route('/settings', methods=['GET', 'POST'])
 def settings():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
     if request.method == 'POST':
         # Get the form data
         first_name = request.form.get('first_name')
@@ -383,6 +381,8 @@ def unfollow_user(followed_id):
 
 @app.route('/delete_story/<int:story_id>', methods=['POST'])
 def delete_story(story_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))  # Ensure the user is logged in
     user_id = session.get('user_id')  # Ensure the user is logged in
 
     # Check if the story belongs to the logged-in user

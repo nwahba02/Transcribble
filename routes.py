@@ -428,3 +428,11 @@ def about():
 def logout():
     session.clear()
     return redirect(url_for('home'))
+
+@app.route('/PasswordReset')
+def PasswordReset():
+    return render_template('PasswordReset.html')
+
+@app.route('/reset-confirmation', methods=['POST'])
+def reset_confirmation():
+    return render_template('ResetConfirmation.html')

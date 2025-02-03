@@ -5,10 +5,13 @@ from config import Config
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
     host=Config.MYSQL_HOST,
+    port=Config.MYSQL_PORT,  # Ensure the correct port (13007) is used
     user=Config.MYSQL_USER,
     password=Config.MYSQL_PASSWORD,
-    database=Config.MYSQL_DB
+    database=Config.MYSQL_DB,
+    ssl_ca=Config.MYSQL_SSL_CA  # Ensure SSL is properly configured
 )
+
 cursor = db_connection.cursor(dictionary=True)
 
 # Function to add a new user

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="utf-8"/>
+    <title>Reset Confirmation</title>
     <link
         href="https://cdn.prod.website-files.com/679bd90765dae834dc8d6dc9/css/matthews-marvelous-site-53c6c6.webflow.a1f0ef2a4.css"
         rel="stylesheet" type="text/css" />
@@ -9,43 +11,55 @@
 <body>
     <div class="section_full_center">
         <div class="form-block_small w-form">
-            <form id="wf-form-signup" name="wf-form-signup" data-name="signup" redirect="/INSERT-SUCCESS-REDIRECT"
-                data-redirect="/INSERT-SUCCESS-REDIRECT" method="get" data-ms-form="reset-password"
-                class="form-border_stretch" data-wf-page-id="679bd90765dae834dc8d6ed7"
-                data-wf-element-id="0ab481ed-a9a6-cb9f-b394-06c9c44de07f"
-                data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e">
-                <div class="large-icon no-margin_left w-embed"><svg xmlns="http://www.w3.org/2000/svg"
-                        enable-background="new 0 0 24 24" height="auto" viewBox="0 0 24 24" width="1000px"
-                        fill="currentColor">
-                        <path d="M0 0h24v24H0V0z" fill="none" />
-                        <path
-                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 14H5c-.55 0-1-.45-1-1V8l6.94 4.34c.65.41 1.47.41 2.12 0L20 8v9c0 .55-.45 1-1 1zm-7-7L4 6h16l-8 5z" />
-                    </svg></div>
-                <h1 class="h1-small">Check your email</h1>
-                <div class="spacer-10"></div>
-                <div class="paragraph">Please enter your 6-digit code. Then create and confirm your new password.<br/>
-                </div>
-                <div class="spacer-10"></div>
-                <div class="input-wrapper"><label for="password" class="input-label">6-digit code</label><input
-                        class="input w-input" maxlength="6" name="password" data-name="password" placeholder=""
-                        minlength="6" type="text" id="password" data-ms-member="token" required="" /></div>
-                <div class="field-wrap_relative"><label for="password-2" class="input-label">New Password</label><input
-                        class="input trigger w-input" maxlength="256" name="password-2" data-name="Password 2"
-                        placeholder="" minlength="8" type="password" id="password-2" data-password="true" required=""/>
-                    <div class="description">Must be at least 8 characters.</div>
-                    <div class="spacer-10"></div>
-                </div>
-                <input type="submit" data-wait="Please wait..." class="button in-form w-button"
-                    value="Reset password" />
+            <h1 class="h1-small">Check your email</h1>
+            <div class="spacer-10"></div>
+            <p class="paragraph">Please enter your 6-digit code. Then create and confirm your new password.</p>
+            <div class="spacer-10"></div>
 
-                    <div class="spacer-15"></div>
-                    <a href="{{ url_for('login')}}">
-                        <div>Back to login</div>
-                    </a>
+            <!-- ✅ This is the correct form -->
+            <form action="{{ url_for('reset_success') }}" method="POST" onsubmit="return validatePasswords()">
+                <div class="input-wrapper">
+                    <label for="code" class="input-label">6-digit Code</label>
+                    <input class="input w-input" maxlength="6" name="code" placeholder="Enter code" required />
+                </div>
+
+                <div class="input-wrapper">
+                    <label for="password" class="input-label">New Password</label>
+                    <input class="input w-input" type="password" name="password" id="password" placeholder="Enter new password" minlength="8" required />
+                </div>
+
+                <div class="input-wrapper">
+                    <label for="confirm-password" class="input-label">Confirm Password</label>
+                    <input class="input w-input" type="password" name="confirm_password" id="confirm-password" placeholder="Confirm new password" minlength="8" required />
+                </div>
+
+                <div id="password-error" style="color: red; display: none; margin-top: 5px;">
+                    Passwords do not match!
+                </div>
+
+                <div class="spacer-10"></div>
+                <input type="submit" class="button in-form w-button" value="Reset Password" />
             </form>
+
+            <div class="spacer-15"></div>
+            <a href="{{ url_for('login') }}">Back to login</a>
         </div>
     </div>
-    
-</body>
 
+    <script>
+        function validatePasswords() {
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirm-password").value;
+            let errorDiv = document.getElementById("password-error");
+
+            if (password !== confirmPassword) {
+                errorDiv.style.display = "block"; // Show error message
+                return false; // Prevent form submission
+            } else {
+                errorDiv.style.display = "none"; // Hide error message
+                return true; // Allow form submission
+            }
+        }
+    </script>
+</body>
 </html>

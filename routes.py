@@ -3,6 +3,7 @@ from app import app
 from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story,update_draft, cursor, db_connection
 from functools import wraps
 
+
 # Default route
 @app.route('/')
 def default():
@@ -429,10 +430,22 @@ def logout():
     session.clear()
     return redirect(url_for('home'))
 
-@app.route('/PasswordReset')
+@app.route('/password-reset')
 def PasswordReset():
     return render_template('PasswordReset.html')
 
-@app.route('/reset-confirmation', methods=['POST'])
+@app.route('/reset-confirmation', methods=['GET', 'POST'])
 def reset_confirmation():
+    if request.method == 'POST':
+        # Process user input (e.g., verify email, send code, etc.)
+        return render_template('ResetConfirmation.html')  # ✅ Show ResetConfirmation instead of redirecting
     return render_template('ResetConfirmation.html')
+
+
+@app.route('/reset-success', methods=['GET', 'POST'])
+def reset_success():
+    if request.method == 'POST':
+        # Process password reset logic here before showing success page
+        return render_template('ResetSuccess.html')  # ✅ Show success page after valid form submission
+    return redirect(url_for('reset_confirmation'))  # 🚨 Prevents direct GET access
+

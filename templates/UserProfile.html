@@ -118,7 +118,7 @@
                 <h3>{{ story['title'] }}</h3>
                 <p>{{ story['description'] }}</p>
                 <div class="button-container">
-                  <a href="{{ url_for('read', story_id=story['id']) }}" class="text-link-arrow">Read More</a>
+                  <a href="{{ url_for('read', story_id=story['id']) }}" class="text-link-arrow">Read</a>
 
                   <!-- Show Delete Link Only for Owner -->
                   {% if session['user_id'] == user['id'] %}

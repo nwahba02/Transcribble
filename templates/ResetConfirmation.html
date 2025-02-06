@@ -16,11 +16,11 @@
             <p class="paragraph">Please enter your 6-digit code. Then create and confirm your new password.</p>
             <div class="spacer-10"></div>
 
-            <!-- ✅ This is the correct form -->
-            <form action="{{ url_for('reset_success') }}" method="POST" onsubmit="return validatePasswords()">
+            <!-- ✅ Corrected form to submit to reset_confirmation first -->
+            <form action="{{ url_for('reset_confirmation') }}" method="POST" onsubmit="return validatePasswords()">
                 <div class="input-wrapper">
                     <label for="code" class="input-label">6-digit Code</label>
-                    <input class="input w-input" maxlength="6" name="code" placeholder="Enter code" required />
+                    <input class="input w-input" type="text" name="code" id="code" maxlength="6" placeholder="Enter code" required />
                 </div>
 
                 <div class="input-wrapper">
@@ -38,7 +38,7 @@
                 </div>
 
                 <div class="spacer-10"></div>
-                <input type="submit" class="button in-form w-button" value="Reset Password" />
+                <input type="submit" class="button in-form w-button" value="Verify Code & Reset Password" />
             </form>
 
             <div class="spacer-15"></div>

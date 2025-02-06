@@ -1,7 +1,9 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-from models import add_user, verify_user, get_user_by_email, get_user_by_username, save_story,update_draft, cursor, db_connection
+from models import add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code, cursor, db_connection
 from functools import wraps
+import random
+
 
 
 # Default route
@@ -28,6 +30,8 @@ def login():
 # Registration route
 @app.route('/register', methods=['GET', 'POST'])
 def register():
+    from models import add_user, get_user_by_email, get_user_by_username
+
     if request.method == 'POST':
         username = request.form['Name']
         email = request.form['Email-Two-2']
@@ -434,18 +438,95 @@ def logout():
 def PasswordReset():
     return render_template('PasswordReset.html')
 
+
+import smtplib
+from config import Config
+
+def send_reset_email(email, reset_code):
+    sender_email = Config.MAIL_USERNAME
+    sender_password = Config.MAIL_PASSWORD
+    subject = "Your Password Reset Code"
+    body = f"Your password reset code is: {reset_code}"
+
+    message = f"Subject: {subject}\n\n{body}"
+    
+    try:
+        with smtplib.SMTP_SSL(Config.MAIL_SERVER, Config.MAIL_PORT) as server:
+            print("🔹 Connecting to email server...")  # Debugging
+            server.login(sender_email, sender_password)
+            print(f"✅ Logged in as {sender_email}")  # Debugging
+            server.sendmail(sender_email, email, message)
+            print(f"✅ Email sent to {email}")  # Debugging
+    except Exception as e:
+        print(f"❌ Error sending email: {e}")  # Debugging
+
+
+
+@app.route('/password-reset', methods=['GET', 'POST'])
+def password_reset():
+    if request.method == 'POST':
+        email = request.form['email']
+        user = get_user_by_email(email)
+        if user:
+            reset_code = random.randint(100000, 999999)  # Generate 6-digit code
+            print(f"🔹 Generated Reset Code for {email}: {reset_code}")  # Debugging
+            store_reset_code(email, reset_code)  # Save to database
+            send_reset_email(email, reset_code)  # Send email
+            session['reset_email'] = email  # Store email in session for verification
+            return redirect(url_for('reset_confirmation'))
+        else:
+            flash("Email not found.", "danger")
+    return render_template('PasswordReset.html')
+
+
 @app.route('/reset-confirmation', methods=['GET', 'POST'])
 def reset_confirmation():
     if request.method == 'POST':
-        # Process user input (e.g., verify email, send code, etc.)
-        return render_template('ResetConfirmation.html')  # ✅ Show ResetConfirmation instead of redirecting
+        email = session.get('reset_email')
+        entered_code = request.form.get('code')
+        new_password = request.form.get('password')  # ✅ Get new password from form
+
+        # Debugging: Print received values
+        print(f"🔹 Received reset code: {entered_code} for {email}")
+        print(f"🔹 New password: {new_password}")
+
+        if verify_reset_code(email, entered_code):  # ✅ Check if code matches
+            update_password(email, new_password)  # ✅ Call function to update password
+            print("✅ Password updated successfully!")  # Debugging
+            flash("Password reset successful. You can now log in with your new password.", "success")
+            return redirect(url_for('reset_success'))
+        else:
+            flash("Invalid code. Please try again.", "danger")
+    
     return render_template('ResetConfirmation.html')
 
 
 @app.route('/reset-success', methods=['GET', 'POST'])
 def reset_success():
     if request.method == 'POST':
-        # Process password reset logic here before showing success page
-        return render_template('ResetSuccess.html')  # ✅ Show success page after valid form submission
-    return redirect(url_for('reset_confirmation'))  # 🚨 Prevents direct GET access
+        email = session.get('reset_email')
+        new_password = request.form['password']
+        update_password(email, new_password)  # Update password in database
+        flash("Password reset successful.", "success")
+        return redirect(url_for('login'))
+    return render_template('ResetSuccess.html')
+
+# Functions to store and verify reset codes
+def store_reset_code(email, code):
+    query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
+    cursor.execute(query, (email, code))
+    db_connection.commit()
+
+def verify_reset_code(email, code):
+    query = "SELECT * FROM password_resets WHERE email = %s AND code = %s"
+    cursor.execute(query, (email, code))
+    return cursor.fetchone() is not None
+
+from werkzeug.security import generate_password_hash
+
+def update_password(email, new_password):
+    hashed_password = generate_password_hash(new_password)  # Hash the password
+    query = "UPDATE users SET password = %s WHERE email = %s"
+    cursor.execute(query, (hashed_password, email))
+    db_connection.commit()
 

@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-from models import add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code, cursor, db_connection
+from models import add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, cursor, db_connection
 from functools import wraps
 import random
 

@@ -1,6 +1,10 @@
 import mysql.connector
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
+import smtplib
+from flask import render_template, request, redirect, url_for, flash, session
+from app import app
+
 
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
@@ -22,13 +26,24 @@ def add_user(username, email, password):
     db_connection.commit()
 
 # Function to verify login credentials
+from werkzeug.security import check_password_hash
+
 def verify_user(email, password):
     query = "SELECT * FROM users WHERE email = %s"
     cursor.execute(query, (email,))
     user = cursor.fetchone()
-    if user and check_password_hash(user['password'], password):
-        return user
+
+    if user:
+        print(f"🔹 Checking password for {email}")  # Debugging
+        print(f"🔹 Stored password hash: {user['password']}")  # Debugging
+
+        if check_password_hash(user['password'], password):
+            print("✅ Password matched!")  # Debugging
+            return user
+        else:
+            print("❌ Password did not match!")  # Debugging
     return None
+
 
 # Function to check if a user exists by email
 def get_user_by_email(email):
@@ -65,3 +80,46 @@ def update_draft(draft_id, genre, difficulty, title, description, content):
     """
     cursor.execute(query, (genre, difficulty, title, description, content, draft_id))
     db_connection.commit()
+
+def send_reset_email(email, reset_code):
+    sender_email = "your-email@gmail.com"  # Update with actual sender email
+    sender_password = "your-email-password"  # Update with actual email password
+    subject = "Your Password Reset Code"
+    body = f"Your password reset code is: {reset_code}"
+    
+    message = f"Subject: {subject}\n\n{body}"
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+            server.login(sender_email, sender_password)
+            server.sendmail(sender_email, email, message)
+    except Exception as e:
+        print("Error sending email:", e)
+
+
+
+# Functions to store and verify reset codes
+def store_reset_code(email, code):
+    query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
+    cursor.execute(query, (email, code))
+    db_connection.commit()
+
+def verify_reset_code(email, code):
+    query = "SELECT * FROM password_resets WHERE email = %s AND code = %s"
+    cursor.execute(query, (email, code))
+    return cursor.fetchone() is not None
+
+from werkzeug.security import generate_password_hash
+
+from werkzeug.security import generate_password_hash
+
+def update_password(email, new_password):
+    hashed_password = generate_password_hash(new_password)  # ✅ Hash the new password
+
+    print(f"🔹 Updating password for {email}")  # Debugging
+    print(f"🔹 New hashed password: {hashed_password}")  # Debugging
+
+    query = "UPDATE users SET password = %s WHERE email = %s"
+    cursor.execute(query, (hashed_password, email))
+    db_connection.commit()
+
+    print("✅ Password update committed to database")  # Debugging

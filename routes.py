@@ -1,6 +1,6 @@
-from flask import render_template, request, redirect, url_for, flash, session
+from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, cursor, db_connection
+from models import add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story,generate_words,update_draft, cursor, db_connection
 from functools import wraps
 import random
 
@@ -95,6 +95,13 @@ def step3():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
 
+    # Generate the AI words for the genre based on difficulty
+    genre = session.get('genre', 'romance')  # Default to 'fantasy' if genre is not set
+    difficulty = session.get('difficulty', 'easy')  # Default to 'easy' if difficulty is not set
+    words = generate_words(genre, difficulty)  # Pass both genre and difficulty
+    print(genre)
+    print(difficulty)
+
     if request.method == 'POST':
         content = request.form.get('content')  # Retrieve story content from the form
         save_draft = request.form.get('save_draft')  # Check if "Save Draft" was clicked
@@ -128,7 +135,8 @@ def step3():
 
     # Preload draft content if available
     content = session.get('content', '')  # Retrieve content if coming from a draft
-    return render_template('step3.html', content=content)  # Render the story writing form
+    return render_template('step3.html', content=content, words=words)  # Pass the generated words to the template
+
 
 
 
@@ -530,3 +538,13 @@ def update_password(email, new_password):
     cursor.execute(query, (hashed_password, email))
     db_connection.commit()
 
+@app.route("/generate_words", methods=["GET"])
+def get_words():
+    genre = request.args.get("genre", "").lower()
+    difficulty = request.args.get("difficulty", "easy").lower()
+
+    print(f"Received genre: {genre}, difficulty: {difficulty}")  # Debugging
+
+    words = generate_words(genre, difficulty)
+
+    return jsonify({"genre": genre, "difficulty": difficulty, "words": words})

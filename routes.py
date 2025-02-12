@@ -95,9 +95,12 @@ def step3():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
 
-    # Generate the AI words for the genre
-    genre = session.get('genre', 'fantasy')  # Default to 'fantasy' if genre is not set
-    words = generate_words(genre)  # Call the generate_words function
+    # Generate the AI words for the genre based on difficulty
+    genre = session.get('genre', 'romance')  # Default to 'fantasy' if genre is not set
+    difficulty = session.get('difficulty', 'easy')  # Default to 'easy' if difficulty is not set
+    words = generate_words(genre, difficulty)  # Pass both genre and difficulty
+    print(genre)
+    print(difficulty)
 
     if request.method == 'POST':
         content = request.form.get('content')  # Retrieve story content from the form
@@ -133,6 +136,7 @@ def step3():
     # Preload draft content if available
     content = session.get('content', '')  # Retrieve content if coming from a draft
     return render_template('step3.html', content=content, words=words)  # Pass the generated words to the template
+
 
 
 
@@ -537,9 +541,10 @@ def update_password(email, new_password):
 @app.route("/generate_words", methods=["GET"])
 def get_words():
     genre = request.args.get("genre", "").lower()
-    difficulty = request.args.get("difficulty", "easy").lower()  # Default to 'easy' if not provided
-    
-    # Pass both 'genre' and 'difficulty' to the generate_words function
+    difficulty = request.args.get("difficulty", "easy").lower()
+
+    print(f"Received genre: {genre}, difficulty: {difficulty}")  # Debugging
+
     words = generate_words(genre, difficulty)
-    
+
     return jsonify({"genre": genre, "difficulty": difficulty, "words": words})

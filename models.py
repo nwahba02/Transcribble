@@ -4,7 +4,8 @@ from config import Config
 import smtplib
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-
+import openai
+from flask import jsonify
 
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
@@ -123,3 +124,32 @@ def update_password(email, new_password):
     db_connection.commit()
 
     print("✅ Password update committed to database")  # Debugging
+
+
+import google.generativeai as genai
+
+genai.configure(api_key="AIzaSyDj2ipL1_YQo4Q8qhsGqJ41w8UeEp7jQfc")
+
+def generate_words(genre, difficulty):
+    prompt = (
+        f"Generate 10 unique English words related to the {genre} genre that are "
+        f"{'simple and commonly used' if difficulty == 'Easy' else 'moderately complex' if difficulty == 'Medium' else 'advanced and sophisticated'} "
+        f"(only the words, comma-separated)."
+    )
+
+    model = genai.GenerativeModel("gemini-1.5-flash")
+    response = model.generate_content(prompt)
+
+    # Properly split by commas, strip spaces, and filter out any empty values
+    words = [word.strip().capitalize() for word in response.text.strip().split(",") if word.strip()]
+
+    # Ensure we only take the first 10 words in case of AI over-generation
+    numbered_words = [f"{i+1}. {word}" for i, word in enumerate(words[:10])]
+
+    return numbered_words
+
+
+
+
+
+

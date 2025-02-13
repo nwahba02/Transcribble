@@ -70,11 +70,16 @@ def save_story(user_id, genre, difficulty, title, description, content, is_draft
     points_map = {"easy": 3, "medium": 6, "hard": 9}
     points = points_map.get(difficulty.lower(), 0)
 
-    # Update the user's points in the users table (points_earned)
     if points > 0:
         query = "UPDATE users SET points_earned = points_earned + %s WHERE id = %s"
         cursor.execute(query, (points, user_id))
         db_connection.commit()
+
+        # Check if points update was successful
+        if cursor.rowcount > 0:
+            print(f"✅ Successfully updated points for user {user_id}.")
+        else:
+            print(f"❌ Failed to update points for user {user_id}.")
 
     return story_id  # Return the new story ID
 
@@ -83,7 +88,9 @@ def get_user_points(user_id):
     # Get points directly from the users table
     query = "SELECT points_earned FROM users WHERE id = %s"
     cursor.execute(query, (user_id,))
-    user_points = cursor.fetchone()["points_earned"] or 0
+    result = cursor.fetchone()
+    user_points = result["points_earned"] if result else 0
+
 
     # Get follower count points (1 point per follower)
     query = "SELECT COUNT(*) AS follower_count FROM followers WHERE following_id = %s"

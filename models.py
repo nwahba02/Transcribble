@@ -58,16 +58,40 @@ def get_user_by_username(username):
     return cursor.fetchone()
 
 def save_story(user_id, genre, difficulty, title, description, content, is_draft=False):
-    """
-    Save a story to the database. Returns the ID of the new story.
-    """
     query = """
         INSERT INTO stories (user_id, genre, difficulty, title, description, content, is_draft) 
         VALUES (%s, %s, %s, %s, %s, %s, %s)
     """
     cursor.execute(query, (user_id, genre, difficulty, title, description, content, is_draft))
     db_connection.commit()
-    return cursor.lastrowid  # Return the ID of the newly created story
+    story_id = cursor.lastrowid  # Get the new story's ID
+
+    # Award points based on difficulty
+    points_map = {"easy": 3, "medium": 6, "hard": 9}
+    points = points_map.get(difficulty.lower(), 0)
+
+    # Update the user's points in the users table (points_earned)
+    if points > 0:
+        query = "UPDATE users SET points_earned = points_earned + %s WHERE id = %s"
+        cursor.execute(query, (points, user_id))
+        db_connection.commit()
+
+    return story_id  # Return the new story ID
+
+
+def get_user_points(user_id):
+    # Get points directly from the users table
+    query = "SELECT points_earned FROM users WHERE id = %s"
+    cursor.execute(query, (user_id,))
+    user_points = cursor.fetchone()["points_earned"] or 0
+
+    # Get follower count points (1 point per follower)
+    query = "SELECT COUNT(*) AS follower_count FROM followers WHERE following_id = %s"
+    cursor.execute(query, (user_id,))
+    follower_points = cursor.fetchone()["follower_count"] or 0
+
+    return user_points + follower_points  # Return the total points
+
 
 def update_draft(draft_id, genre, difficulty, title, description, content):
     """

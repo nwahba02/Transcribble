@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session
 from app import app
-from models import add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, cursor, db_connection
+from models import add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, cursor, db_connection, jsonify
 from functools import wraps
 import random
 
@@ -185,8 +185,19 @@ def read(story_id):
 
     if story is None:
         return "Story not found", 404
+    
+    #Fetches reviews for the story, made some slight changes to this function to make it work with different model, I believe the issue might be in the database instead
+    reviews_query = """  
+        SELECT reviews.comment, reviews.rating, users.username 
+        FROM reviews 
+        JOIN users ON reviews.user_id = users.id 
+        WHERE reviews.story_id = %s
+        ORDER BY reviews.id DESC  # Show latest reviews first
+    """
+    cursor.execute(reviews_query, (story_id,))
+    reviews = cursor.fetchall()
 
-    return render_template('read.html', story=story)
+    return render_template('read.html', story=story, reviews=reviews, story_id=story_id)
 
 
 
@@ -226,7 +237,22 @@ def settings():
 
     return render_template('settings.html', user=user)
 
+# Write a review route
+@app.route('/story/<int:story_id>/review', methods=['POST']) #issue might be in this function, possibly the content type
+def leave_review(story_id):
+    
+    if request.content_type == 'application/json':
+        data = request.json
+    else:
+        data = request.form
 
+    user_id = session['user_id']
+    comment = data.get('comment')
+    rating = data.get('rating')
+
+    add_review(user_id, story_id, comment, rating)
+    flash('Review successfully submitted', 'success') 
+    return redirect(url_for('read',story_id=story_id))
 
 # Story Dashboard route
 

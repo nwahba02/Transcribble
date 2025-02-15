@@ -156,7 +156,6 @@ def update_password(email, new_password):
 
     print("✅ Password update committed to database")  # Debugging
 
-
 import google.generativeai as genai
 
 genai.configure(api_key="AIzaSyDj2ipL1_YQo4Q8qhsGqJ41w8UeEp7jQfc")
@@ -188,8 +187,3 @@ def add_review(user_id, story_id, comment, rating): #I dont think there is any i
     """
     cursor.execute(query,(user_id, story_id, comment, rating))
     db_connection.commit()
-
-
-
-
-

@@ -2,7 +2,7 @@ import mysql.connector
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
 import smtplib
-from flask import render_template, request, redirect, url_for, flash, session
+from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
 import openai
 from flask import jsonify
@@ -179,6 +179,15 @@ def generate_words(genre, difficulty):
 
     return numbered_words
 
+def add_review(user_id, story_id, comment, rating): #I dont think there is any issue here, this seems to run perfectly fine
+    if not rating or not rating.isdigit(): #However, I forcefully made the rating = 1 to see if it was fetching the rating correctly which it is not, unsure if it is due to the route or database issue
+        rating = 1
+    query = """
+        INSERT INTO reviews (user_id, story_id, comment, rating) 
+        VALUES (%s, %s, %s, %s)
+    """
+    cursor.execute(query,(user_id, story_id, comment, rating))
+    db_connection.commit()
 
 
 

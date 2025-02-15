@@ -106,7 +106,8 @@
                 <div class="spacer-10"></div>
             </div>
             <div class="form-block block w-form">
-                <form id="review-form" name="wf-form-Contact-Form" data-name="Contact Form" method="post" class="form"
+                <form id="review-form" name="wf-form-Contact-Form" method="post" class="form"
+                    action="{{ url_for('leave_review', story_id=story_id) }}"
                     data-wf-page-id="672176ff83ded93f425e30f7"
                     data-wf-element-id="f3eb13e8-ceb4-b732-2c99-c82c8dcf45f5">
                     
@@ -142,18 +143,27 @@
     </section>
 
     <!-- Comments Section -->
-    <section review="true" class="section">
+    <section class="section">
         <div class="container">
-            <div>
-                <div>
-                    <h1>Reviews</h1>
-                    <div class="spacer-10"></div>
-                </div>
-                <div class="spacer-30"></div>
-                <div class="_2-button-wrap"></div>
-            </div>
-        </div>
-    </section>
+            <h1>Reviews</h1>
+            <div class="spacer-10"></div>
+    
+            <!-- Review List -->
+            <h2>Reviews</h2>
+            {% if reviews %}
+                {% for review in reviews %}
+                    <div class="review-card">
+                        <strong>{{ review.username }}</strong> 
+                        <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+                        <p>{{ review.comment }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No reviews yet. Be the first to review!</p>
+            {% endif %}
+        
+        </body>
+        </html>
 
     <!-- Scripts -->
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>

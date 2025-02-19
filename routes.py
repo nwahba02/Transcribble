@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story,generate_words,update_draft, jsonify, cursor, db_connection
+from models import add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
 
@@ -483,29 +483,6 @@ def PasswordReset():
     return render_template('PasswordReset.html')
 
 
-import smtplib
-from config import Config
-
-def send_reset_email(email, reset_code):
-    sender_email = Config.MAIL_USERNAME
-    sender_password = Config.MAIL_PASSWORD
-    subject = "Your Password Reset Code"
-    body = f"Your password reset code is: {reset_code}"
-
-    message = f"Subject: {subject}\n\n{body}"
-    
-    try:
-        with smtplib.SMTP_SSL(Config.MAIL_SERVER, Config.MAIL_PORT) as server:
-            print("🔹 Connecting to email server...")  # Debugging
-            server.login(sender_email, sender_password)
-            print(f"✅ Logged in as {sender_email}")  # Debugging
-            server.sendmail(sender_email, email, message)
-            print(f"✅ Email sent to {email}")  # Debugging
-    except Exception as e:
-        print(f"❌ Error sending email: {e}")  # Debugging
-
-
-
 @app.route('/password-reset', methods=['GET', 'POST'])
 def password_reset():
     if request.method == 'POST':
@@ -555,25 +532,6 @@ def reset_success():
         return redirect(url_for('login'))
     return render_template('ResetSuccess.html')
 
-# Functions to store and verify reset codes
-def store_reset_code(email, code):
-    query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
-    cursor.execute(query, (email, code))
-    db_connection.commit()
-
-def verify_reset_code(email, code):
-    query = "SELECT * FROM password_resets WHERE email = %s AND code = %s"
-    cursor.execute(query, (email, code))
-    return cursor.fetchone() is not None
-
-from werkzeug.security import generate_password_hash
-
-def update_password(email, new_password):
-    hashed_password = generate_password_hash(new_password)  # Hash the password
-    query = "UPDATE users SET password = %s WHERE email = %s"
-    cursor.execute(query, (hashed_password, email))
-    db_connection.commit()
-
 @app.route("/generate_words", methods=["GET"])
 def get_words():
     genre = request.args.get("genre", "").lower()
@@ -584,3 +542,7 @@ def get_words():
     words = generate_words(genre, difficulty)
 
     return jsonify({"genre": genre, "difficulty": difficulty, "words": words})
+
+@app.route('/tos')
+def tos():
+    return render_template('privpol-and-tos.html')

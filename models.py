@@ -6,6 +6,7 @@ from flask import render_template, request, redirect, url_for, flash, session, j
 from app import app
 import openai
 from flask import jsonify
+import smtplib
 
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
@@ -187,3 +188,37 @@ def add_review(user_id, story_id, comment, rating): #I dont think there is any i
     """
     cursor.execute(query,(user_id, story_id, comment, rating))
     db_connection.commit()
+
+def store_reset_code(email, code):
+    query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
+    cursor.execute(query, (email, code))
+    db_connection.commit()
+
+def verify_reset_code(email, code):
+    query = "SELECT * FROM password_resets WHERE email = %s AND code = %s"
+    cursor.execute(query, (email, code))
+    return cursor.fetchone() is not None
+
+def update_password(email, new_password):
+    hashed_password = generate_password_hash(new_password)  # Hash the password
+    query = "UPDATE users SET password = %s WHERE email = %s"
+    cursor.execute(query, (hashed_password, email))
+    db_connection.commit()
+
+def send_reset_email(email, reset_code):
+    sender_email = Config.MAIL_USERNAME
+    sender_password = Config.MAIL_PASSWORD
+    subject = "Your Password Reset Code"
+    body = f"Your password reset code is: {reset_code}"
+
+    message = f"Subject: {subject}\n\n{body}"
+    
+    try:
+        with smtplib.SMTP_SSL(Config.MAIL_SERVER, Config.MAIL_PORT) as server:
+            print("🔹 Connecting to email server...")  # Debugging
+            server.login(sender_email, sender_password)
+            print(f"✅ Logged in as {sender_email}")  # Debugging
+            server.sendmail(sender_email, email, message)
+            print(f"✅ Email sent to {email}")  # Debugging
+    except Exception as e:
+        print(f"❌ Error sending email: {e}")  # Debugging

@@ -48,6 +48,24 @@ button {
   margin: 0
 }
 
+.combine-faq1_question::before {
+  content: var(--icon-content, '+');
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 30px;
+  color: #333;
+  transition: transform .2s ease;
+}
+
+.faq-toggle-icon {
+  font-size: 20px;
+  font-weight: bold;
+  margin-right: 10px;
+  color: #333;
+}
+
 button {
   overflow: visible
 }

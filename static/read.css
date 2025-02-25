@@ -827,6 +827,51 @@ textarea.w-select {
   width: 100%;
   display: flex
 }
+h1 {
+  color: #08aeea;
+}
+
+
+.review-card {
+  display: flex;
+  flex-direction: column; /* Stack username on top */
+  gap: 5px; /* Space between username and the rest */
+  padding: 10px; /* Add padding inside each review */
+  margin-bottom: 15px; /* Space between reviews */
+  border-bottom: 1px solid #ddd; /* Optional: Adds a subtle divider */
+}
+
+
+.review-username {
+  font-size: 20px;
+  font-weight: bold;
+  color: #000; /* Make it look like a clickable link */
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.review-username:hover {
+  color: #808080; /* Darker blue on hover */
+  text-decoration: underline;
+}
+
+
+.review-details {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between rating and comment */
+}
+
+.review-rating {
+  font-size: 14px;
+  color: #000;
+}
+
+.review-comment {
+  font-size: 14px;
+  color: #000;
+  flex: 1; /* Allows comment to take up remaining space */
+}
 
 .input {
   color: #072524;

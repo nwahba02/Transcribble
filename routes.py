@@ -1,6 +1,6 @@
-from flask import render_template, request, redirect, url_for, flash, session
+from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, cursor, db_connection, jsonify
+from models import add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
 
@@ -95,6 +95,13 @@ def step3():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
 
+    # Generate the AI words for the genre based on difficulty
+    genre = session.get('genre', 'romance')  # Default to 'fantasy' if genre is not set
+    difficulty = session.get('difficulty', 'easy')  # Default to 'easy' if difficulty is not set
+    words = generate_words(genre, difficulty)  # Pass both genre and difficulty
+    print(genre)
+    print(difficulty)
+
     if request.method == 'POST':
         content = request.form.get('content')  # Retrieve story content from the form
         save_draft = request.form.get('save_draft')  # Check if "Save Draft" was clicked
@@ -128,7 +135,8 @@ def step3():
 
     # Preload draft content if available
     content = session.get('content', '')  # Retrieve content if coming from a draft
-    return render_template('step3.html', content=content)  # Render the story writing form
+    return render_template('step3.html', content=content, words=words)  # Pass the generated words to the template
+
 
 
 
@@ -168,11 +176,12 @@ def edit_draft(draft_id):
         return "An error occurred while loading the draft.", 500
 
 
-# Read a Story route
 @app.route('/read/<int:story_id>')
 def read(story_id):
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
+
+    # Fetch story details
     query = """
         SELECT stories.id, stories.title, stories.description, stories.content, 
                users.id AS user_id, users.username AS author_name
@@ -185,10 +194,10 @@ def read(story_id):
 
     if story is None:
         return "Story not found", 404
-    
-    #Fetches reviews for the story, made some slight changes to this function to make it work with different model, I believe the issue might be in the database instead
+
+    # Fetch reviews for the story
     reviews_query = """  
-        SELECT reviews.comment, reviews.rating, users.username 
+        SELECT reviews.comment, reviews.rating, reviews.user_id, users.username 
         FROM reviews 
         JOIN users ON reviews.user_id = users.id 
         WHERE reviews.story_id = %s
@@ -200,6 +209,23 @@ def read(story_id):
     return render_template('read.html', story=story, reviews=reviews, story_id=story_id)
 
 
+
+# Write a review route
+@app.route('/story/<int:story_id>/review', methods=['POST']) #issue might be in this function, possibly the content type
+def leave_review(story_id):
+
+    if request.content_type == 'application/json':
+        data = request.json
+    else:
+        data = request.form
+
+    user_id = session['user_id']
+    comment = data.get('comment')
+    rating = data.get('rating')
+
+    add_review(user_id, story_id, comment, rating)
+    flash('Review successfully submitted', 'success') 
+    return redirect(url_for('read',story_id=story_id))
 
 
 @app.route('/settings', methods=['GET', 'POST'])
@@ -236,23 +262,6 @@ def settings():
     user = cursor.fetchone()
 
     return render_template('settings.html', user=user)
-
-# Write a review route
-@app.route('/story/<int:story_id>/review', methods=['POST']) #issue might be in this function, possibly the content type
-def leave_review(story_id):
-    
-    if request.content_type == 'application/json':
-        data = request.json
-    else:
-        data = request.form
-
-    user_id = session['user_id']
-    comment = data.get('comment')
-    rating = data.get('rating')
-
-    add_review(user_id, story_id, comment, rating)
-    flash('Review successfully submitted', 'success') 
-    return redirect(url_for('read',story_id=story_id))
 
 # Story Dashboard route
 
@@ -465,29 +474,6 @@ def PasswordReset():
     return render_template('PasswordReset.html')
 
 
-import smtplib
-from config import Config
-
-def send_reset_email(email, reset_code):
-    sender_email = Config.MAIL_USERNAME
-    sender_password = Config.MAIL_PASSWORD
-    subject = "Your Password Reset Code"
-    body = f"Your password reset code is: {reset_code}"
-
-    message = f"Subject: {subject}\n\n{body}"
-    
-    try:
-        with smtplib.SMTP_SSL(Config.MAIL_SERVER, Config.MAIL_PORT) as server:
-            print("🔹 Connecting to email server...")  # Debugging
-            server.login(sender_email, sender_password)
-            print(f"✅ Logged in as {sender_email}")  # Debugging
-            server.sendmail(sender_email, email, message)
-            print(f"✅ Email sent to {email}")  # Debugging
-    except Exception as e:
-        print(f"❌ Error sending email: {e}")  # Debugging
-
-
-
 @app.route('/password-reset', methods=['GET', 'POST'])
 def password_reset():
     if request.method == 'POST':
@@ -537,22 +523,17 @@ def reset_success():
         return redirect(url_for('login'))
     return render_template('ResetSuccess.html')
 
-# Functions to store and verify reset codes
-def store_reset_code(email, code):
-    query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
-    cursor.execute(query, (email, code))
-    db_connection.commit()
+@app.route("/generate_words", methods=["GET"])
+def get_words():
+    genre = request.args.get("genre", "").lower()
+    difficulty = request.args.get("difficulty", "easy").lower()
 
-def verify_reset_code(email, code):
-    query = "SELECT * FROM password_resets WHERE email = %s AND code = %s"
-    cursor.execute(query, (email, code))
-    return cursor.fetchone() is not None
+    print(f"Received genre: {genre}, difficulty: {difficulty}")  # Debugging
 
-from werkzeug.security import generate_password_hash
+    words = generate_words(genre, difficulty)
 
-def update_password(email, new_password):
-    hashed_password = generate_password_hash(new_password)  # Hash the password
-    query = "UPDATE users SET password = %s WHERE email = %s"
-    cursor.execute(query, (hashed_password, email))
-    db_connection.commit()
+    return jsonify({"genre": genre, "difficulty": difficulty, "words": words})
 
+@app.route('/tos')
+def tos():
+    return render_template('privpol-and-tos.html')

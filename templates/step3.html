@@ -94,29 +94,25 @@
                 <div class="spacer-20"></div>
                 <h1 class="h1-small">Step Three - Write Your Story!</h1>
                 <div class="spacer-10"></div>
-
                 <!-- AI Generated Words Section -->
                 <div class="input-wrapper">
                     <div>
                         <div class="input-label_top">AI Generated Words</div>
                         <div data-ms-member="skills" class="checkbox_row">
-                            <label for="">Word 1</label>
-                            <label for="">Word 2</label>
-                            <label for="">Word 3</label>
-                            <label for="">Word 4</label>
-                            <label for="">Word 5</label>
-                            <label for="">Word 6</label>
-                            <label for="">Word 7</label>
-                            <label for="">Word 8</label>
+                            <label for="">{{ ", ".join(words) if words else "No words available" }}</label>
                         </div>
+                        
                     </div>
                 </div>
+
+
 
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
                     <label for="field-3" class="input-label">Write your story</label>
                     <textarea class="textarea w-input" maxlength="10000" name="content" data-name="field"
-                        placeholder="Start writing your story here..." id="field-3" data-ms-member="story" required>{% if session.get('draft_id') %}{{ content }}{% endif %}</textarea>
+                        placeholder="Start writing your story here..." id="field-3" data-ms-member="story"
+                        required>{% if session.get('draft_id') %}{{ content }}{% endif %}</textarea>
                 </div>
 
 

@@ -4,7 +4,9 @@ from config import Config
 import smtplib
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-
+import openai
+from flask import jsonify
+import smtplib
 
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
@@ -58,16 +60,47 @@ def get_user_by_username(username):
     return cursor.fetchone()
 
 def save_story(user_id, genre, difficulty, title, description, content, is_draft=False):
-    """
-    Save a story to the database. Returns the ID of the new story.
-    """
     query = """
         INSERT INTO stories (user_id, genre, difficulty, title, description, content, is_draft) 
         VALUES (%s, %s, %s, %s, %s, %s, %s)
     """
     cursor.execute(query, (user_id, genre, difficulty, title, description, content, is_draft))
     db_connection.commit()
-    return cursor.lastrowid  # Return the ID of the newly created story
+    story_id = cursor.lastrowid  # Get the new story's ID
+
+    # Award points based on difficulty
+    points_map = {"easy": 3, "medium": 6, "hard": 9}
+    points = points_map.get(difficulty.lower(), 0)
+
+    if points > 0:
+        query = "UPDATE users SET points_earned = points_earned + %s WHERE id = %s"
+        cursor.execute(query, (points, user_id))
+        db_connection.commit()
+
+        # Check if points update was successful
+        if cursor.rowcount > 0:
+            print(f"✅ Successfully updated points for user {user_id}.")
+        else:
+            print(f"❌ Failed to update points for user {user_id}.")
+
+    return story_id  # Return the new story ID
+
+
+def get_user_points(user_id):
+    # Get points directly from the users table
+    query = "SELECT points_earned FROM users WHERE id = %s"
+    cursor.execute(query, (user_id,))
+    result = cursor.fetchone()
+    user_points = result["points_earned"] if result else 0
+
+
+    # Get follower count points (1 point per follower)
+    query = "SELECT COUNT(*) AS follower_count FROM followers WHERE following_id = %s"
+    cursor.execute(query, (user_id,))
+    follower_points = cursor.fetchone()["follower_count"] or 0
+
+    return user_points + follower_points  # Return the total points
+
 
 def update_draft(draft_id, genre, difficulty, title, description, content):
     """
@@ -124,6 +157,28 @@ def update_password(email, new_password):
 
     print("✅ Password update committed to database")  # Debugging
 
+import google.generativeai as genai
+
+genai.configure(api_key="AIzaSyDj2ipL1_YQo4Q8qhsGqJ41w8UeEp7jQfc")
+
+def generate_words(genre, difficulty):
+    prompt = (
+        f"Generate 10 unique English words related to the {genre} genre that are "
+        f"{'simple and commonly used' if difficulty == 'Easy' else 'moderately complex' if difficulty == 'Medium' else 'advanced and sophisticated'} "
+        f"(only the words, comma-separated)."
+    )
+
+    model = genai.GenerativeModel("gemini-1.5-flash")
+    response = model.generate_content(prompt)
+
+    # Properly split by commas, strip spaces, and filter out any empty values
+    words = [word.strip().capitalize() for word in response.text.strip().split(",") if word.strip()]
+
+    # Ensure we only take the first 10 words in case of AI over-generation
+    numbered_words = [f"{i+1}. {word}" for i, word in enumerate(words[:10])]
+
+    return numbered_words
+
 def add_review(user_id, story_id, comment, rating): #I dont think there is any issue here, this seems to run perfectly fine
     if not rating or not rating.isdigit(): #However, I forcefully made the rating = 1 to see if it was fetching the rating correctly which it is not, unsure if it is due to the route or database issue
         rating = 1
@@ -133,3 +188,37 @@ def add_review(user_id, story_id, comment, rating): #I dont think there is any i
     """
     cursor.execute(query,(user_id, story_id, comment, rating))
     db_connection.commit()
+
+def store_reset_code(email, code):
+    query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
+    cursor.execute(query, (email, code))
+    db_connection.commit()
+
+def verify_reset_code(email, code):
+    query = "SELECT * FROM password_resets WHERE email = %s AND code = %s"
+    cursor.execute(query, (email, code))
+    return cursor.fetchone() is not None
+
+def update_password(email, new_password):
+    hashed_password = generate_password_hash(new_password)  # Hash the password
+    query = "UPDATE users SET password = %s WHERE email = %s"
+    cursor.execute(query, (hashed_password, email))
+    db_connection.commit()
+
+def send_reset_email(email, reset_code):
+    sender_email = Config.MAIL_USERNAME
+    sender_password = Config.MAIL_PASSWORD
+    subject = "Your Password Reset Code"
+    body = f"Your password reset code is: {reset_code}"
+
+    message = f"Subject: {subject}\n\n{body}"
+    
+    try:
+        with smtplib.SMTP_SSL(Config.MAIL_SERVER, Config.MAIL_PORT) as server:
+            print("🔹 Connecting to email server...")  # Debugging
+            server.login(sender_email, sender_password)
+            print(f"✅ Logged in as {sender_email}")  # Debugging
+            server.sendmail(sender_email, email, message)
+            print(f"✅ Email sent to {email}")  # Debugging
+    except Exception as e:
+        print(f"❌ Error sending email: {e}")  # Debugging

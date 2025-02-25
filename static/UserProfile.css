@@ -402,6 +402,10 @@ button {
   right: 0
 }
 
+.text-link-arrow:hover {
+  color: purple;
+}
+
 .w-dropdown-list {
   display: none
 }

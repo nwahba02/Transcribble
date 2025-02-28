@@ -165,6 +165,22 @@ img {
   display: block
 }
 
+.search-button {
+  background-color: #08AEEA; /* Button background color */
+  color: black; /* Text color */
+  border: 2px solid transparent; /* Default border */
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.3s ease; /* Smooth transition */
+  border-radius: 5px;
+}
+
+.search-button:hover {
+  border-color: blue; /* Change border color on hover */
+}
+
+
 .w-button {
   color: #fff;
   line-height: inherit;

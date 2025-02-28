@@ -7,6 +7,7 @@ from app import app
 import openai
 from flask import jsonify
 import smtplib
+import os
 
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
@@ -222,3 +223,10 @@ def send_reset_email(email, reset_code):
             print(f"✅ Email sent to {email}")  # Debugging
     except Exception as e:
         print(f"❌ Error sending email: {e}")  # Debugging
+
+UPLOAD_FOLDER = 'static/uploads'
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+
+# Helper function to check allowed file types
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS

@@ -1,8 +1,10 @@
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
+from models import UPLOAD_FOLDER,allowed_file,add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
+import os
+from werkzeug.utils import secure_filename
 
 
 
@@ -317,21 +319,19 @@ def UserDraft():
 
 
 # User Profile route
-@app.route('/user_profile')
-@app.route('/user_profile/<int:user_id>')
+@app.route('/user_profile', methods=['GET', 'POST'])
+@app.route('/user_profile/<int:user_id>', methods=['GET', 'POST'])
 def UserProfile(user_id=None):
     if user_id is None:
-        # If no user_id is provided, show the current logged-in user's profile
-        user_id = session.get('user_id')  # Ensure user_id is stored in session after login
+        user_id = session.get('user_id')
         if not user_id:
-            return redirect(url_for('login'))  # Redirect to login if not authenticated
+            return redirect(url_for('login'))
 
-    # Get the currently logged-in user's ID from the session
     current_user_id = session.get('user_id')
 
-    # Fetch user details including the id to pass to the template
+    # Fetch user details from the database, including profile picture URL
     user_query = """
-        SELECT id, username, bio, points_earned 
+        SELECT id, username, bio, points_earned, profile_pic
         FROM users 
         WHERE id = %s
     """
@@ -341,7 +341,29 @@ def UserProfile(user_id=None):
     if user is None:
         return "User not found", 404
 
-    # Fetch user's submitted stories
+    # Handle profile picture upload
+    if request.method == 'POST':
+        if 'profile_picture' in request.files:
+            file = request.files['profile_picture']
+            if file and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                filepath = os.path.join(UPLOAD_FOLDER, filename)  # Save the file in the uploads folder
+                file.save(filepath)
+
+                # Update the profile picture filename (not full path) in the database
+                update_picture_query = """
+                    UPDATE users SET profile_pic = %s WHERE id = %s
+                """
+                cursor.execute(update_picture_query, (filename, user_id))
+                db_connection.commit()
+
+                # Reload the user info after the update
+                cursor.execute(user_query, (user_id,))
+                user = cursor.fetchone()
+
+                return redirect(url_for('UserProfile', user_id=user_id))
+
+    # Fetch user stories and followers
     stories_query = """
         SELECT id, title, description 
         FROM stories 
@@ -350,7 +372,6 @@ def UserProfile(user_id=None):
     cursor.execute(stories_query, (user_id,))
     stories = cursor.fetchall()
 
-    # Fetch the followers of the user
     followers_query = """
         SELECT users.id, users.username 
         FROM followers
@@ -360,7 +381,7 @@ def UserProfile(user_id=None):
     cursor.execute(followers_query, (user_id,))
     followers = cursor.fetchall()
 
-    # Check if the current user is following this profile user
+    # Check if the current user is following this user
     follow_status_query = """
         SELECT 1 FROM followers 
         WHERE follower_id = %s AND followed_id = %s
@@ -372,10 +393,11 @@ def UserProfile(user_id=None):
         'UserProfile.html',
         user=user,
         stories=stories,
-        followers=followers,           # Pass followers data to the template
+        followers=followers,
         current_user_id=current_user_id,
         is_following=is_following
     )
+
 
 
 

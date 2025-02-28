@@ -162,31 +162,3 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
-
-function fetchWords() {
-  let genre = document.getElementById("genre").value;
-  let difficulty = document.getElementById("difficulty").value;
-  
-  if (!genre || !difficulty) {
-      alert("Please select both genre and difficulty!");
-      return;
-  }
-  
-  fetch(`/generate_words?genre=${genre}&difficulty=${difficulty}`)
-      .then(response => response.json())
-      .then(data => {
-          // Display words in the corresponding labels
-          let words = data.words;
-          for (let i = 0; i < 8; i++) {
-              let label = document.querySelectorAll(".checkbox_row label")[i];
-              if (i < words.length) {
-                  label.textContent = words[i];
-              } else {
-                  label.textContent = `Word ${i + 1}`;
-              }
-          }
-      })
-      .catch(error => {
-          console.error("Error fetching words:", error);
-      });
-}

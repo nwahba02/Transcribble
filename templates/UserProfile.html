@@ -65,10 +65,25 @@
     </div>
   </div>
 
-
   <div class="div-block-2">
     <h3 class="heading-2">{{ user['username'] }}</h3> <!-- Dynamic Username -->
+    <div class="profile-picture-container">
+      <img src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}" 
+           alt="Profile Picture" class="profile-picture">
+    </div>
+  </div>
   
+    
+
+
+<!-- Upload Profile Picture Form -->
+<form action="{{ url_for('UserProfile') }}" method="POST" enctype="multipart/form-data">
+  <label for="profile_picture">Upload New Profile Picture:</label>
+  <input type="file" name="profile_picture" id="profile_picture" accept="image/*">
+  <button type="submit" class="button-4 w-button">Upload</button>
+</form>
+
+
     <!-- Display Follow/Unfollow button based on follow status -->
     {% if user['id'] != current_user_id %}
       {% if is_following %}
@@ -83,10 +98,6 @@
         </form>
       {% endif %}
     {% endif %}
-  </div>
-  
-
-
 
   <!-- FAQ Section -->
   <section class="combine-section_faq1">

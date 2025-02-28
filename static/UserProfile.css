@@ -761,6 +761,13 @@ a {
   color: #7a1ea1;         /* Darker red on hover */
 }
 
+.profile-picture {
+  width: 200px;  /* Adjust the width as needed */
+  height: 200px; /* Adjust the height as needed */
+  object-fit: cover; /* Ensures the image is cropped to fit the fixed size */
+  border-radius: 50%; /* Makes the profile picture circular, remove if you want a square */
+}
+
 
 .button-primary:hover {
   color: #fff;

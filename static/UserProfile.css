@@ -1304,10 +1304,10 @@ a {
 }
 
 .div-block-2 {
-  margin-top: 20px;
-  margin-left: 21px;
-  margin-right: 21px;
-  background-color: #eff3f7
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers content horizontally */
+  text-align: center; /* Centers text */
 }
 
 .image-4 {
@@ -1317,8 +1317,55 @@ a {
   transform: translate(140px)
 }
 
+/* Centering the username */
 .heading-2 {
-  padding-left: 141px
+  margin-top: 10px; /* Adjust this based on how far you want the text below the picture */
+  font-size: 2rem; /* Adjust text size as needed */
+  font-weight: bold;
+}
+
+/* Center the profile picture upload form */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: -10px;
+  text-align: center; /* Center the text */
+  padding-bottom: 20px;
+}
+
+/* Center the label */
+.form-container label {
+  margin-bottom: 10px; /* Space between label and input */
+  text-align: center;
+}
+
+/* Add the class to the label to shift it to the right */
+.label-right {
+  margin-left: 100px;  /* Shift the label to the right by 20px */
+}
+
+
+/* Ensure file input and button align properly */
+.form-container input[type="file"], .form-container button {
+  width: 100%;
+  max-width: 250px;  /* Adjust max-width as needed */
+  margin: 5px 0;
+}
+
+/* Optional: style the button */
+.form-container button {
+  padding: 10px;
+  background-color: #08AEEA ;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background-color: #08AE ;
 }
 
 .combine-text-size-regular {
@@ -1396,8 +1443,79 @@ a {
   width: 100%;
   max-width: 58rem;
   margin-left: auto;
-  margin-right: auto
+  margin-right: auto;
+  border-radius: 15px; /* Adjust the radius as needed */
+  padding: 20px; 
 }
+
+/* General Container for the section */
+.combine-section_faq1 {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+/* Profile picture container styles */
+.profile-picture-container {
+  width: 100%;
+  text-align: center; /* Center image inside the container */
+  position: relative;
+  padding-top: 10px;
+}
+
+/* Profile picture image */
+.profile-picture {
+  width: 150px; /* Fixed size for profile picture */
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+/* FAQ Section */
+.combine-container-medium {
+  position: relative;
+  width: 100%;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+/* For the FAQ accordion elements */
+.combine-faq1_accordion {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.combine-faq1_question {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.combine-faq1_answer {
+  font-size: 1rem;
+  padding-top: 10px;
+}
+
+/* Ensuring the FAQ sections adjust nicely when resized */
+@media screen and (max-width: 768px) {
+  .profile-picture-container {
+    padding-top: 30px;
+  }
+
+  .profile-picture {
+    width: 120px;
+    height: 120px;
+  }
+
+  .combine-container-medium {
+    padding: 10px;
+  }
+}
+
 
 .combine-container-small {
   width: 100%;
@@ -1455,7 +1573,6 @@ a {
 }
 
 .button-4 {
-  margin-left: 145px;
   color: #fff;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1467,9 +1584,26 @@ a {
   font-weight: 700;
   font-family: system-ui;
   border-radius: 10px;
-  margin-top: 10px;
-  box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, .3);
+  display: block;         /* Make it a block element */
+  margin: 10px auto;      /* Center it horizontally */
 }
+
+.button-5 {
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background-color: #08aeea;
+  padding: 12px 25px;
+  font-size: 12px;
+  line-height: 20px;
+  transition: all .2s;
+  font-weight: 700;
+  font-family: system-ui;
+  border-radius: 10px;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, .3);
+}
+
 
 
 @media screen and (max-width:991px) {

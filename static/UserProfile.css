@@ -1383,16 +1383,26 @@ a {
   cursor: pointer
 }
 
+.combine-faq1_question {
+  position: relative;
+  padding-left: 40px; /* Adds space for the icon */
+}
+
 .combine-faq1_question::before {
-  content: '+';
+  content: '+'; /* Default content */
   position: absolute;
-  left: 0;
+  left: 10px; /* Space from the left edge */
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%); /* Vertically center */
   font-size: 30px;
   color: #333;
-  transition: transform .2s ease
+  transition: transform .2s ease, content .2s ease; /* Smooth transition for both */
 }
+
+.combine-faq1_accordion.active .combine-faq1_question::before {
+  content: '-'; /* Change to minus when the accordion is expanded */
+}
+
 
 .combine-faq1_answer {
   display: none

@@ -115,6 +115,36 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. FAQ Toggle Functionality
+      const faqAccordions = document.querySelectorAll(".combine-faq1_accordion");
+    
+      faqAccordions.forEach((accordion) => {
+        const question = accordion.querySelector(".combine-faq1_question");
+        const answer = accordion.querySelector(".combine-faq1_answer");
+    
+        // Append a span for the + and - sign
+        const icon = document.createElement("span");
+        icon.classList.add("faq-toggle-icon");
+        icon.textContent = "+"; // Default state
+        question.prepend(icon);
+    
+        question.addEventListener("click", function () {
+          // Toggle active class
+          accordion.classList.toggle("active");
+    
+          // Show/hide the answer section
+          if (accordion.classList.contains("active")) {
+            answer.style.display = "block";
+            icon.textContent = "-"; // Change to "-" when expanded
+          } else {
+            answer.style.display = "none";
+            icon.textContent = "+"; // Change back to "+"
+          }
+        });
+      });
+    });    
+
     // Previous Button
     prevButton.addEventListener("click", function () {
       if (currentSlideIndex > 0) {

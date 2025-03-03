@@ -22,10 +22,10 @@ db_connection = mysql.connector.connect(
 cursor = db_connection.cursor(dictionary=True)
 
 # Function to add a new user
-def add_user(username, email, password):
+def add_user(first_name, last_name, username, email, password):
     hashed_password = generate_password_hash(password)
-    query = "INSERT INTO users (username, email, password) VALUES (%s, %s, %s)"
-    cursor.execute(query, (username, email, hashed_password))
+    query = "INSERT INTO users (first_name, last_name, username, email, password) VALUES (%s, %s, %s, %s, %s)"
+    cursor.execute(query, (first_name, last_name, username, email, hashed_password))
     db_connection.commit()
 
 # Function to verify login credentials

@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import UPLOAD_FOLDER,allowed_file,add_review, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
+from models import UPLOAD_FOLDER,allowed_file,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
 import os
@@ -347,35 +347,12 @@ def UserProfile(user_id=None):
     if user is None:
         return "User not found", 404
 
-    # Handle profile picture upload
-    if request.method == 'POST':
-        if 'profile_picture' in request.files:
-            file = request.files['profile_picture']
-            if file and allowed_file(file.filename):
-                filename = secure_filename(file.filename)
-                filepath = os.path.join(UPLOAD_FOLDER, filename)  # Save the file in the uploads folder
-                file.save(filepath)
-
-                # Update the profile picture filename (not full path) in the database
-                update_picture_query = """
-                    UPDATE users SET profile_pic = %s WHERE id = %s
-                """
-                cursor.execute(update_picture_query, (filename, user_id))
-                db_connection.commit()
-
-                # Reload the user info after the update
-                cursor.execute(user_query, (user_id,))
-                user = cursor.fetchone()
-
-                return redirect(url_for('UserProfile', user_id=user_id))
-
     # Fetch user stories and followers
     stories_query = """
-        SELECT id, title, description
+        SELECT id, title, description,difficulty,genre
         FROM stories
         WHERE user_id = %s AND is_draft = 0
     """
-
     cursor.execute(stories_query, (user_id,))
     stories = cursor.fetchall()
 
@@ -396,14 +373,20 @@ def UserProfile(user_id=None):
     cursor.execute(follow_status_query, (current_user_id, user_id))
     is_following = cursor.fetchone() is not None
 
+    # Get the user's points from the get_user_points function
+    user_points = get_user_points(user_id)
+
+    # Return the profile page with user data, stories, followers, and points
     return render_template(
         'UserProfile.html',
         user=user,
         stories=stories,
         followers=followers,
         current_user_id=current_user_id,
-        is_following=is_following
+        is_following=is_following,
+        user_points=user_points  # Pass calculated points to the template
     )
+
 
 
 

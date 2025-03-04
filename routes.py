@@ -124,7 +124,12 @@ def step3():
                     update_draft(draft_id, genre, difficulty, title, description, content)
                 else:  # Save new draft
                     draft_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=True)
-                    session['draft_id'] = draft_id  # Store the new draft ID in the session
+                    session.pop('genre', None)
+                    session.pop('difficulty', None)
+                    session.pop('title', None)
+                    session.pop('description', None)
+                    session.pop('content', None)
+                    session.pop('draft_id', None)  # Clear draft ID from session
                 return redirect(url_for('UserDraft'))  # Redirect to "My Drafts"
             else:  # If submitting as a completed story
                 save_story(user_id, genre, difficulty, title, description, content, is_draft=False)
@@ -275,11 +280,12 @@ def dashboard():
     # Query to fetch stories along with their authors' usernames and IDs
     query = """
         SELECT stories.id, stories.title, stories.genre, stories.description, 
-               users.id AS user_id, users.username AS author_name
+           users.id AS user_id, users.username AS author_name
         FROM stories
         JOIN users ON stories.user_id = users.id
-        WHERE 1=1
+        WHERE stories.is_draft = FALSE
     """
+
     params = []
 
     if name_filter:

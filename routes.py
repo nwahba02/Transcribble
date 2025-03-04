@@ -35,6 +35,8 @@ def register():
     from models import add_user, get_user_by_email, get_user_by_username
 
     if request.method == 'POST':
+        first_name = request.form['first_name']
+        last_name = request.form['last_name']
         username = request.form['Name']
         email = request.form['Email-Two-2']
         password = request.form['Password-Two-2']
@@ -48,7 +50,7 @@ def register():
             return redirect(url_for('register'))
 
         # If the user doesn't exist, proceed to create the user
-        add_user(username, email, password)
+        add_user(first_name, last_name, username, email, password)
         flash("Account created successfully!", "success")
         return redirect(url_for('login'))
 
@@ -138,8 +140,6 @@ def step3():
     # Preload draft content if available
     content = session.get('content', '')  # Retrieve content if coming from a draft
     return render_template('step3.html', content=content, words=words)  # Pass the generated words to the template
-
-
 
 
 
@@ -365,10 +365,11 @@ def UserProfile(user_id=None):
 
     # Fetch user stories and followers
     stories_query = """
-        SELECT id, title, description 
-        FROM stories 
-        WHERE user_id = %s
+        SELECT id, title, description
+        FROM stories
+        WHERE user_id = %s AND is_draft = 0
     """
+
     cursor.execute(stories_query, (user_id,))
     stories = cursor.fetchall()
 

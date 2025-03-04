@@ -69,38 +69,53 @@ def save_story(user_id, genre, difficulty, title, description, content, is_draft
     db_connection.commit()
     story_id = cursor.lastrowid  # Get the new story's ID
 
-    # Award points based on difficulty
-    points_map = {"easy": 3, "medium": 6, "hard": 9}
-    points = points_map.get(difficulty.lower(), 0)
-
-    if points > 0:
-        query = "UPDATE users SET points_earned = points_earned + %s WHERE id = %s"
-        cursor.execute(query, (points, user_id))
-        db_connection.commit()
-
-        # Check if points update was successful
-        if cursor.rowcount > 0:
-            print(f"✅ Successfully updated points for user {user_id}.")
-        else:
-            print(f"❌ Failed to update points for user {user_id}.")
-
     return story_id  # Return the new story ID
 
 
 def get_user_points(user_id):
-    # Get points directly from the users table
-    query = "SELECT points_earned FROM users WHERE id = %s"
+    # Get points based on stories' difficulty
+    query = """
+    SELECT SUM(CASE WHEN difficulty = 'easy' THEN 3 
+                     WHEN difficulty = 'medium' THEN 6 
+                     WHEN difficulty = 'hard' THEN 9 
+                     ELSE 0 END) AS total_points
+    FROM stories
+    WHERE user_id = %s AND is_draft = FALSE
+    """
     cursor.execute(query, (user_id,))
-    result = cursor.fetchone()
-    user_points = result["points_earned"] if result else 0
+    result = cursor.fetchone()  # Fetch the result
+
+    # Get points from stories
+    total_points = result['total_points'] if result else 0
+
+    # Get the number of followers
+    followers_query = """
+    SELECT COUNT(*) AS follower_count
+    FROM followers
+    WHERE followed_id = %s
+    """
+    cursor.execute(followers_query, (user_id,))
+    followers_result = cursor.fetchone()  # Fetch the follower count
+
+    # Add 1 point for each follower
+    total_points += followers_result['follower_count'] if followers_result else 0
+
+    # Update points_earned in the users table
+    update_points_query = """
+    UPDATE users
+    SET points_earned = %s
+    WHERE id = %s
+    """
+    cursor.execute(update_points_query, (total_points, user_id))
+    db_connection.commit()  # Commit the changes to the database
+
+    return total_points  # Return the calculated total points
 
 
-    # Get follower count points (1 point per follower)
-    query = "SELECT COUNT(*) AS follower_count FROM followers WHERE following_id = %s"
-    cursor.execute(query, (user_id,))
-    follower_points = cursor.fetchone()["follower_count"] or 0
 
-    return user_points + follower_points  # Return the total points
+
+
+
 
 
 def update_draft(draft_id, genre, difficulty, title, description, content):

@@ -97,9 +97,18 @@
                 <!-- AI Generated Words Section -->
                 <div class="input-wrapper">
                     <div>
-                        <div class="input-label_top">AI Generated Words</div>
-                        <div data-ms-member="skills" class="checkbox_row">
-                            <label for="">{{ ", ".join(words) if words else "No words available" }}</label>
+                        <div class="input-label_top">Below are the list of words that are generated based on your selections in Step One. Be sure to include all of them before you publish your story!</div>
+                        <div class="word-container">
+                            <div class="column">
+                                {% for word in words[:5] %}
+                                    <p>{{ word }}</p>
+                                {% endfor %}
+                            </div>
+                            <div class="column">
+                                {% for word in words[5:] %}
+                                    <p>{{ word }}</p>
+                                {% endfor %}
+                            </div>
                         </div>
                         
                     </div>
@@ -124,7 +133,7 @@
                         Draft</button>
                     <div class="spacer-10"></div>
                     <!-- Submit Story Button -->
-                    <button type="submit" name="save_story" value="true" class="button in-form w-button">Submit
+                    <button type="submit" name="save_story" value="true" class="button in-form w-button">Publish
                         Story</button>
                 </div>
             </form>

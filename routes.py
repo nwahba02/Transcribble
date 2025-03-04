@@ -143,8 +143,6 @@ def step3():
 
 
 
-
-
 @app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])
 def edit_draft(draft_id):
     if 'user_id' not in session:
@@ -367,10 +365,11 @@ def UserProfile(user_id=None):
 
     # Fetch user stories and followers
     stories_query = """
-        SELECT id, title, description 
-        FROM stories 
-        WHERE user_id = %s
+        SELECT id, title, description
+        FROM stories
+        WHERE user_id = %s AND is_draft = 0
     """
+
     cursor.execute(stories_query, (user_id,))
     stories = cursor.fetchall()
 

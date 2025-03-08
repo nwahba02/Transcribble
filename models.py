@@ -85,8 +85,8 @@ def get_user_points(user_id):
     cursor.execute(query, (user_id,))
     result = cursor.fetchone()  # Fetch the result
 
-    # Get points from stories
-    total_points = result['total_points'] if result else 0
+    # Get points from stories, handle None if no result
+    total_points = result['total_points'] if result and result['total_points'] is not None else 0
 
     # Get the number of followers
     followers_query = """
@@ -97,8 +97,8 @@ def get_user_points(user_id):
     cursor.execute(followers_query, (user_id,))
     followers_result = cursor.fetchone()  # Fetch the follower count
 
-    # Add 1 point for each follower
-    total_points += followers_result['follower_count'] if followers_result else 0
+    # Add 1 point for each follower, handle None if no result
+    total_points += followers_result['follower_count'] if followers_result and followers_result['follower_count'] is not None else 0
 
     # Update points_earned in the users table
     update_points_query = """
@@ -110,6 +110,7 @@ def get_user_points(user_id):
     db_connection.commit()  # Commit the changes to the database
 
     return total_points  # Return the calculated total points
+
 
 def update_draft(draft_id, genre, difficulty, title, description, content):
     """

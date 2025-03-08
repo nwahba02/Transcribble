@@ -420,7 +420,7 @@ def UserProfile(user_id=None):
 
     # Fetch user stories and followers
     stories_query = """
-        SELECT id, title, description,difficulty,genre
+        SELECT id, title, description, difficulty, genre
         FROM stories
         WHERE user_id = %s AND is_draft = 0
     """
@@ -436,6 +436,16 @@ def UserProfile(user_id=None):
     cursor.execute(followers_query, (user_id,))
     followers = cursor.fetchall()
 
+    # Fetch users that the viewed profile user (user_id) is following
+    following_query = """
+        SELECT users.id, users.username 
+        FROM followers
+        JOIN users ON followers.followed_id = users.id
+        WHERE followers.follower_id = %s
+    """
+    cursor.execute(following_query, (user_id,))  # Change current_user_id to user_id
+    following = cursor.fetchall()
+
     # Check if the current user is following this user
     follow_status_query = """
         SELECT 1 FROM followers 
@@ -447,18 +457,17 @@ def UserProfile(user_id=None):
     # Get the user's points from the get_user_points function
     user_points = get_user_points(user_id)
 
-    # Return the profile page with user data, stories, followers, and points
+    # Return the profile page with user data, stories, followers, following, and points
     return render_template(
         'UserProfile.html',
         user=user,
         stories=stories,
         followers=followers,
+        following=following,  # Pass following list of the viewed user to the template
         current_user_id=current_user_id,
         is_following=is_following,
         user_points=user_points  # Pass calculated points to the template
     )
-
-
 
 
 

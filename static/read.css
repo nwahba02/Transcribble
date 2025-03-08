@@ -907,7 +907,8 @@ h1 {
 }
 
 .review-comment {
-  font-size: 14px;
+  padding-top: 10px;
+  font-size: 17px;
   color: #000;
   flex: 1; /* Allows comment to take up remaining space */
 }

@@ -245,3 +245,32 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 # Helper function to check allowed file types
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def save_ai_words(story_id, words):
+    """Saves AI-generated words to the database."""
+    if not story_id or not words:
+        return  # Ensure we have a valid story ID and word list
+
+    # Prepare SQL statement to insert words into the `ai_words` table
+    sql = """
+    INSERT INTO AI_words (story_id, word1, word2, word3, word4, word5, word6, word7, word8, word9, word10)
+    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+    """
+    
+    values = (
+        story_id,
+        words[0] if len(words) > 0 else None,
+        words[1] if len(words) > 1 else None,
+        words[2] if len(words) > 2 else None,
+        words[3] if len(words) > 3 else None,
+        words[4] if len(words) > 4 else None,
+        words[5] if len(words) > 5 else None,
+        words[6] if len(words) > 6 else None,
+        words[7] if len(words) > 7 else None,
+        words[8] if len(words) > 8 else None,
+        words[9] if len(words) > 9 else None
+    )
+    
+    # Execute the SQL query and commit the transaction
+    cursor.execute(sql, values)
+    db_connection.commit()

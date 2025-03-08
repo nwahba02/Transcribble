@@ -81,7 +81,7 @@
     <div class="section">
         <div class="form-block_medium w-form">
             <!-- Step Form for Writing Story -->
-            <form action="{{ url_for('step3') }}" method="post" class="form-container">
+            <form id="story-form" action="{{ url_for('step3') }}" method="post" class="form-container">
                 <div class="spacer-30"></div>
 
                 <!-- Step Indicator -->
@@ -97,24 +97,22 @@
                 <!-- AI Generated Words Section -->
                 <div class="input-wrapper">
                     <div>
-                        <div class="input-label_top">Below are the list of words that are generated based on your selections in Step One. Be sure to include all of them before you publish your story!</div>
+                        <div class="input-label_top">Below are the list of words that are generated based on your
+                            selections in Step One. Be sure to include all of them before you publish your story!</div>
                         <div class="word-container">
                             <div class="column">
                                 {% for word in words[:5] %}
-                                    <p>{{ word }}</p>
+                                <p>{{ word }}</p>
                                 {% endfor %}
                             </div>
                             <div class="column">
                                 {% for word in words[5:] %}
-                                    <p>{{ word }}</p>
+                                <p>{{ word }}</p>
                                 {% endfor %}
                             </div>
                         </div>
-                        
                     </div>
                 </div>
-
-
 
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
@@ -123,8 +121,6 @@
                         placeholder="Start writing your story here..." id="field-3" data-ms-member="story"
                         required>{% if session.get('draft_id') %}{{ content }}{% endif %}</textarea>
                 </div>
-
-
 
                 <!-- Save Draft and Submit Story Buttons -->
                 <div class="form-row margin-bottom">
@@ -136,7 +132,24 @@
                     <button type="submit" name="save_story" value="true" class="button in-form w-button">Publish
                         Story</button>
                 </div>
+
+                <!-- Flash Messages (Error or Success) -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                {% if category == 'error' %}
+                <!-- Display the error message in red label -->
+                <div style="color: red; font-weight: bold; padding: 10px;">
+                    {{ message }}
+                </div>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
             </form>
+
+            
+
         </div>
     </div>
 

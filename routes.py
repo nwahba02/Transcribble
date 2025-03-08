@@ -1,11 +1,11 @@
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import UPLOAD_FOLDER,allowed_file,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
+from models import UPLOAD_FOLDER,allowed_file,save_ai_words,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
 import os
 from werkzeug.utils import secure_filename
-
+import re
 
 
 # Default route
@@ -66,6 +66,16 @@ def home():
 def step1():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
+    
+    session.pop('genre', None)
+    session.pop('difficulty', None)
+    session.pop('title', None)
+    session.pop('description', None)
+    session.pop('content', None)
+    session.pop('draft_id', None)
+    session.pop('ai_words', None)
+
+    session['came_from_step1_or_2'] = True  # Mark that we are coming from Step 1
     genre = request.args.get('genre')
     difficulty = request.args.get('difficulty')
 
@@ -83,6 +93,7 @@ def step2():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
     # Retrieve query parameters from the URL
+    session['came_from_step1_or_2'] = True  # Mark that we are coming from Step 2
     title = request.args.get('title')
     description = request.args.get('description')
 
@@ -99,19 +110,39 @@ def step3():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
 
-    # Generate the AI words for the genre based on difficulty
-    genre = session.get('genre', 'romance')  # Default to 'fantasy' if genre is not set
-    difficulty = session.get('difficulty', 'easy')  # Default to 'easy' if difficulty is not set
-    words = generate_words(genre, difficulty)  # Pass both genre and difficulty
-    print(genre)
-    print(difficulty)
+    genre = session.get('genre', 'romance')
+    difficulty = session.get('difficulty', 'easy')
+
+    # Ensure AI words stay the same
+    if 'ai_words' not in session:
+        session['ai_words'] = generate_words(genre, difficulty)
+    
+    # Fix potential IndexError issue
+    words = []
+    for word in session['ai_words']:
+        if ". " in word:
+            words.append(word.split('. ', 1)[1].capitalize())  # Remove number and capitalize
+        else:
+            words.append(word.capitalize())  # Just capitalize if no number exists
+
+    response = {"status": "success", "message": ""}
+    print("Generated AI Words:", words)  # Debugging
 
     if request.method == 'POST':
-        content = request.form.get('content')  # Retrieve story content from the form
-        save_draft = request.form.get('save_draft')  # Check if "Save Draft" was clicked
-        draft_id = session.get('draft_id')  # Retrieve draft ID if editing an existing draft
+        content = request.form.get('content')
+        save_draft_flag = request.form.get('save_draft')
+        save_story_flag = request.form.get('save_story')
+        draft_id = session.get('draft_id')
 
-        # Save as draft or as a completed story
+        # Only validate AI words if submitting the story
+        if save_story_flag:
+            words_used = sum(1 for word in words if word in content)
+            if words_used < 10:
+                response["status"] = "error"
+                response["message"] = f"You must use all 10 AI words in your story before submitting! Words Used: {words_used}/10"
+                flash(response["message"], "error")
+                return render_template('step3.html', content=content, words=words)  # Re-render with error
+
         if content:
             user_id = session['user_id']
             genre = session.get('genre')
@@ -119,33 +150,48 @@ def step3():
             title = session.get('title')
             description = session.get('description')
 
-            if save_draft:  # If saving as a draft
-                if draft_id:  # Update existing draft
+            if save_draft_flag:  # Save draft (no AI word check)
+                if draft_id:
                     update_draft(draft_id, genre, difficulty, title, description, content)
-                else:  # Save new draft
+                    session.pop('genre', None)
+                    session.pop('difficulty', None)
+                    session.pop('title', None)
+                    session.pop('description', None)
+                    session.pop('content', None)
+                    session.pop('draft_id', None)
+                    print("I am editing an old Draft")
+                else:
                     draft_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=True)
                     session.pop('genre', None)
                     session.pop('difficulty', None)
                     session.pop('title', None)
                     session.pop('description', None)
                     session.pop('content', None)
-                    session.pop('draft_id', None)  # Clear draft ID from session
-                return redirect(url_for('UserDraft'))  # Redirect to "My Drafts"
-            else:  # If submitting as a completed story
-                save_story(user_id, genre, difficulty, title, description, content, is_draft=False)
-                # Clear session data after saving the story
+                    session.pop('draft_id', None)
+                    print("This is a new Draft")
+
+                save_ai_words(draft_id, words)
+                flash("Draft saved successfully.", "success")
+                print("Session data:", session)
+                return redirect(url_for('UserDraft'))
+
+            elif save_story_flag:  # Submit completed story
+                story_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=False)
+                save_ai_words(story_id, words)
+
+                # Clear session after saving the story
+                session.pop('ai_words', None)
                 session.pop('genre', None)
                 session.pop('difficulty', None)
                 session.pop('title', None)
                 session.pop('description', None)
                 session.pop('content', None)
-                session.pop('draft_id', None)  # Clear draft ID from session
-                return redirect(url_for('UserProfile'))  # Redirect to user profile
+                session.pop('draft_id', None)
 
-    # Preload draft content if available
-    content = session.get('content', '')  # Retrieve content if coming from a draft
-    return render_template('step3.html', content=content, words=words)  # Pass the generated words to the template
+                flash("Story submitted successfully!", "success")
+                return redirect(url_for('UserProfile'))
 
+    return render_template('step3.html', content=session.get('content', ''), words=words)
 
 
 @app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])
@@ -493,7 +539,6 @@ def password_reset():
         user = get_user_by_email(email)
         if user:
             reset_code = random.randint(100000, 999999)  # Generate 6-digit code
-            print(f"🔹 Generated Reset Code for {email}: {reset_code}")  # Debugging
             store_reset_code(email, reset_code)  # Save to database
             send_reset_email(email, reset_code)  # Send email
             session['reset_email'] = email  # Store email in session for verification
@@ -510,13 +555,8 @@ def reset_confirmation():
         entered_code = request.form.get('code')
         new_password = request.form.get('password')  # ✅ Get new password from form
 
-        # Debugging: Print received values
-        print(f"🔹 Received reset code: {entered_code} for {email}")
-        print(f"🔹 New password: {new_password}")
-
         if verify_reset_code(email, entered_code):  # ✅ Check if code matches
             update_password(email, new_password)  # ✅ Call function to update password
-            print("✅ Password updated successfully!")  # Debugging
             flash("Password reset successful. You can now log in with your new password.", "success")
             return redirect(url_for('reset_success'))
         else:
@@ -539,9 +579,6 @@ def reset_success():
 def get_words():
     genre = request.args.get("genre", "").lower()
     difficulty = request.args.get("difficulty", "easy").lower()
-
-    print(f"Received genre: {genre}, difficulty: {difficulty}")  # Debugging
-
     words = generate_words(genre, difficulty)
 
     return jsonify({"genre": genre, "difficulty": difficulty, "words": words})

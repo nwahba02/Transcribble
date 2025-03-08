@@ -160,9 +160,16 @@
                     {{ review.username }}
                 </a>
                 <div class="review-details">
-                    <span class="review-rating"><strong>Rating:</strong> {{ review.rating }}/5</span>
-                    <span class="review-comment">{{ review.comment }}</span>
+                    <span class="review-rating"><strong>Rating:</strong> 
+                        {% for i in range(review.rating) %}
+                          ★
+                        {% endfor %}
+                        {% for i in range(5 - review.rating) %}
+                          ☆
+                        {% endfor %}
+                      </span>     
                 </div>
+                <div class="review-comment">{{ review.comment }}</div>
 
                 <!-- Reply Form -->
                 <form method="POST"

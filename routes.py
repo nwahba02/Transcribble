@@ -59,7 +59,21 @@ def register():
 # Homepage route
 @app.route('/home')
 def home():
-    return render_template('home.html')
+    query = """
+        SELECT id, username, first_name, last_name, profile_pic, bio, points_earned
+        FROM users
+        ORDER BY points_earned DESC
+        LIMIT 2;
+    """
+    cursor.execute(query)
+    top_users = cursor.fetchall()
+
+    # Debugging: Print the top_users to ensure data is fetched correctly
+    print("Top Users Data:", top_users)  # This will show in your terminal
+
+    return render_template('home.html', top_users=top_users)
+
+
 
 # Write a Story route
 @app.route('/step1', methods=['GET'])

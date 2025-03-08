@@ -101,6 +101,24 @@ th {
   font-family: webflow-icons !important
 }
 
+/* Profile picture container styles */
+.profile-picture-container {
+  width: 100%;
+  text-align: center; /* Center image inside the container */
+  position: relative;
+  padding-top: 10px;
+}
+
+.profile-picture {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  float: left; /* Moves the image to the left */
+  margin-right: 20px; /* Adds space to the right of the image if needed */
+}
+
+
 .w-icon-slider-right:before {
   content: "î˜€"
 }
@@ -737,6 +755,10 @@ button {
   background-color: #32343a
 }
 
+.button-primary-5:hover {
+  color: #fff;
+  background-color: #32343a
+}
 .button-primary:active {
   background-color: #43464d
 }

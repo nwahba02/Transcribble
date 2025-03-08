@@ -125,6 +125,8 @@
                 <!-- Save Draft and Submit Story Buttons -->
                 <div class="form-row margin-bottom">
                     <!-- Save Draft Button -->
+                    <a href="{{ url_for('step2') }}" class="button in-form w-button">Previous Step</a>
+                    <div class="spacer-10"></div>
                     <button type="submit" name="save_draft" value="true" class="button in-form w-button">Save
                         Draft</button>
                     <div class="spacer-10"></div>
@@ -148,7 +150,7 @@
                 {% endwith %}
             </form>
 
-            
+
 
         </div>
     </div>

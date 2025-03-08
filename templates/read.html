@@ -153,8 +153,8 @@
             <div class="spacer-10"></div>
 
             <!-- Review List -->
-            {% if reviews %}
-            {% for review in reviews %}
+            {% if reviews_by_parent %}
+            {% for review in reviews_by_parent['root'] %}
             <div class="review-card">
                 <a href="{{ url_for('UserProfile', user_id=review.user_id) }}" class="review-username">
                     {{ review.username }}
@@ -163,11 +163,30 @@
                     <span class="review-rating"><strong>Rating:</strong> {{ review.rating }}/5</span>
                     <span class="review-comment">{{ review.comment }}</span>
                 </div>
+
+                <!-- Reply Form -->
+                <form method="POST"
+                    action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}">
+                    <textarea name="comment" placeholder="Write a reply..." required></textarea>
+                    <button type="submit" class="button2">Reply</button>
+                </form>
+
+                <!-- Display replies -->
+                {% if review.id in reviews_by_parent %}
+                <div class="replies">
+                    {% for reply in reviews_by_parent[review.id] %}
+                    <div class="reply-card">
+                        <a href="{{ url_for('UserProfile', user_id=reply.user_id) }}" class="reply-username">
+                            {{ reply.username }}
+                        </a>
+                        <div class="reply-details">
+                            <span class="reply-comment">{{ reply.comment }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
             </div>
-            
-            
-            
-            
             {% endfor %}
             {% else %}
             <p>No reviews yet. Be the first to review!</p>
@@ -175,8 +194,10 @@
         </div>
     </section>
 
+
     <!-- Scripts -->
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
 
 </body>
+
 </html>

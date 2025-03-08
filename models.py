@@ -111,13 +111,6 @@ def get_user_points(user_id):
 
     return total_points  # Return the calculated total points
 
-
-
-
-
-
-
-
 def update_draft(draft_id, genre, difficulty, title, description, content):
     """
     Update an existing draft in the database.
@@ -195,15 +188,20 @@ def generate_words(genre, difficulty):
 
     return numbered_words
 
-def add_review(user_id, story_id, comment, rating): #I dont think there is any issue here, this seems to run perfectly fine
-    if not rating or not rating.isdigit(): #However, I forcefully made the rating = 1 to see if it was fetching the rating correctly which it is not, unsure if it is due to the route or database issue
-        rating = 1
+def add_review(user_id, story_id, comment, rating, parent_review_id=None):
+    if not rating or not rating.isdigit():
+        rating = 1  # Default rating if none provided or invalid
+
+    # If it's a reply, parent_review_id should be passed. If it's None, it's a regular review.
+    print(f"Adding review for story_id {story_id}, parent_review_id {parent_review_id}")
+
     query = """
-        INSERT INTO reviews (user_id, story_id, comment, rating) 
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO reviews (user_id, story_id, comment, rating, parent_review_id) 
+        VALUES (%s, %s, %s, %s, %s)
     """
-    cursor.execute(query,(user_id, story_id, comment, rating))
+    cursor.execute(query, (user_id, story_id, comment, rating, parent_review_id))
     db_connection.commit()
+
 
 def store_reset_code(email, code):
     query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"

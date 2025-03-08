@@ -848,6 +848,18 @@ textarea.w-input {
   font-weight: 500;
   display: flex
 }
+.button2 {
+  color: #fff;
+  background-color: #08aeea;
+  border-radius: 10px;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  padding: 15px 35px;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex
+}
 
 .button:hover {
   box-shadow: none;

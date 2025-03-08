@@ -158,6 +158,45 @@ body {
   line-height: 20px
 }
 
+.review-card {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+.reply-card {
+  margin-left: 30px; /* Indentation to visually distinguish replies */
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #f0f0f0;
+  background-color: #f9f9f9;
+}
+
+.replies {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 10px;
+  padding: 5px;
+  border: 1px solid #ddd;
+}
+
+button {
+  margin-top: 5px;
+  padding: 5px 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
 img {
   vertical-align: middle;
   max-width: 100%;
@@ -923,6 +962,25 @@ h1 {
   font-size: 15px;
   font-weight: 500;
   display: flex
+}
+
+.button2 {
+  color: #fff;
+  background-color: #08aeea;
+  border-radius: 8px;  /* Slightly rounded corners */
+  justify-content: center;
+  align-items: center;
+  height: 40px;  /* Slightly bigger height */
+  padding: 12px 25px;  /* Slightly more padding */
+  font-size: 13px;  /* Slightly bigger text size */
+  font-weight: 500;
+  display: flex;
+}
+
+
+.button2:hover {
+  box-shadow: none;
+  background-color: #072524
 }
 
 .button:hover {

@@ -248,25 +248,33 @@ def read(story_id):
     if story is None:
         return "Story not found", 404
 
-    # Fetch reviews for the story
-    reviews_query = """  
-        SELECT reviews.comment, reviews.rating, reviews.user_id, users.username 
+    # Fetch reviews and replies for the story
+    reviews_query = """
+        SELECT reviews.id, reviews.comment, reviews.rating, reviews.user_id, 
+            users.username, reviews.parent_review_id
         FROM reviews 
         JOIN users ON reviews.user_id = users.id 
         WHERE reviews.story_id = %s
-        ORDER BY reviews.id DESC  # Show latest reviews first
+        ORDER BY reviews.id DESC
     """
     cursor.execute(reviews_query, (story_id,))
     reviews = cursor.fetchall()
 
-    return render_template('read.html', story=story, reviews=reviews, story_id=story_id)
+    # Organize reviews into a nested structure
+    reviews_by_parent = {}
+    for review in reviews:
+        parent_id = review['parent_review_id'] if review['parent_review_id'] else 'root'
+        if parent_id not in reviews_by_parent:
+            reviews_by_parent[parent_id] = []
+        reviews_by_parent[parent_id].append(review)
+
+    return render_template('read.html', story=story, reviews_by_parent=reviews_by_parent, story_id=story_id)
 
 
 
 # Write a review route
-@app.route('/story/<int:story_id>/review', methods=['POST']) #issue might be in this function, possibly the content type
+@app.route('/story/<int:story_id>/review', methods=['POST'])
 def leave_review(story_id):
-
     if request.content_type == 'application/json':
         data = request.json
     else:
@@ -276,9 +284,26 @@ def leave_review(story_id):
     comment = data.get('comment')
     rating = data.get('rating')
 
-    add_review(user_id, story_id, comment, rating)
+    add_review(user_id, story_id, comment, rating)  # No parent_review_id, it's a regular review
     flash('Review successfully submitted', 'success') 
-    return redirect(url_for('read',story_id=story_id))
+    return redirect(url_for('read', story_id=story_id))
+
+
+@app.route('/story/<int:story_id>/review/reply/<int:parent_review_id>', methods=['POST'])
+def reply_to_review(story_id, parent_review_id):
+    if request.content_type == 'application/json':
+        data = request.json
+    else:
+        data = request.form
+
+    user_id = session['user_id']
+    comment = data.get('comment')
+    rating = data.get('rating')
+
+    add_review(user_id, story_id, comment, rating, parent_review_id)  # Pass parent_review_id
+    flash('Reply successfully submitted', 'success')
+    return redirect(url_for('read', story_id=story_id))
+
 
 
 @app.route('/settings', methods=['GET', 'POST'])

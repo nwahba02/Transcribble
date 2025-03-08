@@ -111,13 +111,6 @@ def get_user_points(user_id):
 
     return total_points  # Return the calculated total points
 
-
-
-
-
-
-
-
 def update_draft(draft_id, genre, difficulty, title, description, content):
     """
     Update an existing draft in the database.
@@ -195,15 +188,20 @@ def generate_words(genre, difficulty):
 
     return numbered_words
 
-def add_review(user_id, story_id, comment, rating): #I dont think there is any issue here, this seems to run perfectly fine
-    if not rating or not rating.isdigit(): #However, I forcefully made the rating = 1 to see if it was fetching the rating correctly which it is not, unsure if it is due to the route or database issue
-        rating = 1
+def add_review(user_id, story_id, comment, rating, parent_review_id=None):
+    if not rating or not rating.isdigit():
+        rating = 1  # Default rating if none provided or invalid
+
+    # If it's a reply, parent_review_id should be passed. If it's None, it's a regular review.
+    print(f"Adding review for story_id {story_id}, parent_review_id {parent_review_id}")
+
     query = """
-        INSERT INTO reviews (user_id, story_id, comment, rating) 
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO reviews (user_id, story_id, comment, rating, parent_review_id) 
+        VALUES (%s, %s, %s, %s, %s)
     """
-    cursor.execute(query,(user_id, story_id, comment, rating))
+    cursor.execute(query, (user_id, story_id, comment, rating, parent_review_id))
     db_connection.commit()
+
 
 def store_reset_code(email, code):
     query = "REPLACE INTO password_resets (email, code) VALUES (%s, %s)"
@@ -245,3 +243,32 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
 # Helper function to check allowed file types
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def save_ai_words(story_id, words):
+    """Saves AI-generated words to the database."""
+    if not story_id or not words:
+        return  # Ensure we have a valid story ID and word list
+
+    # Prepare SQL statement to insert words into the `ai_words` table
+    sql = """
+    INSERT INTO AI_words (story_id, word1, word2, word3, word4, word5, word6, word7, word8, word9, word10)
+    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+    """
+    
+    values = (
+        story_id,
+        words[0] if len(words) > 0 else None,
+        words[1] if len(words) > 1 else None,
+        words[2] if len(words) > 2 else None,
+        words[3] if len(words) > 3 else None,
+        words[4] if len(words) > 4 else None,
+        words[5] if len(words) > 5 else None,
+        words[6] if len(words) > 6 else None,
+        words[7] if len(words) > 7 else None,
+        words[8] if len(words) > 8 else None,
+        words[9] if len(words) > 9 else None
+    )
+    
+    # Execute the SQL query and commit the transaction
+    cursor.execute(sql, values)
+    db_connection.commit()

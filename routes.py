@@ -129,7 +129,26 @@ def step3():
 
     # Ensure AI words stay the same
     if 'ai_words' not in session:
-        session['ai_words'] = generate_words(genre, difficulty)
+        genre = session.get('genre', 'romance')
+        difficulty = session.get('difficulty', 'easy')
+        raw_words = generate_words(genre, difficulty)
+
+        # Remove numbers from words like "1. Mystery"
+        ai_words = []
+        for word in raw_words:
+            if ". " in word:
+                ai_words.append(word.split('. ', 1)[1].capitalize())  # Remove number and capitalize
+            else:
+                ai_words.append(word.capitalize())  # Just capitalize if no number exists
+
+        session['ai_words'] = ai_words  # Store cleaned words
+
+    words = session['ai_words']  # Use cleaned words for step3
+
+    print("✅ Cleaned AI Words (Numbers Removed):", words)  # Debugging
+
+    words = session["ai_words"]
+    print("✅ AI Words Persisting:", words)  # Debugging
     
     # Fix potential IndexError issue
     words = []
@@ -153,7 +172,7 @@ def step3():
             words_used = sum(1 for word in words if word in content)
             if words_used < 10:
                 response["status"] = "error"
-                response["message"] = f"You must use all 10 AI words in your story before submitting! Words Used: {words_used}/10"
+                response["message"] = f"You must use all 10 AI words in your story before submitting!"
                 flash(response["message"], "error")
                 return render_template('step3.html', content=content, words=words)  # Re-render with error
 
@@ -206,6 +225,35 @@ def step3():
                 return redirect(url_for('UserProfile'))
 
     return render_template('step3.html', content=session.get('content', ''), words=words)
+
+
+@app.route('/check-words', methods=['POST'])
+def check_words():
+    # Get story text from the request
+    story_text = request.json.get('story', "").lower().strip()
+
+    # Retrieve AI words from the session
+    ai_words = session.get("ai_words", [])
+
+    # Debugging: Ensure values exist
+    print("✅ Received Story Text:", story_text)
+    print("✅ AI Words from session:", ai_words)
+
+    # Handle missing AI words case
+    if not ai_words:
+        print("❌ Error: AI words missing from session!")
+        return jsonify({"error": "AI words not found"}), 400
+
+    # Match words properly using exact word boundaries
+    import re
+    words_used = sum(1 for word in ai_words if re.search(rf'\b{re.escape(word.lower())}\b', story_text))
+
+    print(f"✅ Words Matched: {words_used}/{len(ai_words)}")  # Debugging
+
+    return jsonify({"words_used": words_used, "total_words": len(ai_words)})
+
+
+
 
 
 @app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])
@@ -482,8 +530,6 @@ def UserProfile(user_id=None):
         is_following=is_following,
         user_points=user_points  # Pass calculated points to the template
     )
-
-
 
 @app.route('/follow/<int:followed_id>', methods=['POST'])
 def follow_user(followed_id):

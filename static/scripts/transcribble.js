@@ -178,3 +178,12 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 });
+document.getElementById("publishStoryBtn").addEventListener("click", function(event) {
+  const storyText = document.getElementById("storyInput").value.trim();
+  const minCharLimit = 500;
+
+  if (storyText.length < minCharLimit) {
+      alert(`Your story must be at least ${minCharLimit} characters long.`);
+      event.preventDefault(); // Stop form submission
+  }
+});

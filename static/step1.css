@@ -229,6 +229,15 @@ h6 {
   line-height: 18px
 }
 
+h7 {
+  font-style: italic;
+}
+
+h8 {
+  font-style: italic;
+  font-weight: bold;
+}
+
 ul {
   margin-top: 0;
   margin-bottom: 10px;

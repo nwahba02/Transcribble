@@ -17,28 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-
-//Script for clicking checkbox
-document.addEventListener('DOMContentLoaded', function () {
-  // Select the custom checkbox div and the hidden input
-  const customCheckbox = document.querySelector('.ms-checkbox');
-  const hiddenInput = document.getElementById('Terms-Two-2');
-
-  // Add click event listener to the custom checkbox div
-  customCheckbox.addEventListener('click', function () {
-    // Toggle the checked state of the hidden input
-    hiddenInput.checked = !hiddenInput.checked;
-
-    // Update the visual state based on the checked property
-    if (hiddenInput.checked) {
-      customCheckbox.classList.add('checked');
-    } else {
-      customCheckbox.classList.remove('checked');
-    }
-  });
-});
-
-
 document.addEventListener("DOMContentLoaded", function () {
   // 1. FAQ Toggle Functionality
   const faqAccordions = document.querySelectorAll(".combine-faq1_accordion");
@@ -118,21 +96,21 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("DOMContentLoaded", function () {
       // 1. FAQ Toggle Functionality
       const faqAccordions = document.querySelectorAll(".combine-faq1_accordion");
-    
+
       faqAccordions.forEach((accordion) => {
         const question = accordion.querySelector(".combine-faq1_question");
         const answer = accordion.querySelector(".combine-faq1_answer");
-    
+
         // Append a span for the + and - sign
         const icon = document.createElement("span");
         icon.classList.add("faq-toggle-icon");
         icon.textContent = "+"; // Default state
         question.prepend(icon);
-    
+
         question.addEventListener("click", function () {
           // Toggle active class
           accordion.classList.toggle("active");
-    
+
           // Show/hide the answer section
           if (accordion.classList.contains("active")) {
             answer.style.display = "block";
@@ -143,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         });
       });
-    });    
+    });
 
     // Previous Button
     prevButton.addEventListener("click", function () {
@@ -161,4 +139,42 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("Transcribble.js loaded successfully!"); // Debugging
+
+  // Get elements
+  const checkWordsBtn = document.getElementById("checkWordsBtn");
+  const storyInput = document.getElementById("storyInput");
+  const wordCountDisplay = document.getElementById("wordCountDisplay");
+
+  // Ensure elements exist before proceeding
+  if (!checkWordsBtn || !storyInput || !wordCountDisplay) {
+    console.error("Error: One or more elements are missing. Check IDs in step3.html.");
+    return;
+  }
+
+  console.log("Check button found. Attaching event listener...");
+
+  // Event listener for checking words
+  checkWordsBtn.addEventListener("click", function () {
+    const storyText = document.getElementById("storyInput").value.trim();
+
+    console.log("✅ Sending story to backend:", storyText); // Debugging
+
+    fetch('/check-words', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ story: storyText })
+    })
+      .then(response => response.json())
+      .then(data => {
+        console.log("✅ Server Response:", data); // Debugging
+        document.getElementById("wordCountDisplay").innerText = `Words Used: ${data.words_used}/${data.total_words}`;
+      })
+      .catch(error => {
+        console.error('❌ Error reaching backend:', error);
+      });
+  });
+
 });

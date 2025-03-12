@@ -23,7 +23,6 @@ def login():
         if user:
             session['user_id'] = user['id']
             session['username'] = user['username']  # Store username in session
-            flash('Login successful!', 'success')
             return redirect(url_for('home'))
         else:
             flash('Invalid email or password', 'danger')
@@ -170,7 +169,14 @@ def step3():
         # Only validate AI words if submitting the story
         if save_story_flag:
             words_used = sum(1 for word in words if word in content)
-            if words_used < 10:
+
+            # Enforce a minimum character limit (500 characters)
+            min_char_limit = 500
+            if len(content.strip()) < min_char_limit:
+                flash(f"Your story must be at least {min_char_limit} characters long.", "error")
+                return render_template('step3.html', content=content, words=words)
+    
+            if words_used == 10:
                 response["status"] = "error"
                 response["message"] = f"You must use all 10 AI words in your story before submitting!"
                 flash(response["message"], "error")
@@ -346,7 +352,6 @@ def leave_review(story_id):
     rating = data.get('rating')
 
     add_review(user_id, story_id, comment, rating)  # No parent_review_id, it's a regular review
-    flash('Review successfully submitted', 'success') 
     return redirect(url_for('read', story_id=story_id))
 
 
@@ -362,7 +367,6 @@ def reply_to_review(story_id, parent_review_id):
     rating = data.get('rating')
 
     add_review(user_id, story_id, comment, rating, parent_review_id)  # Pass parent_review_id
-    flash('Reply successfully submitted', 'success')
     return redirect(url_for('read', story_id=story_id))
 
 

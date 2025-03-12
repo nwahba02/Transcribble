@@ -98,7 +98,7 @@
                 <div class="input-wrapper">
                     <div>
                         <div class="input-label_top">Below are the list of words that are generated based on your
-                            selections in Step One. Be sure to include all of them before you publish your story! 
+                            selections in Step One. Be sure to include all of them before you publish your story!
                             Use the "Check" button to keep track of how many words you've used.</div>
                         <div class="word-container">
                             <div class="column">
@@ -122,8 +122,10 @@
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
                     <label for="field-3" class="input-label">Write your story</label>
-                    <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content" 
-                    placeholder="Start writing your story here..." required>{% if session.get('draft_id') %}{{ content }}{% endif %}</textarea>
+                    <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content"
+                        placeholder="Start writing your story here..."
+                        required>{% if content %}{{ content }}{% endif %}</textarea>
+
 
 
                     <!-- Save Draft and Submit Story Buttons -->
@@ -143,15 +145,11 @@
                     {% with messages = get_flashed_messages(with_categories=true) %}
                     {% if messages %}
                     {% for category, message in messages %}
-                    {% if category == 'error' %}
-                    <!-- Display the error message in red label -->
-                    <div style="color: red; font-weight: bold; padding: 10px;">
-                        {{ message }}
-                    </div>
-                    {% endif %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
                     {% endfor %}
                     {% endif %}
                     {% endwith %}
+
             </form>
         </div>
     </div>

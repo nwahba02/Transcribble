@@ -174,7 +174,8 @@ def step3():
                 response["status"] = "error"
                 response["message"] = f"You must use all 10 AI words in your story before submitting!"
                 flash(response["message"], "error")
-                return render_template('step3.html', content=content, words=words)  # Re-render with error
+                return render_template('step3.html', content=content, words=words)  # Ensure 'content' is passed back
+
 
         if content:
             user_id = session['user_id']

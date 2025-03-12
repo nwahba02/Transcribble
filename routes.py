@@ -205,7 +205,6 @@ def step3():
                     print("This is a new Draft")
 
                 save_ai_words(draft_id, words)
-                flash("Draft saved successfully.", "success")
                 print("Session data:", session)
                 return redirect(url_for('UserDraft'))
 
@@ -222,7 +221,6 @@ def step3():
                 session.pop('content', None)
                 session.pop('draft_id', None)
 
-                flash("Story submitted successfully!", "success")
                 return redirect(url_for('UserProfile'))
 
     return render_template('step3.html', content=session.get('content', ''), words=words)

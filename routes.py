@@ -176,7 +176,7 @@ def step3():
                 flash(f"Your story must be at least {min_char_limit} characters long.", "error")
                 return render_template('step3.html', content=content, words=words)
     
-            if words_used == 10:
+            if words_used < 10:
                 response["status"] = "error"
                 response["message"] = f"You must use all 10 AI words in your story before submitting!"
                 flash(response["message"], "error")

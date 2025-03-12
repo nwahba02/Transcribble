@@ -784,6 +784,17 @@ textarea.w-input {
   display: block
 }
 
+.flash-message {
+  text-align: center;  /* Centers the text */
+  font-weight: bold;  /* Makes it bold */
+  font-size: 16px;  /* Adjust font size */
+  color: red;
+  margin: 15px auto;  /* Adds space around */
+  padding: 10px 15px;  /* Padding for better visibility */
+  width: fit-content;  /* Adjusts width based on content */
+  display: block;  /* Ensures it appears as a standalone block */
+}
+
 .h1-small {
   color: #072524;
   margin-bottom: 0;

@@ -118,6 +118,15 @@ th {
   margin-right: 20px; /* Adds space to the right of the image if needed */
 }
 
+.nav-picture{
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  float: left; /* Moves the image to the left */
+  margin-right: 10px; /* Adds space to the right of the image if needed */
+}
+
 
 .w-icon-slider-right:before {
   content: "î˜€"

@@ -118,18 +118,17 @@
                             </select>
 
                             <!-- Rating Dropdown -->
-                            <select id="field-2" name="field-2" data-name="Field 2" r-filter="rating"
-                                class="filter-input select w-select">
-                                <option value="">Rating</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                            </select>
+                            <select id="difficulty" name="difficulty" data-name="difficulty" r-filter="difficulty"
+                            class="filter-input select w-select">
+                            <option value="">Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                        
 
                             <!-- Search Button-->
-                            <button type="submit" class="search-button">Search</button>
+                            <button type="submit" class="button-primary-4">Search</button>
                         </form>
                     </div>
                 </div>
@@ -145,6 +144,7 @@
                             <div class="title-category-wrapper">
                                 <h3 class="h3">{{ story['title'] }}</h3> <!-- Title -->
                                 <div class="category-box">{{ story['genre'] }}</div> <!-- Genre -->
+                                <div class="category-box">{{ story['difficulty'] }}</div> <!-- difficulty -->
                             </div>
                             <p class="paragraph">{{ story['description'] }}</p> <!-- Description -->
                             

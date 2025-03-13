@@ -164,7 +164,6 @@ img {
 .w-block {
   display: block
 }
-
 .search-button {
   background-color: #08AEEA; /* Button background color */
   color: black; /* Text color */
@@ -1525,6 +1524,26 @@ a {
   cursor: pointer;
   padding-left: 3px;
   padding-right: 3px
+}
+
+.button-primary-4 {
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background-color: #08aeea;
+  padding: 10px 25px;
+  font-size: 12px;
+  line-height: 20px;
+  transition: all .2s;
+  font-weight: 700;
+  font-family: system-ui;
+  border-radius: 10px;
+  margin-top: -5px;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
+}
+.button-primary-4:hover {
+  color: #fff;
+  background-color: #32343a
 }
 
 .search-field {

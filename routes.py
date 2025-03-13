@@ -412,11 +412,12 @@ def settings():
 def dashboard():
     name_filter = request.args.get('name', '')
     genre_filter = request.args.get('field', '')
+    difficulty_filter = request.args.get('difficulty', '')
 
     # Query to fetch stories along with their authors' usernames and IDs
     query = """
         SELECT stories.id, stories.title, stories.genre, stories.description, 
-           users.id AS user_id, users.username AS author_name
+               stories.difficulty, users.id AS user_id, users.username AS author_name
         FROM stories
         JOIN users ON stories.user_id = users.id
         WHERE stories.is_draft = FALSE
@@ -430,11 +431,16 @@ def dashboard():
     if genre_filter:
         query += " AND stories.genre = %s"
         params.append(genre_filter)
+    if difficulty_filter:
+        query += " AND LOWER(stories.difficulty) = LOWER(%s)"  # Case-insensitive comparison
+        params.append(difficulty_filter)
 
     cursor.execute(query, params)
     stories = cursor.fetchall()
 
     return render_template('dashboard.html', stories=stories)
+
+
 
 # User Profile route
 @app.route('/UserDraft')

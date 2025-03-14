@@ -303,7 +303,7 @@ def read(story_id):
 
     # Fetch story details
     query = """
-        SELECT stories.id, stories.title, stories.description, stories.content, 
+        SELECT stories.id, stories.title, stories.description, stories.content, stories.genre,
                users.id AS user_id, users.username AS author_name
         FROM stories 
         JOIN users ON stories.user_id = users.id 
@@ -314,6 +314,18 @@ def read(story_id):
 
     if story is None:
         return "Story not found", 404
+
+    # Fetch AI-generated words for this story
+    ai_words_query = """
+        SELECT word1, word2, word3, word4, word5, word6, word7, word8, word9, word10 
+        FROM AI_words 
+        WHERE story_id = %s
+    """
+    cursor.execute(ai_words_query, (story_id,))
+    ai_words_result = cursor.fetchone()
+
+    # Convert fetched words into a list (excluding None values)
+    ai_words = [word for word in ai_words_result.values() if word] if ai_words_result else []
 
     # Fetch reviews and replies for the story
     reviews_query = """
@@ -335,7 +347,14 @@ def read(story_id):
             reviews_by_parent[parent_id] = []
         reviews_by_parent[parent_id].append(review)
 
-    return render_template('read.html', story=story, reviews_by_parent=reviews_by_parent, story_id=story_id)
+    return render_template(
+        'read.html', 
+        story=story, 
+        reviews_by_parent=reviews_by_parent, 
+        story_id=story_id, 
+        ai_words=ai_words  # Pass AI words to template
+    )
+
 
 
 

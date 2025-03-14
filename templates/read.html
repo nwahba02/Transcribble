@@ -93,12 +93,24 @@
         </div>
     </div>
 
+    <!-- Words Used Section -->
+    {% if ai_words %}
+    <section class="section">
+        <div class="container">
+            <div class="subheader text-brand">Words Used</div>
+            <div class="spacer-20"></div>
+            <p><b>{{ ai_words | join(', ') }}</b></p>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Full Story Content -->
     <section class="section">
         <div class="container">
             <div>
                 <div class="subheader text-brand">Story</div>
                 <div class="spacer-10"></div>
-                <p class="paragraph">{{ story['content'] }}</p> <!-- Full Story Content -->
+                <p class="paragraph">{{ story['content'] }}</p>
             </div>
         </div>
     </section>
@@ -160,14 +172,14 @@
                     {{ review.username }}
                 </a>
                 <div class="review-details">
-                    <span class="review-rating"><strong>Rating:</strong> 
+                    <span class="review-rating"><strong>Rating:</strong>
                         {% for i in range(review.rating) %}
-                          ★
+                        ★
                         {% endfor %}
                         {% for i in range(5 - review.rating) %}
-                          ☆
+                        ☆
                         {% endfor %}
-                      </span>     
+                    </span>
                 </div>
                 <div class="review-comment">{{ review.comment }}</div>
 

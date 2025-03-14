@@ -144,7 +144,7 @@
                             <div class="title-category-wrapper">
                                 <h3 class="h3">{{ story['title'] }}</h3> <!-- Title -->
                                 <div class="category-box">{{ story['genre'] }}</div> <!-- Genre -->
-                                <div class="category-box">{{ story['difficulty'] }}</div> <!-- difficulty -->
+                                <div class="category-box difficulty {{ story['difficulty'] | lower }}">{{ story['difficulty'] }}</div> <!-- Difficulty -->
                             </div>
                             <p class="paragraph">{{ story['description'] }}</p> <!-- Description -->
                             

@@ -303,7 +303,7 @@ def read(story_id):
 
     # Fetch story details
     query = """
-        SELECT stories.id, stories.title, stories.description, stories.content, stories.genre,
+        SELECT stories.id, stories.title, stories.description, stories.content, stories.genre, stories.difficulty,
                users.id AS user_id, users.username AS author_name
         FROM stories 
         JOIN users ON stories.user_id = users.id 

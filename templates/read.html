@@ -87,7 +87,9 @@
                     <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}">{{ story['author_name'] }}</a>
                 </p>
                 <div class="spacer-10"></div>
-                <div class="category-box">{{ story['genre'] }}</div> <!-- Story Genre -->
+                <div class="category-box">Genre: {{ story['genre'] }}</div> <!-- Story Genre -->
+                <div class="category-box">Difficulty: {{ story['difficulty'] }}</div> <!-- Story Difficulty -->
+                <div class="spacer-10"></div>
                 <p>{{ story['description'] }}</p> <!-- Story Description -->
             </div>
         </div>

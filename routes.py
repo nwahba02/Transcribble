@@ -6,7 +6,7 @@ import random
 import os
 from werkzeug.utils import secure_filename
 import re
-
+from better_profanity import profanity
 
 # Default route
 @app.route('/')
@@ -175,13 +175,17 @@ def step3():
             if len(content.strip()) < min_char_limit:
                 flash(f"Your story must be at least {min_char_limit} characters long.", "error")
                 return render_template('step3.html', content=content, words=words)
-    
+
+            # Check for extreme profanity
+            if profanity.contains_profanity(content):
+                flash("Your story contains inappropriate language. Please revise and try again.", "error")
+                return render_template('step3.html', content=content, words=words)
+            
             if words_used < 10:
                 response["status"] = "error"
                 response["message"] = f"You must use all 10 AI words in your story before submitting!"
                 flash(response["message"], "error")
                 return render_template('step3.html', content=content, words=words)  # Ensure 'content' is passed back
-
 
         if content:
             user_id = session['user_id']
@@ -303,7 +307,7 @@ def read(story_id):
 
     # Fetch story details
     query = """
-        SELECT stories.id, stories.title, stories.description, stories.content, stories.genre,
+        SELECT stories.id, stories.title, stories.description, stories.content, stories.genre, stories.difficulty,
                users.id AS user_id, users.username AS author_name
         FROM stories 
         JOIN users ON stories.user_id = users.id 
@@ -432,8 +436,10 @@ def dashboard():
     name_filter = request.args.get('name', '')
     genre_filter = request.args.get('field', '')
     difficulty_filter = request.args.get('difficulty', '')
+    page = request.args.get('page', 1, type=int)  # Get the current page, default is 1
+    per_page = 10  # Number of stories per page
 
-    # Query to fetch stories along with their authors' usernames and IDs
+    # Base query to fetch stories
     query = """
         SELECT stories.id, stories.title, stories.genre, stories.description, 
                stories.difficulty, users.id AS user_id, users.username AS author_name
@@ -444,6 +450,7 @@ def dashboard():
 
     params = []
 
+    # Apply filters
     if name_filter:
         query += " AND stories.title LIKE %s"
         params.append(f"%{name_filter}%")
@@ -451,13 +458,28 @@ def dashboard():
         query += " AND stories.genre = %s"
         params.append(genre_filter)
     if difficulty_filter:
-        query += " AND LOWER(stories.difficulty) = LOWER(%s)"  # Case-insensitive comparison
+        query += " AND LOWER(stories.difficulty) = LOWER(%s)"
         params.append(difficulty_filter)
+
+    # Pagination logic
+    query += " ORDER BY stories.id DESC LIMIT %s OFFSET %s"
+    params.extend([per_page, (page - 1) * per_page])
 
     cursor.execute(query, params)
     stories = cursor.fetchall()
 
-    return render_template('dashboard.html', stories=stories)
+    # Fetch total count of stories for pagination
+    count_query = "SELECT COUNT(*) FROM stories WHERE stories.is_draft = FALSE"
+    cursor.execute(count_query)
+    total_stories = cursor.fetchone()['COUNT(*)']
+    total_pages = (total_stories + per_page - 1) // per_page  # Calculate total pages
+
+    return render_template(
+        'dashboard.html',
+        stories=stories,
+        page=page,
+        total_pages=total_pages
+    )
 
 
 
@@ -708,3 +730,4 @@ def get_words():
 @app.route('/tos')
 def tos():
     return render_template('privpol-and-tos.html')
+

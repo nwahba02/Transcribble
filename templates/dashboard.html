@@ -100,7 +100,7 @@
 
                             <!-- Search by Name Input -->
                             <input class="filter-input w-input" maxlength="256" name="name" data-name="Name"
-                                r-filter="name" placeholder="Search by name" type="text" id="name" />
+                                r-filter="name" placeholder="Search by title" type="text" id="name" />
 
                             <!-- Genre Dropdown -->
                             <select id="field" name="field" data-name="Field" r-filter="category"
@@ -119,21 +119,20 @@
 
                             <!-- Rating Dropdown -->
                             <select id="difficulty" name="difficulty" data-name="difficulty" r-filter="difficulty"
-                            class="filter-input select w-select">
-                            <option value="">Difficulty</option>
-                            <option value="easy">Easy</option>
-                            <option value="medium">Medium</option>
-                            <option value="hard">Hard</option>
-                        </select>
-                        
+                                class="filter-input select w-select">
+                                <option value="">Difficulty</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+
 
                             <!-- Search Button-->
                             <button type="submit" class="button-primary-4">Search</button>
                         </form>
                     </div>
                 </div>
-                
-                
+
                 <!-- Shows When A Story Is Found-->
                 <div class="spacer-20"></div>
                 <div class="w-dyn-list">
@@ -144,15 +143,17 @@
                             <div class="title-category-wrapper">
                                 <h3 class="h3">{{ story['title'] }}</h3> <!-- Title -->
                                 <div class="category-box">{{ story['genre'] }}</div> <!-- Genre -->
-                                <div class="category-box difficulty {{ story['difficulty'] | lower }}">{{ story['difficulty'] }}</div> <!-- Difficulty -->
+                                <div class="category-box difficulty {{ story['difficulty'] | lower }}">{{
+                                    story['difficulty'] }}</div> <!-- Difficulty -->
                             </div>
                             <p class="paragraph">{{ story['description'] }}</p> <!-- Description -->
-                            
+
                             <!-- Clickable Author Name -->
                             <p class="author-name">
-                                By: <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}">{{ story['author_name'] }}</a>
+                                By: <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}">{{
+                                    story['author_name'] }}</a>
                             </p>
-                
+
                             <div class="spacer-20"></div>
                             <a href="{{ url_for('read', story_id=story['id']) }}" class="link _16px">Read Story</a>
                         </div>
@@ -167,9 +168,24 @@
                     </div>
                     {% endif %}
                 </div>
-                
+
             </div>
+
+            <!-- Pagination Buttons -->
+            <div class="pagination">
+                {% if page > 1 %}
+                <a href="{{ url_for('dashboard', page=page-1, name=request.args.get('name', ''), field=request.args.get('field', ''), difficulty=request.args.get('difficulty', '')) }}"
+                    class="pagination-button prev">Previous Page</a>
+                {% endif %}
+
+                {% if page < total_pages %} <a
+                    href="{{ url_for('dashboard', page=page+1, name=request.args.get('name', ''), field=request.args.get('field', ''), difficulty=request.args.get('difficulty', '')) }}"
+                    class="pagination-button next">Next Page</a>
+                    {% endif %}
+            </div>
+
         </div>
+        
     </div>
 
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>\

@@ -1743,6 +1743,50 @@ a {
   font-weight: 300
 }
 
+/* Pagination Container */
+.pagination {
+  display: flex;
+  justify-content: space-between; /* Pushes buttons to the extreme left and right */
+  align-items: center;
+  width: 100%; /* Ensures full width */
+  max-width: 1125px; /* Keeps within readable bounds */
+  margin: 20px auto;
+  padding: 10px;
+  position: relative; /* Ensures it stays aligned to content */
+}
+
+/* Pagination Buttons */
+.pagination-button {
+  background-color: #7a1ea1;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 25px;
+  font-size: 12px;
+  line-height: 20px;
+  transition: all .2s;
+  font-weight: 700;
+  font-family: system-ui;
+  border-radius: 10px;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, .3);
+  text-decoration: none; /* Removes underline */
+}
+
+/* Hover Effect */
+.pagination-button:hover {
+  color: #fff;
+  background-color: #32343a;
+}
+
+/* Ensure Each Button Stays in the Extreme Corners */
+.pagination .prev {
+  margin-right: auto; /* Pushes Previous Page button to the left */
+}
+
+.pagination .next {
+  margin-left: auto; /* Pushes Next Page button to the right */
+}
+
 
 .wrapper_logged-in {
   flex-direction: column;

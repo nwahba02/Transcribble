@@ -321,9 +321,13 @@ button {
   height: 100%;
   display: block;
   position: relative;
-  left: 0;
-  right: 0;
-  overflow: hidden
+  overflow: hidden;
+  padding: 20px; /* Add padding to create space around the box */
+  border-radius: 12px;
+}
+
+.navbar-no-shadow{
+  background-color: white;
 }
 
 .w-slide {
@@ -468,6 +472,12 @@ button {
   display: none;
   position: absolute
 }
+.no-underline {
+  text-decoration: none; /* Removes the underline */
+  color: inherit; /* Keeps the same color as surrounding text */
+  font-weight: inherit; /* Ensures the weight remains the same */
+}
+
 
 .w-dropdown-link {
   color: #222;
@@ -812,7 +822,21 @@ button {
 
 .team-block {
   background-color: #fff;
-  padding-bottom: 24px
+  padding-bottom: 22px;
+
+  /* Ensure all corners are rounded */
+  border-radius: 12px; /* Adjust for desired roundness */
+
+  /* Add shadow */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+
+  /* Ensure no child elements override border radius */
+  overflow: hidden;
+
+  /* Adjust the left and right margin to squeeze towards the center */
+  margin-left: auto;  /* Centers the block */
+  margin-right: auto; /* Centers the block */
+  max-width: 90%; /* You can set this to a percentage value to control how much it squeezes */
 }
 
 .team-member-image-two {
@@ -940,7 +964,9 @@ button {
   flex-direction: column;
   align-items: flex-start;
   padding: 24px;
-  display: flex
+  display: flex;
+  border-radius: 12px; /* Adds rounded corners */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow */
 }
 
 .testimonial-info {

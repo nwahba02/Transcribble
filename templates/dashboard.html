@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <title>TranScribble - Story Dashboard</title>
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='dashboard.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -78,7 +78,7 @@
 
         <!-- Dashboard Header Section -->
         <div class="section">
-            <div class="container">
+            <div class="container-3">
                 <div class="wrap_content-center">
                     <div class="wrap_content-center mw-800">
                         <div class="spacer-10"></div>
@@ -92,7 +92,7 @@
 
         <!-- Filters Section -->
         <div class="section">
-            <div class="container smaller">
+            <div class="container-3 smaller">
                 <div class="wrap_content-left">
                     <div class="filter-block w-form">
                         <!-- Filter Form for Story Search and Filtering -->
@@ -128,7 +128,7 @@
 
 
                             <!-- Search Button-->
-                            <button type="submit" class="button-primary-4">Search</button>
+                            <button type="submit" class="button-primary-6">Search</button>
                         </form>
                     </div>
                 </div>
@@ -141,7 +141,7 @@
                         {% for story in stories %}
                         <div class="company-profile">
                             <div class="title-category-wrapper">
-                                <h3 class="h3">{{ story['title'] }}</h3> <!-- Title -->
+                                <h4 class="h4">{{ story['title'] }}</h4> <!-- Title -->
                                 <div class="category-box">{{ story['genre'] }}</div> <!-- Genre -->
                                 <div class="category-box difficulty {{ story['difficulty'] | lower }}">{{
                                     story['difficulty'] }}</div> <!-- Difficulty -->
@@ -153,8 +153,6 @@
                                 By: <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}">{{
                                     story['author_name'] }}</a>
                             </p>
-
-                            <div class="spacer-20"></div>
                             <a href="{{ url_for('read', story_id=story['id']) }}" class="link _16px">Read Story</a>
                         </div>
                         {% endfor %}
@@ -188,7 +186,7 @@
         
     </div>
 
-    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>\
+    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
 
 </body>
 

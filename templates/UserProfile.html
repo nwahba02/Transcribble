@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <title>TranScribble - Profile Page</title>
   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-  <link href="{{ url_for('static', filename='UserProfile.css') }}" rel="stylesheet" type="text/css">
+  <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css">
 </head>
 
 <body>
@@ -80,7 +80,7 @@
       <form action="{{ url_for('UserProfile', user_id=user.id) }}" method="POST" enctype="multipart/form-data">
         <label for="profile_picture" class="label-right">Upload New Profile Picture:</label>
         <input type="file" name="profile_picture" id="profile_picture" accept="image/*">
-        <button type="submit" class="button-5 w-button">Upload</button>
+        <button type="submit" class="button-user w-button">Upload</button>
       </form>
     </div>
     {% endif %}

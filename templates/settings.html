@@ -11,7 +11,7 @@
     
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='settings.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -89,22 +89,22 @@
 
                         <!-- First and Last Name Fields -->
                         <div class="form-row">
-                            <div class="input-wrapper mr-15">
+                            <div class="input-wrapper-settings mr-15">
                                 <label for="First-Name" class="input-label">First Name</label>
                                 <input class="input w-input" maxlength="256" name="first_name" 
                                     value="{{ user['first_name'] }}" placeholder="First Name" 
                                     type="text" id="First-Name" required />
                             </div>
-                            <div class="input-wrapper">
+                        </div>
+                            <div class="input-wrapper-settings">
                                 <label for="Last-Name" class="input-label">Last Name</label>
                                 <input class="input w-input" maxlength="256" name="last_name" 
                                     value="{{ user['last_name'] }}" placeholder="Last Name" 
                                     type="text" id="Last-Name" required />
                             </div>
-                        </div>
 
                         <!-- Username Field -->
-                        <div class="input-wrapper">
+                        <div class="input-wrapper-settings">
                             <label for="Username" class="input-label">Username</label>
                             <input class="input w-input" maxlength="256" name="username" 
                                 value="{{ user['username'] }}" placeholder="Username" 
@@ -116,17 +116,15 @@
                         <!-- Bio Section -->
                         <div class="profile-info">
                             <div class="profile-section_heading">
-                                <div class="subheader">Your Bio</div>
-                                <div class="divider"></div>
                             </div>
-                            <div class="input-wrapper">
+                            <div class="input-wrapper-settings">
                                 <label for="Bio" class="input-label">About Me</label>
                                 <textarea class="input w-input" maxlength="5000" name="bio" 
                                     placeholder="Tell us about yourself..." id="Bio">{{ user['bio'] }}</textarea>
                                 <div class="input-note">Write a brief description about yourself.</div>
                             </div>
                         </div>
-
+                        <div class="spacer-20"></div>
                         <div class="profile-section_heading">
                             <div class="divider"></div>
                         </div>

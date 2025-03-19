@@ -11,7 +11,7 @@
 
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='step3.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -81,7 +81,7 @@
     <div class="section">
         <div class="form-block_medium w-form">
             <!-- Step Form for Writing Story -->
-            <form id="story-form" action="{{ url_for('step3') }}" method="post" class="form-container">
+            <form id="story-form" action="{{ url_for('step3') }}" method="post" class="form-container-step1">
                 <div class="spacer-30"></div>
 
                 <!-- Step Indicator -->
@@ -131,13 +131,13 @@
                     <!-- Save Draft and Submit Story Buttons -->
                     <div class="form-row margin-bottom">
                         <!-- Save Draft Button -->
-                        <a href="{{ url_for('step2') }}" class="button in-form w-button">Previous Step</a>
+                        <a href="{{ url_for('step2') }}" class="button-step1 in-form w-button">Previous Step</a>
                         <div class="spacer-10"></div>
-                        <button type="submit" name="save_draft" value="true" class="button in-form w-button">Save
+                        <button type="submit" name="save_draft" value="true" class="button-step1 in-form w-button">Save
                             Draft</button>
                         <div class="spacer-10"></div>
                         <!-- Submit Story Button -->
-                        <button type="submit" name="save_story" value="true" class="button in-form w-button">Publish
+                        <button type="submit" name="save_story" value="true" class="button-step1 in-form w-button">Publish
                             Story</button>
                     </div>
 

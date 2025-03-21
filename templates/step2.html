@@ -11,7 +11,7 @@
     
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='step2.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -105,10 +105,10 @@
                     </div>
                 
                     <!-- Button to Proceed to Next Step -->
-                    <input type="submit" data-wait="Please wait..." class="button in-form w-button" value="Next Step">
+                    <input type="submit" data-wait="Please wait..." class="button-step1 in-form w-button" value="Next Step">
                 </form>
                 <div class="spacer-10"></div>
-                <a href="{{ url_for('step1') }}" class="button in-form w-button">Previous Step</a>
+                <a href="{{ url_for('step1') }}" class="button-step1 in-form w-button">Previous Step</a>
 
 
 

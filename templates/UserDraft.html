@@ -11,7 +11,7 @@
     
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='UserDraft.css') }}" rel="stylesheet" type="text/css">
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css">
 </head>
 
 <body>
@@ -74,8 +74,8 @@
 
     <!-- Drafts Section -->
     <section class="features-table">
-        <div class="container">
-            <h2 class="centered-heading">My Drafts</h2>
+        <div class="container-drafts">
+            <h2 class="centered-heading-drafts">My Drafts</h2>
             <p class="centered-subheading">Here you can manage your story drafts.</p>
             
             <!-- Draft List -->
@@ -92,18 +92,18 @@
                         <div>
                             <h3 class="heading">{{ draft['title'] }}</h3>
                         </div>
-                        <div class="div-block">{{ draft['description'] }}</div>
+                        <div class="div-block-drafts">{{ draft['description'] }}</div>
                         
                         <!-- Delete Draft -->
                         <form action="{{ url_for('delete_draft', draft_id=draft['id']) }}" method="POST" style="display:inline;">
-                            <button type="submit" class="button w-button" 
+                            <button type="submit" class="button-draft w-button" 
                                     onclick="return confirm('Are you sure you want to delete this draft?');">
                                 Delete
                             </button>
                         </form>
                         
                         <!-- Continue Draft -->
-                        <a href="{{ url_for('edit_draft', draft_id=draft['id']) }}" class="button-2 w-button">Continue</a>
+                        <a href="{{ url_for('edit_draft', draft_id=draft['id']) }}" class="button-2-draft w-button">Continue</a>
                     </div>
                     {% endfor %}
                 {% else %}

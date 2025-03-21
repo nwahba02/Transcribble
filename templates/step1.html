@@ -10,7 +10,7 @@
     
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='step1.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -77,7 +77,7 @@
             <div class="form-block_medium w-form">
                 
                 <!-- Step Form for Selecting Difficulty and Genre -->
-                <form action="{{ url_for('step1') }}" method="get" class="form-container">
+                <form action="{{ url_for('step1') }}" method="get" class="form-container-step1">
                     <div class="spacer-30"></div>
                     
                     <!-- Step Indicator -->
@@ -123,7 +123,7 @@
                     </div>
                     
                     <!-- Button to Proceed to Next Step -->
-                    <input type="submit" data-wait="Please wait..." class="button in-form w-button" value="Next Step">
+                    <input type="submit" data-wait="Please wait..." class="button-step1 in-form w-button" value="Next Step">
                 </form>
                 
             </div>

@@ -1,8 +1,9 @@
 body {
     color: #333;
-    background-image: linear-gradient(#0c00319c, #090f5733), 
+    /*background-image: linear-gradient(#0c00319c, #090f5733), 
     url("/static/png/test.png");
     background-size: cover; /* Ensures the image covers the entire screen */
+    background-color:  rgb(230, 224, 224); ;
     min-height: 100vh; /* Ensures the body takes full height of the viewport */
     margin: 0;
     font-family: Arial, sans-serif;
@@ -322,6 +323,28 @@ body {
 }
 
 .button-primary-4:hover {
+    color: #fff;
+    background-color: #32343a
+}
+
+.button-4 {
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: #08aeea;
+    padding: 12px 25px;
+    font-size: 12px;
+    line-height: 20px;
+    transition: all .2s;
+    font-weight: 700;
+    font-family: system-ui;
+    border-radius: 10px;
+    display: block;
+    margin: 10px auto 0 auto;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
+}
+
+.button-4:hover {
     color: #fff;
     background-color: #32343a
 }
@@ -1784,10 +1807,11 @@ textarea {
     width: 100%;
     max-width: 58rem;
     border-radius: 12px;
-    margin: 0 auto;
+    margin: 20px auto 0 auto; /* 👈 top margin added here */
     padding: 20px;
     background-color: #f9f9f9;
 }
+
 
 /* For the FAQ accordion elements */
 .combine-faq1_accordion {

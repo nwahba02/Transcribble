@@ -5,29 +5,30 @@
 <head>
     <!-- Character Encoding for the Document -->
     <meta charset="utf-8" />
-    
+
     <!-- Page Title -->
     <title>TranScribble - Write A Story (2)</title>
-    
+
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-    
+
     <!-- Navigation Bar Section -->
     <div class="navbar-no-shadow">
         <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
             role="banner" class="navbar-no-shadow-container w-nav">
             <div class="container-regular">
                 <div class="navbar-wrapper">
-                    
+
                     <!-- Logo and Home Link -->
                     <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="TranScribble Logo" width="60" height="auto" />
+                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy"
+                            alt="TranScribble Logo" width="60" height="auto" />
                     </a>
-                    
+
                     <!-- Navigation Menu Links -->
                     <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
                         <ul role="list" class="nav-menu w-list-unstyled">
@@ -45,11 +46,15 @@
                                         <div class="bold-username">{{ session['username'] }}</div>
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
-                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                  </nav>
+                                        <a href="{{ url_for('settings') }}"
+                                            class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                        <a href="{{ url_for('UserProfile') }}"
+                                            class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                        <a href="{{ url_for('UserDraft') }}"
+                                            class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log
+                                            out</a>
+                                    </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -62,7 +67,7 @@
                             {% endif %}
                         </ul>
                     </nav>
-                    
+
                     <!-- Mobile Menu Button -->
                     <div class="menu-button w-nav-button">
                         <div class="w-icon-nav-menu"></div>
@@ -75,44 +80,44 @@
     <!-- Story Writing Step Two Section -->
     <section>
         <div class="section">
-            <div class="form-block_medium w-form">
-                <form action="{{ url_for('step2') }}" method="get">
-                    <div class="spacer-30"></div>
-                    
-                    <!-- Step Indicator -->
-                    <div class="steps-wrap">
-                        <div class="number-step completed">1</div>
-                        <div class="number-step active">2</div>
-                        <div class="number-step">3</div>
-                    </div>
-                    
-                    <div class="spacer-20"></div>
-                    <h1 class="h1-small">Step Two - Set Your Title and Description</h1>
-                    <div class="spacer-10"></div>
-                    
-                    <!-- Title Input -->
-                    <div class="input-wrapper">
-                        <label for="title" class="input-label">Title</label>
-                        <input class="input w-input" maxlength="100" name="title"
-                            placeholder="Example Text" type="text" id="title" required />
-                    </div>
-                
-                    <!-- Description Text Area -->
-                    <div class="input-wrapper">
-                        <label for="description" class="input-label_rte">Description</label>
-                        <textarea class="input w-input" maxlength="5000" name="description"
-                            placeholder="Example Text" id="description" required></textarea>
-                    </div>
-                
-                    <!-- Button to Proceed to Next Step -->
-                    <input type="submit" data-wait="Please wait..." class="button-step1 in-form w-button" value="Next Step">
-                </form>
-                <div class="spacer-10"></div>
-                <a href="{{ url_for('step1') }}" class="button-step1 in-form w-button">Previous Step</a>
+            <div class="container-6">
+                <div class="form-block_medium w-form">
+                    <form action="{{ url_for('step2') }}" method="get"class="form-container-step1">
+                        <div class="spacer-30"></div>
 
+                        <!-- Step Indicator -->
+                        <div class="steps-wrap">
+                            <div class="number-step completed">1</div>
+                            <div class="number-step active">2</div>
+                            <div class="number-step">3</div>
+                        </div>
 
+                        <div class="spacer-20"></div>
+                        <h1 class="h1-small">Step Two - Set Your Title and Description</h1>
+                        <div class="spacer-10"></div>
 
-                
+                        <!-- Title Input -->
+                        <div class="input-wrapper">
+                            <label for="title" class="input-label">Title</label>
+                            <input class="input w-input" maxlength="100" name="title" placeholder="Example Text"
+                                type="text" id="title" required />
+                        </div>
+
+                        <!-- Description Text Area -->
+                        <div class="input-wrapper">
+                            <label for="description" class="input-label_rte">Description</label>
+                            <textarea class="input w-input" maxlength="5000" name="description"
+                                placeholder="Example Text" id="description" required></textarea>
+                        </div>
+
+                        <!-- Button to Proceed to Next Step -->
+                        <input type="submit" data-wait="Please wait..." class="button-step1 in-form w-button"
+                            value="Next Step">
+
+                        <div class="spacer-10"></div>
+                        <a href="{{ url_for('step1') }}" class="button-step1 in-form w-button">Previous Step</a>
+                    </form>
+                </div>
             </div>
         </div>
     </section>

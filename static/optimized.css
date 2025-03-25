@@ -1,10 +1,14 @@
 body {
     color: #333;
-    background-color: #eff3f7;
-    min-height: 100%;
+    /*background-image: linear-gradient(#0c00319c, #090f5733), 
+    url("/static/png/test.png");
+    background-size: cover; /* Ensures the image covers the entire screen */
+    background-color:  rgb(230, 224, 224); ;
+    min-height: 100vh; /* Ensures the body takes full height of the viewport */
     margin: 0;
     font-family: Arial, sans-serif;
     font-size: 14px;
+    padding-top: 100px; /* Adjust based on navbar height */
     line-height: 20px;
 }
 
@@ -24,8 +28,16 @@ body {
 }
 
 .navbar-no-shadow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     background-color: white;
+    z-index: 1000;
+    box-shadow: none; /* Ensures no shadow */
+    border-bottom: 1px solid #ddd; /* Optional: subtle separator */
 }
+
 
 .container-regular {
     width: 100%;
@@ -264,7 +276,6 @@ body {
 }
 
 .team-slider {
-    background-color: #eff3f7;
     border-bottom: 1px solid #e4ebf3;
     padding: 30px 30px;
     position: relative
@@ -312,6 +323,28 @@ body {
 }
 
 .button-primary-4:hover {
+    color: #fff;
+    background-color: #32343a
+}
+
+.button-4 {
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background-color: #08aeea;
+    padding: 12px 25px;
+    font-size: 12px;
+    line-height: 20px;
+    transition: all .2s;
+    font-weight: 700;
+    font-family: system-ui;
+    border-radius: 10px;
+    display: block;
+    margin: 10px auto 0 auto;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
+}
+
+.button-4:hover {
     color: #fff;
     background-color: #32343a
 }
@@ -536,6 +569,7 @@ p {
     border-bottom: 1px solid #e4ebf3;
     padding: 20px 30px;
     position: relative;
+    border-radius: 12px;
     margin-top: 50px
 }
 
@@ -659,6 +693,16 @@ p {
     padding: 50px;
     font-family: Droid Serif, serif;
 }
+.container-6 {
+    background-color: #fafafa;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 900px;
+    padding: 50px;
+    font-family: Droid Serif, serif;
+    margin-top: 120px; /* Adjust value as needed */
+}
+
 
 .difficulty.easy {
     display: inline-block;
@@ -701,7 +745,14 @@ p {
     width: 100%;
     max-width: 650px;
     margin-bottom: 0;
+
+    display: flex;
+    flex-direction: column; /* Ensures it stacks content properly */
+    align-items: center; /* Centers content horizontally */
+    justify-content: center; /* Centers content vertically (if parent has height) */
+    margin: 0 auto; /* Ensures centering in normal layouts */
 }
+
 
 .filter-block {
     margin-bottom: 0
@@ -798,10 +849,6 @@ p {
     width: 100%;
     padding: 25px 5%;
     display: flex
-}
-
-.section-big {
-    background-color: #eff3f7
 }
 
 .container.smaller {
@@ -909,7 +956,6 @@ p {
 }
 
 .section-3 {
-    background-color: #eff3f7;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell,
         Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
     min-height: 100vh;
@@ -1760,10 +1806,12 @@ textarea {
     position: relative;
     width: 100%;
     max-width: 58rem;
-    margin: 0 auto;
+    border-radius: 12px;
+    margin: 20px auto 0 auto; /* 👈 top margin added here */
     padding: 20px;
     background-color: #f9f9f9;
 }
+
 
 /* For the FAQ accordion elements */
 .combine-faq1_accordion {

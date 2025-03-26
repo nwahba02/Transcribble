@@ -168,8 +168,7 @@ def step3():
 
         # Only validate AI words if submitting the story
         if save_story_flag:
-            words_used = sum(1 for word in words if word in content)
-
+            words_used = sum(1 for word in words if word.lower() in content.lower())
             # Enforce a minimum character limit (500 characters)
             min_char_limit = 500
             if len(content.strip()) < min_char_limit:

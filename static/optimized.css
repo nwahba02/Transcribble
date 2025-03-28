@@ -1,19 +1,82 @@
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Twinkling stars (updated with soft glow) */
+body::before {
+    background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+    animation: moveStars 100s linear infinite;
+    opacity: 0.35;
+    filter: brightness(1.3) contrast(1.1) blur(0.5px);
+}
+
+/* Shooting star (basic flash effect) */
+body::after {
+    background: radial-gradient(ellipse at center, white 0%, transparent 70%);
+    animation: shootingStar 10s linear infinite;
+    opacity: 0.8;
+    transform: rotate(45deg) scale(1.5);
+}
+
+@keyframes moveStars {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(-100px, -100px);
+    }
+}
+
+@keyframes shootingStar {
+
+    0%,
+    97% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+
+    98% {
+        opacity: 1;
+        transform: translate(300px, 300px) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(600px, 600px) scale(0.5);
+    }
+}
+
 body {
-    color: #333;
-    /*background-image: linear-gradient(#0c00319c, #090f5733), 
-    url("/static/png/test.png");
-    background-size: cover; /* Ensures the image covers the entire screen */
-    background-color: rgb(230, 224, 224);
-    ;
+    color: #fff;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    background-attachment: fixed;
+    background-size: cover;
     min-height: 100vh;
-    /* Ensures the body takes full height of the viewport */
     margin: 0;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    padding-top: 100px;
-    /* Adjust based on navbar height */
+    padding-top: 170px;
     line-height: 20px;
+    overflow-x: hidden;
+    position: relative;
 }
+
+
+html, body {
+    overscroll-behavior: none; /* Prevent rubber-band scroll bounce */
+    scroll-behavior: smooth;
+    
+  }
+  
 
 
 :root {
@@ -35,12 +98,34 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: white;
     z-index: 1000;
-    box-shadow: none;
-    /* Ensures no shadow */
-    border-bottom: 1px solid #ddd;
-    /* Optional: subtle separator */
+
+    /* Updated look */
+    background: rgba(0, 0, 0, 0.6);
+    /* Semi-transparent black */
+    backdrop-filter: blur(10px);
+    /* Glassy effect */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* Soft white line */
+
+    padding: 8px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-no-shadow a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.navbar-no-shadow a:hover {
+    color: #9c27b0;
+    /* Purple accent on hover */
 }
 
 
@@ -95,13 +180,15 @@ body {
 }
 
 .nav-link {
-    color: #1a1b1f;
     letter-spacing: .25px;
-    margin-left: 5px;
     margin-right: 5px;
+    margin-left: 20px;
     padding: 5px 10px;
-    font-size: 14px;
+    font-weight: bold;
     line-height: 20px;
+    color: #ffffff;
+    font-size: 16px;
+    transition: color 0.3s ease;
     text-decoration: none
 }
 
@@ -154,9 +241,7 @@ body {
 }
 
 .w-icon-dropdown-toggle {
-    width: 1em;
-    height: 1em;
-    margin: auto 20px auto auto;
+    margin: 5px 30px auto auto;
     position: absolute;
     top: 0;
     bottom: 0;
@@ -173,11 +258,6 @@ body {
     font-weight: 700
 }
 
-.nav-dropdown-list {
-    background-color: #fff;
-    border-radius: 12px
-}
-
 .w-dropdown-list {
     background: white;
     min-width: 100%;
@@ -188,6 +268,41 @@ body {
 .w-dropdown-list.show {
     display: block
 }
+
+.nav-dropdown-list {
+    background: rgba(0, 0, 0, 0.7);
+    /* Semi-transparent dark background */
+    backdrop-filter: blur(10px);
+    /* Glassy effect */
+    -webkit-backdrop-filter: blur(10px);
+
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+    color: #fff;
+    /* Light text for readability */
+    padding: 10px 0;
+    /* Some breathing room */
+}
+
+.nav-dropdown-list a {
+    color: #fff;
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  
+  
+
+.nav-dropdown-list a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    /* Hover effect */
+    color: #9c27b0;
+    /* Optional purple accent */
+}
+
 
 .w-dropdown-link {
     color: #222;
@@ -405,6 +520,9 @@ button {
     display: block;
     position: relative;
     overflow: hidden;
+    width: calc(100% + 50px);
+    margin-left: -25px;
+    /* Half the extra width to center it */
     padding: 20px;
     /* Add padding to create space around the box */
     border-radius: 12px;
@@ -422,32 +540,31 @@ button {
 
 
 .team-slide-wrapper {
-    width: 30%;
-    margin-right: 5%
+    flex: 1 1 300px;
+    max-width: 300px;
 }
 
 
 .team-block {
-    background-color: #fff;
-    padding-bottom: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    /* Frosted glass effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
-    /* Ensure all corners are rounded */
-    border-radius: 12px;
-    /* Adjust for desired roundness */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
 
-    /* Add shadow */
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    /* Stronger depth */
+    color: #fff;
 
-    /* Ensure no child elements override border radius */
-    overflow: hidden;
-
-    /* Adjust the left and right margin to squeeze towards the center */
-    margin-left: auto;
-    /* Centers the block */
-    margin-right: auto;
-    /* Centers the block */
+    padding: 30px;
+    margin: 40px auto;
     max-width: 90%;
-    /* You can set this to a percentage value to control how much it squeezes */
+
+
+    overflow: hidden;
+    /* Ensures child content respects border radius */
 }
 
 .team-member-image-two {
@@ -469,11 +586,13 @@ img {
 }
 
 .team-block-info {
+    text-align: center;
+    margin-top: 15px;
+    flex-grow: 1;
+    /* So all blocks grow to fill equally */
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding-left: 24px;
-    padding-right: 24px;
-    display: flex
+    justify-content: space-between;
 }
 
 h3 {
@@ -500,7 +619,7 @@ h4 {
 }
 
 .h4 {
-    color: var(--text);
+    color: white;
     margin-top: 0;
     margin-bottom: 0;
     font-size: 30px;
@@ -514,16 +633,52 @@ p {
 
 .paragraph {
     opacity: .9;
-    color: var(--text);
+    color: white;
     font-size: 16px;
     font-weight: 300;
     line-height: 1.5;
 }
 
-.team-member-name-two {
-    margin-bottom: 12px;
-    font-weight: 600
+.team-slide-wrapper {
+    flex: 1 1 300px;
+    max-width: 300px;
 }
+
+.team-block {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    /* Makes it stretch inside a flex/grid */
+}
+
+.team-member-image-two {
+    width: 100%;
+    /* Make all images take full card width */
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.team-block-info {
+    text-align: center;
+    margin-top: 15px;
+    flex-grow: 1;
+    /* So all blocks grow to fill equally */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
 
 .team-member-text {
     margin-bottom: 20px
@@ -535,7 +690,7 @@ p {
 }
 
 .text-link-arrow {
-    color: #1a1b1f;
+    color: white;
     justify-content: flex-start;
     align-items: center;
     font-size: 14px;
@@ -573,13 +728,23 @@ p {
 }
 
 .testimonial-slider-small {
-    background-color: #eff3f7;
-    border-bottom: 1px solid #e4ebf3;
+    background: rgba(255, 255, 255, 0.08);
+    /* subtle transparent white */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+
     padding: 20px 30px;
     position: relative;
-    border-radius: 12px;
-    margin-top: 50px
+    margin-top: 50px;
+
+    color: #fff;
+    /* Light text for dark background */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
+
 
 .container-2 {
     width: 100%;
@@ -606,16 +771,26 @@ p {
 }
 
 .testimonial-card {
-    background-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    /* Subtle transparent white */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
+
     padding: 24px;
-    display: flex;
     border-radius: 12px;
-    /* Adds rounded corners */
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-    /* Adds a subtle shadow */
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    /* Deeper shadow for more depth */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Optional: soft border */
+    color: #fff;
+    /* Make text readable on dark background */
 }
+
 
 .testimonial-info {
     align-self: stretch;
@@ -677,32 +852,50 @@ p {
 
 .category-box {
     display: inline-block;
-    background-color: #e3d7f4; /* soft lavender */
+    background-color: #e3d7f4;
+    /* soft lavender */
     border-radius: 5px;
     margin-top: 0;
     margin-bottom: 0;
     padding: 3px 10px;
     font-weight: 300;
-    color: #5a3d8d; /* darker purple for readable contrast */
+    color: #5a3d8d;
+    /* darker purple for readable contrast */
 }
 
 
 .company-profile {
-    border: 1px solid var(--box-borders);
-    background-color: var(--body-background);
+    background: rgba(255, 255, 255, 0.08);       /* Frosted-glass effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  
+    border: 1px solid rgba(255, 255, 255, 0.1);   /* Subtle glass border */
     border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);    /* Adds depth */
+  
+    padding: 25px;
     margin-bottom: 10px;
-    padding: 25px
-}
+    color: #fff;                                  /* Light text for readability */
+  }
+  
 
 .container-3 {
-    background-color: #fafafa;
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);       /* Transparent white for frosted effect */
+    backdrop-filter: blur(10px);                 /* Frosted glass blur */
+    -webkit-backdrop-filter: blur(10px);
+    
+    border-radius: 20px;                         /* Keep your rounded corners */
+    border: 1px solid rgba(255, 255, 255, 0.1);   /* Subtle glass border */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);    /* Adds depth */
+  
     width: 100%;
     max-width: 1100px;
     padding: 50px;
-    font-family: Droid Serif, serif;
-}
+  
+    font-family: 'Droid Serif', serif;
+    color: #fff;                                  /* Light text for dark background */
+  }
+  
 
 .container-6 {
     background-color: #fafafa;
@@ -718,7 +911,8 @@ p {
 
 .difficulty.easy {
     display: inline-block;
-    background-color: #c7f5d9; /* soft green */
+    background-color: #c7f5d9;
+    /* soft green */
     color: #1e7a3a;
     border-radius: 5px;
     margin: 0;
@@ -728,7 +922,8 @@ p {
 
 .difficulty.medium {
     display: inline-block;
-    background-color: #d2e7ff; /* soft blue */
+    background-color: #d2e7ff;
+    /* soft blue */
     color: #1f4f94;
     border-radius: 5px;
     margin: 0;
@@ -738,7 +933,8 @@ p {
 
 .difficulty.hard {
     display: inline-block;
-    background-color: #f8d2d7; /* soft red/pink */
+    background-color: #f8d2d7;
+    /* soft red/pink */
     color: #a02b3a;
     border-radius: 5px;
     margin: 0;
@@ -784,7 +980,7 @@ p {
 }
 
 .h1 {
-    color: var(--text);
+    color: white;
     font-size: 60px;
     font-weight: 600;
     line-height: 1
@@ -890,6 +1086,7 @@ p {
     background-color: #ddd;
     padding: 10px
 }
+
 
 
 .w-input,
@@ -1512,7 +1709,8 @@ p {
 
 .reply-input-wrapper {
     display: flex;
-    align-items: flex-end; /* ✅ Align to the bottom of textarea */
+    align-items: flex-end;
+    /* ✅ Align to the bottom of textarea */
     gap: 10px;
 }
 
@@ -1529,7 +1727,8 @@ p {
 }
 
 .reply-button {
-    height: 40px; /* ✅ Smaller button, still aligned */
+    height: 40px;
+    /* ✅ Smaller button, still aligned */
     padding: 0 16px;
     border-radius: 6px;
     font-size: 1rem;
@@ -2094,6 +2293,7 @@ textarea {
 .reply-form {
     margin-top: 15px;
 }
+
 .review-actions textarea {
     width: 40%;
     height: 70px;
@@ -2157,14 +2357,31 @@ textarea {
 }
 
 .author-link {
-    color: #3498db;
+    color: #b388ff;
     text-decoration: none;
-    font-weight: 600;
-}
-
-.author-link:hover {
-    text-decoration: underline;
-}
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+  
+  .author-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 4px #b388ff;
+  }
+  
+  .read-link {
+    color: #82b1ff;
+    font-size: 16px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .read-link:hover {
+    color: #ffffff;
+    text-shadow: 0 0 6px #82b1ff;
+  }
 
 .story-meta {
     display: flex;
@@ -2182,23 +2399,28 @@ textarea {
 }
 
 .story-tag.difficulty.easy {
-    background-color: #c7f5d9; /* soft green */
+    background-color: #c7f5d9;
+    /* soft green */
     color: #1e7a3a;
 }
 
 .story-tag.difficulty.medium {
-    background-color: #d2e7ff; /* soft blue */
+    background-color: #d2e7ff;
+    /* soft blue */
     color: #1f4f94;
 }
 
 .story-tag.difficulty.hard {
-    background-color: #f8d2d7; /* soft red/pink */
+    background-color: #f8d2d7;
+    /* soft red/pink */
     color: #a02b3a;
 }
 
 .story-tag.genre {
-    background-color: #e3d7f4; /* soft lavender */
-    color: #5a3d8d;            /* deep lavender text for contrast */
+    background-color: #e3d7f4;
+    /* soft lavender */
+    color: #5a3d8d;
+    /* deep lavender text for contrast */
     border-radius: 5px;
     padding: 3px 10px;
     font-weight: 500;

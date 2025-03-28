@@ -168,8 +168,7 @@ def step3():
 
         # Only validate AI words if submitting the story
         if save_story_flag:
-            words_used = sum(1 for word in words if word in content)
-
+            words_used = sum(1 for word in words if word.lower() in content.lower())
             # Enforce a minimum character limit (500 characters)
             min_char_limit = 500
             if len(content.strip()) < min_char_limit:
@@ -263,8 +262,6 @@ def check_words():
 
 
 
-
-
 @app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])
 def edit_draft(draft_id):
     if 'user_id' not in session:
@@ -352,14 +349,50 @@ def read(story_id):
         reviews_by_parent[parent_id].append(review)
 
     return render_template(
-        'read.html', 
-        story=story, 
-        reviews_by_parent=reviews_by_parent, 
-        story_id=story_id, 
-        ai_words=ai_words  # Pass AI words to template
+        'read.html',
+        story=story,
+        reviews_by_parent=reviews_by_parent,
+        story_id=story_id,
+        ai_words=ai_words,
+        user_id=session['user_id']  # ✅ THIS IS CRUCIAL
     )
 
 
+@app.route('/edit_review/<int:review_id>', methods=['GET', 'POST'])
+def edit_review(review_id):
+    cursor.execute("SELECT * FROM reviews WHERE id = %s", (review_id,))
+    review = cursor.fetchone()
+
+
+    if review['user_id'] != session['user_id']:
+        return "Unauthorized", 403
+
+    if request.method == 'POST':
+        new_comment = request.form['comment']
+        update_query = "UPDATE reviews SET comment = %s WHERE id = %s"
+        cursor.execute(update_query, (new_comment, review_id))
+        db_connection.commit()
+
+        return redirect(request.referrer or url_for('read', story_id=review['story_id']))
+
+    return render_template('edit_review.html', review=review)
+
+@app.route('/delete_review/<int:review_id>', methods=['POST'])
+def delete_review(review_id):
+    cursor.execute("SELECT user_id, story_id FROM reviews WHERE id = %s", (review_id,))
+    review = cursor.fetchone()
+
+    if not review or review['user_id'] != session['user_id']:
+        return "Unauthorized", 403
+
+    # First, delete any replies to this review
+    cursor.execute("DELETE FROM reviews WHERE parent_review_id = %s", (review_id,))
+    
+    # Then delete the review itself
+    cursor.execute("DELETE FROM reviews WHERE id = %s", (review_id,))
+    db_connection.commit()
+
+    return redirect(request.referrer or url_for('read', story_id=review['story_id']))
 
 
 # Write a review route

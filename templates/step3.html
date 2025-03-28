@@ -22,14 +22,10 @@
             role="banner" class="navbar-no-shadow-container w-nav">
             <div class="container-regular">
                 <div class="navbar-wrapper">
-
-                    <!-- Logo and Home Link -->
                     <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy"
-                            alt="TranScribble Logo" width="60" height="auto" />
+                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt=""
+                            width="60" height="auto" />
                     </a>
-
-                    <!-- Navigation Menu Links -->
                     <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
                         <ul role="list" class="nav-menu w-list-unstyled">
                             <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
@@ -42,8 +38,11 @@
                             <li>
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
-                                        <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div class="bold-username">{{ session['username'] }}</div>
+                                        <a href="#" class="nav-link">
+                                            {{ session['username'] }}
+                                            <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                                        </a>
+
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
                                         <a href="{{ url_for('settings') }}"
@@ -67,8 +66,6 @@
                             {% endif %}
                         </ul>
                     </nav>
-
-                    <!-- Mobile Menu Button -->
                     <div class="menu-button w-nav-button">
                         <div class="w-icon-nav-menu"></div>
                     </div>

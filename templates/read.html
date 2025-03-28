@@ -22,14 +22,10 @@
             role="banner" class="navbar-no-shadow-container w-nav">
             <div class="container-regular">
                 <div class="navbar-wrapper">
-
-                    <!-- Logo and Home Link -->
                     <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy"
-                            alt="TranScribble Logo" width="60" height="auto" />
+                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt=""
+                            width="60" height="auto" />
                     </a>
-
-                    <!-- Navigation Menu Links -->
                     <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
                         <ul role="list" class="nav-menu w-list-unstyled">
                             <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
@@ -42,8 +38,11 @@
                             <li>
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
-                                        <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div class="bold-username">{{ session['username'] }}</div>
+                                        <a href="#" class="nav-link">
+                                            {{ session['username'] }}
+                                            <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                                        </a>
+
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
                                         <a href="{{ url_for('settings') }}"
@@ -67,8 +66,6 @@
                             {% endif %}
                         </ul>
                     </nav>
-
-                    <!-- Mobile Menu Button -->
                     <div class="menu-button w-nav-button">
                         <div class="w-icon-nav-menu"></div>
                     </div>
@@ -76,16 +73,15 @@
             </div>
         </div>
     </div>
-
     <!-- Story Header Section -->
     <div class="section">
         <div class="container-read smaller">
             <div class="wrap_content-left">
                 <div class="spacer-10"></div>
-    
+
                 <!-- Story Title -->
                 <h1 class="h1-read">{{ story['title'] }}</h1>
-    
+
                 <!-- Author -->
                 <p class="story-author">
                     <strong>Author:</strong>
@@ -93,9 +89,9 @@
                         {{ story['author_name'] }}
                     </a>
                 </p>
-    
+
                 <div class="spacer-10"></div>
-    
+
                 <!-- Genre & Difficulty Tags -->
                 <div class="story-meta">
                     <span class="story-tag genre">Genre: {{ story['genre'] }}</span>
@@ -103,16 +99,16 @@
                         Difficulty: {{ story['difficulty'] }}
                     </span>
                 </div>
-    
+
                 <div class="spacer-10"></div>
-    
+
                 <!-- Description -->
                 <p class="story-description">{{ story['description'] }}</p>
             </div>
         </div>
     </div>
-    
-    
+
+
 
     <!-- Words Used Section -->
     {% if ai_words %}
@@ -184,7 +180,7 @@
         <div class="container-read">
             <h1 class="h1-read">Reviews</h1>
             <div class="spacer-10"></div>
-    
+
             {% if reviews_by_parent %}
             {% for review in reviews_by_parent['root'] %}
             <div class="review-card">
@@ -197,45 +193,53 @@
                         {% for i in range(5 - review.rating) %}☆{% endfor %}
                     </div>
                 </div>
-    
+
                 <!-- Review Comment + Edit Form -->
                 <p class="review-comment" id="comment-text-{{ review.id }}">{{ review.comment }}</p>
-    
+
                 {% if review.user_id == user_id %}
                 <div class="review-actions">
-                    <button class="edit-button" id="edit-btn-{{ review.id }}" onclick="startEdit('{{ review.id }}')">Edit</button>
-    
+                    <button class="edit-button" id="edit-btn-{{ review.id }}"
+                        onclick="startEdit('{{ review.id }}')">Edit</button>
+
                     <!-- Inline Edit Form -->
                     <form id="edit-form-{{ review.id }}" class="edit-form" method="POST"
                         action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
-                        <textarea name="comment" id="edit-textarea-{{ review.id }}" class="styled-textarea" required>{{ review.comment }}</textarea>
+                        <textarea name="comment" id="edit-textarea-{{ review.id }}" class="styled-textarea"
+                            required>{{ review.comment }}</textarea>
                         <button type="submit" class="delete-button">Save</button>
-                        <button type="button" class="delete-button cancel-button" onclick="cancelEdit('{{ review.id }}')">Cancel</button>
+                        <button type="button" class="delete-button cancel-button"
+                            onclick="cancelEdit('{{ review.id }}')">Cancel</button>
                     </form>
-    
+
                     <!-- Delete Form -->
-                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}" style="display:inline;">
-                        <button type="submit" class="delete-button" onclick="return confirm('Delete this review?')">Delete</button>
+                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}"
+                        style="display:inline;">
+                        <button type="submit" class="delete-button"
+                            onclick="return confirm('Delete this review?')">Delete</button>
                     </form>
                 </div>
                 {% endif %}
-    
+
                 <!-- Reply Form -->
-                <form method="POST" action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}" class="reply-form">
+                <form method="POST"
+                    action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}"
+                    class="reply-form">
                     <div class="reply-input-wrapper">
-                        <textarea name="comment" placeholder="Write a reply..." required class="styled-textarea"></textarea>
+                        <textarea name="comment" placeholder="Write a reply..." required
+                            class="styled-textarea"></textarea>
                         <button type="submit" class="button2 reply-button">Reply</button>
                     </div>
                 </form>
-                
-                
-    
+
+
+
                 <!-- Replies Section -->
                 {% if review.id in reviews_by_parent %}
                 <button class="show-replies-button" onclick="toggleReplies(this)">
                     Show Replies ({{ reviews_by_parent[review.id]|length }})
                 </button>
-    
+
                 <div class="replies" style="display: none;">
                     {% for reply in reviews_by_parent[review.id] %}
                     <div class="reply-card">
@@ -243,21 +247,26 @@
                             {{ reply.username }}
                         </a>
                         <p class="reply-comment" id="comment-text-{{ reply.id }}">{{ reply.comment }}</p>
-    
+
                         {% if reply.user_id == user_id %}
                         <div class="reply-actions">
-                            <button class="edit-button" id="edit-btn-{{ reply.id }}" onclick="startEdit('{{ reply.id }}')">Edit</button>
-    
+                            <button class="edit-button" id="edit-btn-{{ reply.id }}"
+                                onclick="startEdit('{{ reply.id }}')">Edit</button>
+
                             <!-- Inline Reply Edit Form -->
                             <form id="edit-form-{{ reply.id }}" method="POST"
                                 action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
-                                <textarea name="comment" id="edit-textarea-{{ reply.id }}" class="styled-textarea" required>{{ reply.comment }}</textarea>
+                                <textarea name="comment" id="edit-textarea-{{ reply.id }}" class="styled-textarea"
+                                    required>{{ reply.comment }}</textarea>
                                 <button type="submit" class="button2">Save</button>
-                                <button type="button" class="button2 cancel-button" onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
+                                <button type="button" class="button2 cancel-button"
+                                    onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
                             </form>
-    
-                            <form method="POST" action="{{ url_for('delete_review', review_id=reply.id) }}" style="display:inline;">
-                                <button type="submit" class="delete-button" onclick="return confirm('Delete this reply?')">Delete</button>
+
+                            <form method="POST" action="{{ url_for('delete_review', review_id=reply.id) }}"
+                                style="display:inline;">
+                                <button type="submit" class="delete-button"
+                                    onclick="return confirm('Delete this reply?')">Delete</button>
                             </form>
                         </div>
                         {% endif %}
@@ -272,7 +281,7 @@
             {% endif %}
         </div>
     </section>
-    
+
 
     <!-- Scripts -->
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>

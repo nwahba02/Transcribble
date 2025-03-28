@@ -3,12 +3,15 @@ body {
     /*background-image: linear-gradient(#0c00319c, #090f5733), 
     url("/static/png/test.png");
     background-size: cover; /* Ensures the image covers the entire screen */
-    background-color:  rgb(230, 224, 224); ;
-    min-height: 100vh; /* Ensures the body takes full height of the viewport */
+    background-color: rgb(230, 224, 224);
+    ;
+    min-height: 100vh;
+    /* Ensures the body takes full height of the viewport */
     margin: 0;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    padding-top: 100px; /* Adjust based on navbar height */
+    padding-top: 100px;
+    /* Adjust based on navbar height */
     line-height: 20px;
 }
 
@@ -34,8 +37,10 @@ body {
     width: 100%;
     background-color: white;
     z-index: 1000;
-    box-shadow: none; /* Ensures no shadow */
-    border-bottom: 1px solid #ddd; /* Optional: subtle separator */
+    box-shadow: none;
+    /* Ensures no shadow */
+    border-bottom: 1px solid #ddd;
+    /* Optional: subtle separator */
 }
 
 
@@ -230,7 +235,10 @@ body {
     text-decoration: none;
     display: inline-block
 }
-[type=button], [type=reset], button {
+
+[type=button],
+[type=reset],
+button {
     cursor: pointer;
     border: 0;
 }
@@ -669,13 +677,15 @@ p {
 
 .category-box {
     display: inline-block;
-    background-color: #bff1e4;
+    background-color: #e3d7f4; /* soft lavender */
     border-radius: 5px;
     margin-top: 0;
     margin-bottom: 0;
     padding: 3px 10px;
-    font-weight: 300
+    font-weight: 300;
+    color: #5a3d8d; /* darker purple for readable contrast */
 }
+
 
 .company-profile {
     border: 1px solid var(--box-borders);
@@ -693,6 +703,7 @@ p {
     padding: 50px;
     font-family: Droid Serif, serif;
 }
+
 .container-6 {
     background-color: #fafafa;
     border-radius: 20px;
@@ -700,42 +711,41 @@ p {
     max-width: 900px;
     padding: 50px;
     font-family: Droid Serif, serif;
-    margin-top: 120px; /* Adjust value as needed */
+    margin-top: 120px;
+    /* Adjust value as needed */
 }
 
 
 .difficulty.easy {
     display: inline-block;
-    background-color: #28a745;
-    ;
+    background-color: #c7f5d9; /* soft green */
+    color: #1e7a3a;
     border-radius: 5px;
-    margin-top: 0;
-    margin-bottom: 0;
+    margin: 0;
     padding: 3px 10px;
-    font-weight: 300
+    font-weight: 500;
 }
 
 .difficulty.medium {
     display: inline-block;
-    background-color: #007bff;
-    ;
+    background-color: #d2e7ff; /* soft blue */
+    color: #1f4f94;
     border-radius: 5px;
-    margin-top: 0;
-    margin-bottom: 0;
+    margin: 0;
     padding: 3px 10px;
-    font-weight: 300
+    font-weight: 500;
 }
 
 .difficulty.hard {
     display: inline-block;
-    background-color: #dc3545;
-    ;
+    background-color: #f8d2d7; /* soft red/pink */
+    color: #a02b3a;
     border-radius: 5px;
-    margin-top: 0;
-    margin-bottom: 0;
+    margin: 0;
     padding: 3px 10px;
-    font-weight: 300
+    font-weight: 500;
 }
+
 
 .w-form {
     margin: 0 0 15px
@@ -747,10 +757,14 @@ p {
     margin-bottom: 0;
 
     display: flex;
-    flex-direction: column; /* Ensures it stacks content properly */
-    align-items: center; /* Centers content horizontally */
-    justify-content: center; /* Centers content vertically (if parent has height) */
-    margin: 0 auto; /* Ensures centering in normal layouts */
+    flex-direction: column;
+    /* Ensures it stacks content properly */
+    align-items: center;
+    /* Centers content horizontally */
+    justify-content: center;
+    /* Centers content vertically (if parent has height) */
+    margin: 0 auto;
+    /* Ensures centering in normal layouts */
 }
 
 
@@ -1067,8 +1081,8 @@ p {
 
 .ms-image {
     background-color: #2962ff;
-    background-image: linear-gradient(#0c00319c, #090f5733), 
-            url("/static/png/LoginBackround.png");
+    background-image: linear-gradient(#0c00319c, #090f5733),
+        url("/static/png/LoginBackround.png");
     background-position: 0 0, 50%;
     background-size: auto, cover;
     border-radius: 20px;
@@ -1496,6 +1510,33 @@ p {
     padding-left: 20px;
 }
 
+.reply-input-wrapper {
+    display: flex;
+    align-items: flex-end; /* ✅ Align to the bottom of textarea */
+    gap: 10px;
+}
+
+.reply-input-wrapper textarea {
+    flex: 1;
+    height: 70px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+.reply-button {
+    height: 40px; /* ✅ Smaller button, still aligned */
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+
 .subheader.text-brand {
     color: #08aeea;
     font-size: 23px;
@@ -1807,7 +1848,8 @@ textarea {
     width: 100%;
     max-width: 58rem;
     border-radius: 12px;
-    margin: 20px auto 0 auto; /* 👈 top margin added here */
+    margin: 20px auto 0 auto;
+    /* 👈 top margin added here */
     padding: 20px;
     background-color: #f9f9f9;
 }
@@ -1978,6 +2020,7 @@ textarea {
     display: flex;
     position: relative;
 }
+
 .container-drafts {
     background-color: #f0faff;
     border-radius: 10px;
@@ -1986,12 +2029,14 @@ textarea {
     margin-left: auto;
     margin-right: auto;
 }
+
 .centered-heading-drafts {
     text-align: center;
     margin-bottom: 15px;
     padding-top: 15px;
     padding-bottom: 0;
 }
+
 .centered-subheading {
     text-align: center;
     max-width: 530px;
@@ -1999,6 +2044,7 @@ textarea {
     margin-left: auto;
     margin-right: auto;
 }
+
 .profile-wrap {
     width: 100%;
     max-width: 1100px;
@@ -2006,4 +2052,162 @@ textarea {
     margin-right: auto;
     padding-left: 220px;
     position: relative;
+}
+
+.flash-message {
+    text-align: center;
+    /* Centers the text */
+    font-weight: bold;
+    /* Makes it bold */
+    font-size: 16px;
+    /* Adjust font size */
+    color: red;
+    margin: 15px auto;
+    /* Adds space around */
+    padding: 10px 15px;
+    /* Padding for better visibility */
+    width: fit-content;
+    /* Adjusts width based on content */
+    display: block;
+    /* Ensures it appears as a standalone block */
+}
+
+
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.review-rating {
+    color: #f39c12;
+    font-size: 1.2rem;
+}
+
+.review-comment {
+    font-size: 1rem;
+    color: #333;
+}
+
+.reply-form {
+    margin-top: 15px;
+}
+.review-actions textarea {
+    width: 40%;
+    height: 70px;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.reply-form textarea {
+    width: 100%;
+    height: 70px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+}
+
+.button2 {
+    background-color: #3498db;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.button2:hover {
+    background-color: #2980b9;
+}
+
+.replies {
+    margin-top: 15px;
+    padding-left: 20px;
+    border-left: 3px solid #eee;
+}
+
+.reply-card {
+    background-color: #f1f1f1;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.reply-username {
+    font-weight: 600;
+    color: #34495e;
+    text-decoration: none;
+}
+
+.reply-comment {
+    margin-top: 5px;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.author-link {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.author-link:hover {
+    text-decoration: underline;
+}
+
+.story-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+}
+
+.story-tag {
+    background-color: #f0f0f0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 500;
+    color: #333;
+}
+
+.story-tag.difficulty.easy {
+    background-color: #c7f5d9; /* soft green */
+    color: #1e7a3a;
+}
+
+.story-tag.difficulty.medium {
+    background-color: #d2e7ff; /* soft blue */
+    color: #1f4f94;
+}
+
+.story-tag.difficulty.hard {
+    background-color: #f8d2d7; /* soft red/pink */
+    color: #a02b3a;
+}
+
+.story-tag.genre {
+    background-color: #e3d7f4; /* soft lavender */
+    color: #5a3d8d;            /* deep lavender text for contrast */
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-weight: 500;
+}
+
+
+.story-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #444;
+    margin-top: 10px;
 }

@@ -187,3 +187,30 @@ document.getElementById("publishStoryBtn").addEventListener("click", function(ev
       event.preventDefault(); // Stop form submission
   }
 });
+
+
+function toggleReplies(button) {
+    const repliesDiv = button.nextElementSibling;
+    const isHidden = repliesDiv.style.display === "none";
+    repliesDiv.style.display = isHidden ? "block" : "none";
+
+    if (isHidden) {
+        button.textContent = "Hide Replies";
+    } else {
+        const count = repliesDiv.querySelectorAll('.reply-card').length;
+        button.textContent = `Show Replies (${count})`;
+    }
+}
+
+function startEdit(id) {
+    document.getElementById(`comment-text-${id}`).style.display = 'none';
+    document.getElementById(`edit-form-${id}`).style.display = 'block';
+    document.getElementById(`edit-btn-${id}`).style.display = 'none'; // hide the Edit button
+}
+
+function cancelEdit(id) {
+    document.getElementById(`edit-form-${id}`).style.display = 'none';
+    document.getElementById(`comment-text-${id}`).style.display = 'block';
+    document.getElementById(`edit-btn-${id}`).style.display = 'inline-block'; // show the Edit button again
+}
+

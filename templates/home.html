@@ -33,8 +33,11 @@
               <li>
                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                   <div class="nav-dropdown-toggle w-dropdown-toggle">
-                    <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                    <div class="bold-username">{{ session['username'] }}</div>
+                    <a href="#" class="nav-link">
+                      {{ session['username'] }}
+                      <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                    </a>
+                    
                   </div>
                   <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
                     <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
@@ -75,7 +78,7 @@
       </div>
     </div>
 
-    <div class="container">
+    <div class="container" >
       <h2 class="centered-heading">Featured Stories</h2>
       <div data-delay="4000" data-animation="slide" class="team-slider-wrapper" data-autoplay="false" data-easing="ease"
         data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="12"

@@ -4,30 +4,27 @@
 <head>
     <!-- Character Encoding for the Document -->
     <meta charset="utf-8" />
-    
+
     <!-- Page Title -->
     <title>TranScribble - About</title>
-    
+
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body class="body">
-    
+
     <!-- Navigation Bar Section -->
     <div class="navbar-no-shadow">
         <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
             role="banner" class="navbar-no-shadow-container w-nav">
             <div class="container-regular">
                 <div class="navbar-wrapper">
-                    
-                    <!-- Logo and Home Link -->
                     <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="TranScribble Logo" width="60" height="auto" />
+                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt=""
+                            width="60" height="auto" />
                     </a>
-                    
-                    <!-- Navigation Menu Links -->
                     <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
                         <ul role="list" class="nav-menu w-list-unstyled">
                             <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
@@ -40,15 +37,22 @@
                             <li>
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
-                                        <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div class="bold-username">{{ session['username'] }}</div>
+                                        <a href="#" class="nav-link">
+                                            {{ session['username'] }}
+                                            <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                                        </a>
+
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
-                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                  </nav>
+                                        <a href="{{ url_for('settings') }}"
+                                            class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                        <a href="{{ url_for('UserProfile') }}"
+                                            class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                        <a href="{{ url_for('UserDraft') }}"
+                                            class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log
+                                            out</a>
+                                    </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -61,8 +65,6 @@
                             {% endif %}
                         </ul>
                     </nav>
-                    
-                    <!-- Mobile Menu Button -->
                     <div class="menu-button w-nav-button">
                         <div class="w-icon-nav-menu"></div>
                     </div>
@@ -70,87 +72,113 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Main Content Section -->
     <section class="section-3">
         <div class="w-layout-blockcontainer w-container">
             <div class="div-block"></div>
-            
+
             <!-- Introduction Section -->
-            <div class="text-block"><strong>Welcome to TranScribble – Your Creative Writing Playground<br /></strong></div>
+            <div class="text-block"><strong>Welcome to TranScribble – Your Creative Writing Playground<br /></strong>
+            </div>
             <div class="div-block"></div>
-            
+
             <!-- Platform Overview Section -->
             <div class="text-block-4"><strong>What is TranScribble?<br /></strong></div>
-            <div><br /><em>TranScribble </em>is a unique writing platform designed to help writers of all levels discover and refine their creative potential.
-            Whether you're a beginner just starting out or an experienced writer looking for fresh inspiration, TranScribble offers a fun, 
-            engaging space to challenge your storytelling skills.</div>
+            <div><br /><em>TranScribble </em>is a unique writing platform designed to help writers of all levels
+                discover and refine their creative potential.
+                Whether you're a beginner just starting out or an experienced writer looking for fresh inspiration,
+                TranScribble offers a fun,
+                engaging space to challenge your storytelling skills.</div>
             <div class="div-block"></div>
-            
+
             <!-- How It Works Section -->
             <div class="text-block-11"><strong>How does it work?</strong></div>
-            <div><br />TranScribble combines creativity with challenge. Rather than simply writing freely, TranScribble offers a unique way to hone your skills by using Artificial Intelligence 
-            to provide you wtih a list of words that are completley based on the type of story you want to write. These words must be included in your story before publishing. Here’s how it works:</div>
+            <div><br />TranScribble combines creativity with challenge. Rather than simply writing freely, TranScribble
+                offers a unique way to hone your skills by using Artificial Intelligence
+                to provide you wtih a list of words that are completley based on the type of story you want to write.
+                These words must be included in your story before publishing. Here’s how it works:</div>
             <div class="text-block-13"><strong><br />1. Choose your genre</strong></div>
-            <div class="text-block-15">Pick a genre for your story. From fantasy to mystery, romance to science fiction, TranScribble has a wide array of genres to explore.</div>
+            <div class="text-block-15">Pick a genre for your story. From fantasy to mystery, romance to science fiction,
+                TranScribble has a wide array of genres to explore.</div>
             <div class="text-block-13"><strong><br />2. Set Your Difficulty Level</strong></div>
-            <div class="text-block-15">Choose a difficulty level. This setting will determine difficulty of the words you must incorporate into your story.</div>
+            <div class="text-block-15">Choose a difficulty level. This setting will determine difficulty of the words
+                you must incorporate into your story.</div>
             <div class="text-block-13"><strong><br />3. Receive Your Word Prompts</strong></div>
-            <div class="text-block-15">Based on those selections, TranScribble generates ten words to inspire your story. Use these words creatively!</div>
+            <div class="text-block-15">Based on those selections, TranScribble generates ten words to inspire your
+                story. Use these words creatively!</div>
             <div class="text-block-13"><strong><br />4. Create a Story</strong></div>
             <div class="text-block-15">Write a unique story using the prompts. Let your creativity flow!</div>
             <div class="text-block-13"><strong><br />5. Share with the Community</strong></div>
-            <div class="text-block-15">Publish your story to the TranScribble dashboard and engage with the community by exploring and commenting on other stories. You can see the words each user was required to use in their stories.</div>
+            <div class="text-block-15">Publish your story to the TranScribble dashboard and engage with the community by
+                exploring and commenting on other stories. You can see the words each user was required to use in their
+                stories.</div>
             <div class="div-block"></div>
 
             <!-- Prohibition of Profanity Section-->
             <div class="text-block-11"><strong>Content Guidelines and Moderation</strong></div>
             <div><br />
-                At <strong>TranScribble</strong>, we strive to create a welcoming and inspiring environment for all writers. While we encourage creative freedom, we also uphold certain content guidelines to maintain a respectful and inclusive community.
+                At <strong>TranScribble</strong>, we strive to create a welcoming and inspiring environment for all
+                writers. While we encourage creative freedom, we also uphold certain content guidelines to maintain a
+                respectful and inclusive community.
                 <br /><br />
                 <strong>1. Prohibited Content</strong>
                 <ul>
-                    <li>Stories containing <strong>hate speech, racial slurs, extreme profanity, or explicit discriminatory language</strong> are strictly prohibited.</li>
-                    <li>Any content that promotes <strong>violence, harassment, or illegal activities</strong> will be removed.</li>
+                    <li>Stories containing <strong>hate speech, racial slurs, extreme profanity, or explicit
+                            discriminatory language</strong> are strictly prohibited.</li>
+                    <li>Any content that promotes <strong>violence, harassment, or illegal activities</strong> will be
+                        removed.</li>
                 </ul>
                 <br />
                 <strong>2. Moderation and Enforcement</strong>
                 <ul>
-                    <li>If a submitted story violates our content guidelines, <strong>TranScribble reserves the right to remove the story</strong> without prior notice.</li>
-                    <li>In cases of repeated violations or severe infractions, we may <strong>suspend or permanently remove a user’s account</strong>.</li>
-                    <li>Reports from the community regarding offensive content will be <strong>reviewed promptly</strong>, and appropriate action will be taken.</li>
+                    <li>If a submitted story violates our content guidelines, <strong>TranScribble reserves the right to
+                            remove the story</strong> without prior notice.</li>
+                    <li>In cases of repeated violations or severe infractions, we may <strong>suspend or permanently
+                            remove a user’s account</strong>.</li>
+                    <li>Reports from the community regarding offensive content will be <strong>reviewed
+                            promptly</strong>, and appropriate action will be taken.</li>
                 </ul>
                 <br />
                 <strong>3. Commitment to a Positive Writing Space</strong>
                 <ul>
-                    <li>Our goal is to <strong>foster creativity while maintaining a respectful and inclusive writing community</strong>.</li>
-                    <li>We encourage users to report any inappropriate content to ensure <strong>TranScribble remains a safe and enjoyable space for all writers</strong>.</li>
+                    <li>Our goal is to <strong>foster creativity while maintaining a respectful and inclusive writing
+                            community</strong>.</li>
+                    <li>We encourage users to report any inappropriate content to ensure <strong>TranScribble remains a
+                            safe and enjoyable space for all writers</strong>.</li>
                 </ul>
                 <br />
-                By using <strong>TranScribble</strong>, you agree to follow these guidelines and contribute to a <strong>positive storytelling experience</strong> for everyone.
-            <div class="div-block"></div>
-            
-            <!-- Platform Purpose Section -->
-            <div class="text-block-11"><strong>Why TranScribble?</strong></div>
-            <div><br />Unlike most writing platforms, TranScribble actively challenges writers to think outside the box by integrating an interactive word-based storytelling system. 
-                Writers—whether new or experienced—are encouraged to experiment with fresh ideas, expand their vocabulary, and push their creative boundaries by incorporating AI-generated
-                words into their narratives. This concept serves as both a guide and a challenge, prompting users to craft compelling stories in ways they might not have considered before. 
-                By doing so, TranScribble not only enhances creative thinking but also fosters growth in storytelling techniques, adaptability, and linguistic skills, making it a truly unique 
-                and engaging platform for writers looking to refine their craft.</div>
-            <div class="div-block"></div>
+                By using <strong>TranScribble</strong>, you agree to follow these guidelines and contribute to a
+                <strong>positive storytelling experience</strong> for everyone.
+                <div class="div-block"></div>
 
-            <!-- Call to Action Section -->
-            <div class="text-block-11"><strong>Ready to Begin?</strong></div>
-            <div><br />
-                <p>Navigate to the <a href="{{ url_for('step1') }}" class="link">Write a Story</a> tab to start your journey.</p>
-                <p>Or explore user-submitted stories in the <a href="{{ url_for('dashboard') }}" class="link">Explore Stories</a> tab.</p>
+                <!-- Platform Purpose Section -->
+                <div class="text-block-11"><strong>Why TranScribble?</strong></div>
+                <div><br />Unlike most writing platforms, TranScribble actively challenges writers to think outside the
+                    box by integrating an interactive word-based storytelling system.
+                    Writers—whether new or experienced—are encouraged to experiment with fresh ideas, expand their
+                    vocabulary, and push their creative boundaries by incorporating AI-generated
+                    words into their narratives. This concept serves as both a guide and a challenge, prompting users to
+                    craft compelling stories in ways they might not have considered before.
+                    By doing so, TranScribble not only enhances creative thinking but also fosters growth in
+                    storytelling techniques, adaptability, and linguistic skills, making it a truly unique
+                    and engaging platform for writers looking to refine their craft.</div>
+                <div class="div-block"></div>
+
+                <!-- Call to Action Section -->
+                <div class="text-block-11"><strong>Ready to Begin?</strong></div>
+                <div><br />
+                    <p>Navigate to the <a href="{{ url_for('step1') }}" class="link">Write a Story</a> tab to start your
+                        journey.</p>
+                    <p>Or explore user-submitted stories in the <a href="{{ url_for('dashboard') }}"
+                            class="link">Explore Stories</a> tab.</p>
+                </div>
+                <div class="div-block"></div>
             </div>
-            <div class="div-block"></div>
-        </div>
     </section>
 
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
-   
+
 </body>
 
 </html>

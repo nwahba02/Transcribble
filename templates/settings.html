@@ -5,30 +5,27 @@
 <head>
     <!-- Character Encoding for the Document -->
     <meta charset="utf-8" />
-    
+
     <!-- Page Title -->
     <title>TranScribble - Account Settings</title>
-    
+
     <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-    
+
     <!-- Navigation Bar Section -->
     <div class="navbar-no-shadow">
         <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
             role="banner" class="navbar-no-shadow-container w-nav">
             <div class="container-regular">
                 <div class="navbar-wrapper">
-                    
-                    <!-- Logo and Home Link -->
                     <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="TranScribble Logo" width="60" height="auto" />
+                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt=""
+                            width="60" height="auto" />
                     </a>
-                    
-                    <!-- Navigation Menu Links -->
                     <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
                         <ul role="list" class="nav-menu w-list-unstyled">
                             <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
@@ -41,15 +38,22 @@
                             <li>
                                 <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
                                     <div class="nav-dropdown-toggle w-dropdown-toggle">
-                                        <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        <div class="bold-username">{{ session['username'] }}</div>
+                                        <a href="#" class="nav-link">
+                                            {{ session['username'] }}
+                                            <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+                                        </a>
+
                                     </div>
                                     <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                      <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                      <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
-                                      <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                      <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                                  </nav>
+                                        <a href="{{ url_for('settings') }}"
+                                            class="nav-dropdown-link w-dropdown-link">Account Settings</a>
+                                        <a href="{{ url_for('UserProfile') }}"
+                                            class="nav-dropdown-link w-dropdown-link">My Profile</a>
+                                        <a href="{{ url_for('UserDraft') }}"
+                                            class="nav-dropdown-link w-dropdown-link">My Drafts</a>
+                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log
+                                            out</a>
+                                    </nav>
                                 </div>
                             </li>
                             {% else %}
@@ -62,8 +66,6 @@
                             {% endif %}
                         </ul>
                     </nav>
-                    
-                    <!-- Mobile Menu Button -->
                     <div class="menu-button w-nav-button">
                         <div class="w-icon-nav-menu"></div>
                     </div>
@@ -76,11 +78,12 @@
     <section>
         <div class="section">
             <div class="profile-wrap">
-                
+
                 <!-- Profile Form for Editing Account Information -->
                 <div class="form-block w-form">
-                    <form id="wf-form-signup" name="wf-form-signup" method="POST" action="{{ url_for('settings') }}" class="profile-container">
-                        
+                    <form id="wf-form-signup" name="wf-form-signup" method="POST" action="{{ url_for('settings') }}"
+                        class="profile-container">
+
                         <!-- General Info Section -->
                         <h1 class="h1-small">General Info</h1>
                         <div class="spacer-10"></div>
@@ -91,24 +94,23 @@
                         <div class="form-row">
                             <div class="input-wrapper-settings mr-15">
                                 <label for="First-Name" class="input-label">First Name</label>
-                                <input class="input w-input" maxlength="256" name="first_name" 
-                                    value="{{ user['first_name'] }}" placeholder="First Name" 
-                                    type="text" id="First-Name" required />
+                                <input class="input w-input" maxlength="256" name="first_name"
+                                    value="{{ user['first_name'] }}" placeholder="First Name" type="text"
+                                    id="First-Name" required />
                             </div>
                         </div>
-                            <div class="input-wrapper-settings">
-                                <label for="Last-Name" class="input-label">Last Name</label>
-                                <input class="input w-input" maxlength="256" name="last_name" 
-                                    value="{{ user['last_name'] }}" placeholder="Last Name" 
-                                    type="text" id="Last-Name" required />
-                            </div>
+                        <div class="input-wrapper-settings">
+                            <label for="Last-Name" class="input-label">Last Name</label>
+                            <input class="input w-input" maxlength="256" name="last_name"
+                                value="{{ user['last_name'] }}" placeholder="Last Name" type="text" id="Last-Name"
+                                required />
+                        </div>
 
                         <!-- Username Field -->
                         <div class="input-wrapper-settings">
                             <label for="Username" class="input-label">Username</label>
-                            <input class="input w-input" maxlength="256" name="username" 
-                                value="{{ user['username'] }}" placeholder="Username" 
-                                type="text" id="Username" required />
+                            <input class="input w-input" maxlength="256" name="username" value="{{ user['username'] }}"
+                                placeholder="Username" type="text" id="Username" required />
                         </div>
 
                         <div class="spacer-20"></div>
@@ -119,7 +121,7 @@
                             </div>
                             <div class="input-wrapper-settings">
                                 <label for="Bio" class="input-label">About Me</label>
-                                <textarea class="input w-input" maxlength="5000" name="bio" 
+                                <textarea class="input w-input" maxlength="5000" name="bio"
                                     placeholder="Tell us about yourself..." id="Bio">{{ user['bio'] }}</textarea>
                                 <div class="input-note">Write a brief description about yourself.</div>
                             </div>
@@ -128,7 +130,7 @@
                         <div class="profile-section_heading">
                             <div class="divider"></div>
                         </div>
-                        
+
                         <!-- Save Profile Button -->
                         <input type="submit" data-wait="Please wait..." class="button absolute w-button"
                             value="Save Profile" />

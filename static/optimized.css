@@ -482,6 +482,7 @@ button {
     font-size: 100px;
     color: #ffffff;
     opacity: 0.6;
+    line-height: 1.5;
   }
   
   /* Bouncing effect */
@@ -534,19 +535,22 @@ button {
     display: block;
     position: relative;
     overflow: hidden;
-    width: calc(100% + 50px);
-    margin-left: -12px;
+    width: calc(100% + 640px);
+    margin-left: -320px; /* Offset half of the extra width to center */
 }
 
-.w-slider-mask-2 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* responsive columns */
     gap: 30px;
-    padding: 40px 0;
-    max-width: 1200px;
+    width: 100%;            /* ← Important: fits container-2 */
     margin: 0 auto;
+    padding: 20px 0;        /* spacing without pushing outside */
+    box-sizing: border-box;
   }
+  
   
 
 .w-slide {
@@ -749,7 +753,6 @@ p {
 
 .testimonial-slider-small {
     background: rgba(255, 255, 255, 0.08);
-    /* subtle transparent white */
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 
@@ -758,12 +761,14 @@ p {
 
     padding: 20px 30px;
     position: relative;
-    margin-top: 250px;
-
+    margin: 250px auto 0; /* Top margin stays, center horizontally */
     color: #fff;
-    /* Light text for dark background */
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+    max-width: 1400px; /* Adjust as needed (e.g., 500px or 400px) */
+    width: 100%;
 }
+
 
 .testimonial-slider-small:hover {
     box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
@@ -772,11 +777,12 @@ p {
 
 .container-2 {
     width: 100%;
-    max-width: 940px;
+    max-width: 1200px; /* increase this */
     margin-left: auto;
+    margin-right: auto;
     padding: 20px;
-    margin-right: auto
-}
+  }
+  
 
 .centered-heading-2 {
     text-align: center;
@@ -791,31 +797,40 @@ p {
 }
 
 .testimonial-slide-wrapper {
-    max-width: 48%;
-    margin-right: 4%
-}
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  
+  
 
-.testimonial-card {
+  .testimonial-card {
     background: rgba(255, 255, 255, 0.08);
-    /* Subtle transparent white */
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-
+  
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
+  
     padding: 24px;
     border-radius: 12px;
-
+  
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    /* Deeper shadow for more depth */
     border: 1px solid rgba(255, 255, 255, 0.1);
-    /* Optional: soft border */
     color: #fff;
-    /* Make text readable on dark background */
-}
+  
+    overflow: hidden;           /* ✅ keeps stuff inside */
+    box-sizing: border-box;     /* ✅ respects padding */
 
+    min-width: 300px;   /* was too narrow before */
+    width: 100%;
+  }
+  
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+  }
 
 .testimonial-info {
     align-self: stretch;
@@ -831,8 +846,16 @@ p {
     object-fit: cover;
     float: left;
     /* Moves the image to the left */
-    margin-right: 20px;
-    /* Adds space to the right of the image if needed */
+}
+
+.profile-picture-2 {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    float: left;
+    /* Moves the image to the left */
+    margin-right: 25px;
 }
 
 .testimonial-author {

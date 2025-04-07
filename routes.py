@@ -57,12 +57,12 @@ def register():
 
 @app.route('/home')
 def home():
-    # Fetch top 2 users for homepage display
+    # Fetch top 3 users for homepage display
     query = """
         SELECT id, username, first_name, last_name, profile_pic, bio, points_earned
         FROM users
         ORDER BY points_earned DESC
-        LIMIT 2;
+        LIMIT 3;
     """
     cursor.execute(query)
     top_users = cursor.fetchall()

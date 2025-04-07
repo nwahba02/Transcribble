@@ -6,67 +6,20 @@
   <title>TranScribble - Home</title>
   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
   <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
-
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
 
 </head>
 
 <body>
-  <div class="navbar-no-shadow">
-    <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
-      role="banner" class="navbar-no-shadow-container w-nav">
-      <div class="container-regular">
-        <div class="navbar-wrapper">
-          <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-            <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="" width="60"
-              height="auto" />
-          </a>
-          <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
-            <ul role="list" class="nav-menu w-list-unstyled">
-              <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
-              <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
-              <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
-              <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
-
-              {% if 'username' in session %}
-              <!-- Show Account dropdown with username when logged in -->
-              <li>
-                <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
-                  <div class="nav-dropdown-toggle w-dropdown-toggle">
-                    <a href="#" class="nav-link">
-                      {{ session['username'] }}
-                      <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                    </a>
-                    
-                  </div>
-                  <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                    <a href="{{ url_for('settings') }}" class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                    <a href="{{ url_for('UserProfile') }}" class="nav-dropdown-link w-dropdown-link">My Profile</a>
-                    <a href="{{ url_for('UserDraft') }}" class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                    <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log out</a>
-                  </nav>
-                </div>
-              </li>
-              {% else %}
-              <!-- Show Log in button when not logged in -->
-              <li class="mobile-margin-top-10">
-                <div class="nav-button-wrapper">
-                  <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
-                </div>
-              </li>
-              {% endif %}
-            </ul>
-          </nav>
-          <div class="menu-button w-nav-button">
-            <div class="w-icon-nav-menu"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+      AOS.init();
+  </script>
+  {% include 'navbar.html' %}
   <section class="team-slider">
 
-    <div class="container-5">
+    <div class="container-5" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300" data-aos-offset="300">
       <div class="hero-wrapper-two">
         <a href="#" class="navbar-brand w-nav-brand"><img src="{{ url_for('static', filename='png/large_logo.png') }}"
             loading="lazy" alt="" width="600" height="auto" /></a>
@@ -79,103 +32,65 @@
     </div>
 
     <div class="container" >
-      <h2 class="centered-heading">Featured Stories</h2>
-      <div data-delay="4000" data-animation="slide" class="team-slider-wrapper" data-autoplay="false" data-easing="ease"
-        data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="12"
-        data-duration="500" data-infinite="true">
+      <div class="team-slider-wrapper" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" data-aos-offset="300" >
+        <h2 class="centered-heading">Featured Stories</h2>
         <div class="w-slider-mask">
+          <!-- Story 1 -->
           <div class="team-slide-wrapper w-slide">
             <div class="team-block">
-              <img src="https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef454c8dfffb4b13476a8_Book3.jpg"
-                loading="lazy" width="340"
-                sizes="(max-width: 479px) 88vw, (max-width: 767px) 44vw, (max-width: 991px) 43vw, (max-width: 1439px) 28vw, 282px"
-                alt="" srcset="
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef454c8dfffb4b13476a8_Book3-p-500.jpg  500w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef454c8dfffb4b13476a8_Book3-p-800.jpg  800w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef454c8dfffb4b13476a8_Book3.jpg       1080w
-                  " class="team-member-image-two" />
+              <img src="{{ url_for('static', filename='png/Story1.png') }}"
+                   alt="Story 1" class="team-member-image-two" />
+              <div class="team-block-info">
+                <h3 class="team-member-name-two">The Hamster That Got Away</h3>
+                <p class="team-member-text">Genre: Romance</p>
+                <a href="{{ url_for('read', story_id=84) }}" class="text-link-arrow w-inline-block">
+                  <div>Read</div>
+                  <!-- SVG icon -->
+                </a>
+              </div>
+            </div>
+          </div>
+        
+          <!-- Story 2 -->
+          <div class="team-slide-wrapper w-slide">
+            <div class="team-block">
+              <img src="{{ url_for('static', filename='png/Story2.png') }}"
+                   alt="Story 2" class="team-member-image-two" />
               <div class="team-block-info">
                 <h3 class="team-member-name-two">
-                  Daughter of the Pirate King
+                  The Adventures of Johnny Crook | The Adventure Begins
                 </h3>
-                <p class="team-member-text">
-                  Genre: Romance
-                </p>
-                <a href="{{ url_for('read', story_id=1) }}" class="text-link-arrow w-inline-block">
+                <p class="team-member-text">Genre: Adventure</p>
+                <a href="{{ url_for('read', story_id=134) }}" class="text-link-arrow w-inline-block">
                   <div>Read</div>
-                  <div class="arrow-embed w-embed">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M11.72 15L16.3472 10.357C16.7732 9.92932 16.7732 9.23603 16.3472 8.80962L11.72 4.16667L10.1776 5.71508L12.9425 8.4889H4.16669V10.6774H12.9425L10.1776 13.4522L11.72 15Z"
-                        fill="currentColor" />
-                    </svg>
-                  </div>
                 </a>
               </div>
             </div>
           </div>
+          
+        
+          <!-- Story 3 -->
           <div class="team-slide-wrapper w-slide">
             <div class="team-block">
-              <img src="https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef2b6bd982690d6e6091e_book2.jpg"
-                loading="lazy" width="279" sizes="(max-width: 479px) 88vw, (max-width: 767px) 44vw, 279px" alt=""
-                srcset="
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef2b6bd982690d6e6091e_book2-p-500.jpg  500w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef2b6bd982690d6e6091e_book2-p-800.jpg  800w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef2b6bd982690d6e6091e_book2.jpg       1080w
-                  " class="team-member-image-two" />
+              <img src="{{ url_for('static', filename='png/Story3.png') }}"
+                   alt="Story 3" class="team-member-image-two" />
               <div class="team-block-info">
-                <h3 class="team-member-name-two">Skeleton Crew<br />‍</h3>
-                <p class="team-member-text">
-                  Genre: Thriller
-                </p>
-                <a href="{{ url_for('read', story_id=2) }}" class="text-link-arrow w-inline-block">
+                <h3 class="team-member-name-two">A Chance Encounter</h3>
+                <p class="team-member-text">Genre: Romance</p>
+                <a href="{{ url_for('read', story_id=140) }}" class="text-link-arrow w-inline-block">
                   <div>Read</div>
-                  <div class="arrow-embed w-embed">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M11.72 15L16.3472 10.357C16.7732 9.92932 16.7732 9.23603 16.3472 8.80962L11.72 4.16667L10.1776 5.71508L12.9425 8.4889H4.16669V10.6774H12.9425L10.1776 13.4522L11.72 15Z"
-                        fill="currentColor" />
-                    </svg>
-                  </div>
+                  <!-- SVG icon -->
                 </a>
               </div>
             </div>
           </div>
-          <div class="team-slide-wrapper w-slide">
-            <div class="team-block">
-              <img
-                src="https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef378d38fecf631a92b8b_71OFqSRFDgL_1200x.jpg.webp"
-                loading="lazy" width="333"
-                sizes="(max-width: 479px) 88vw, (max-width: 767px) 44vw, (max-width: 991px) 43vw, (max-width: 1439px) 28vw, 282px"
-                alt="" srcset="
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef378d38fecf631a92b8b_71OFqSRFDgL_1200x.jpg-p-500.webp   500w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef378d38fecf631a92b8b_71OFqSRFDgL_1200x.jpg-p-800.webp   800w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef378d38fecf631a92b8b_71OFqSRFDgL_1200x.jpg-p-1080.webp 1080w,
-                    https://cdn.prod.website-files.com/66fd987cdeaaf0add9217659/66fef378d38fecf631a92b8b_71OFqSRFDgL_1200x.jpg.webp        1200w
-                  " class="team-member-image-two" />
-              <div class="team-block-info">
-                <h3 class="team-member-name-two">Fahrenheit 451<br />‍</h3>
-                <p class="team-member-text">Genre: Sci-Fi</p>
-                <a href="{{ url_for('read', story_id=3) }}" class="text-link-arrow w-inline-block">
-                  <div>Read</div>
-                  <div class="arrow-embed w-embed">
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path fill-rule="evenodd" clip-rule="evenodd"
-                        d="M11.72 15L16.3472 10.357C16.7732 9.92932 16.7732 9.23603 16.3472 8.80962L11.72 4.16667L10.1776 5.71508L12.9425 8.4889H4.16669V10.6774H12.9425L10.1776 13.4522L11.72 15Z"
-                        fill="currentColor" />
-                    </svg>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="team-slider-nav w-slider-nav w-slider-nav-invert w-round"></div>
         </div>
+        
+        
         <a href="{{ url_for('dashboard') }}" class="button-primary-5 w-button">Explore More Stories...</a>
       </div>
         <!-- Top Users Section -->
-    <section class="testimonial-slider-small">
+    <section class="testimonial-slider-small" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" data-aos-offset="300">
       <div class="container-2">
           <h2 class="centered-heading-2">Top Users</h2>
           <p class="centered-subheading-2">

@@ -18,62 +18,7 @@
 <body>
 
     <!-- Navigation Bar Section -->
-    <div class="navbar-no-shadow">
-        <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
-            role="banner" class="navbar-no-shadow-container w-nav">
-            <div class="container-regular">
-                <div class="navbar-wrapper">
-                    <a href="{{ url_for('home') }}" class="navbar-brand w-nav-brand">
-                        <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt=""
-                            width="60" height="auto" />
-                    </a>
-                    <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
-                        <ul role="list" class="nav-menu w-list-unstyled">
-                            <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
-                            <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
-                            <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
-                            <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
-
-                            {% if 'username' in session %}
-                            <!-- Show Account dropdown with username when logged in -->
-                            <li>
-                                <div data-hover="false" data-delay="0" class="nav-dropdown w-dropdown">
-                                    <div class="nav-dropdown-toggle w-dropdown-toggle">
-                                        <a href="#" class="nav-link">
-                                            {{ session['username'] }}
-                                            <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
-                                        </a>
-
-                                    </div>
-                                    <nav class="nav-dropdown-list shadow-three mobile-shadow-hide w-dropdown-list">
-                                        <a href="{{ url_for('settings') }}"
-                                            class="nav-dropdown-link w-dropdown-link">Account Settings</a>
-                                        <a href="{{ url_for('UserProfile') }}"
-                                            class="nav-dropdown-link w-dropdown-link">My Profile</a>
-                                        <a href="{{ url_for('UserDraft') }}"
-                                            class="nav-dropdown-link w-dropdown-link">My Drafts</a>
-                                        <a href="{{ url_for('logout') }}" class="nav-dropdown-link w-dropdown-link">Log
-                                            out</a>
-                                    </nav>
-                                </div>
-                            </li>
-                            {% else %}
-                            <!-- Show Log in button when not logged in -->
-                            <li class="mobile-margin-top-10">
-                                <div class="nav-button-wrapper">
-                                    <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
-                                </div>
-                            </li>
-                            {% endif %}
-                        </ul>
-                    </nav>
-                    <div class="menu-button w-nav-button">
-                        <div class="w-icon-nav-menu"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {% include 'navbar.html' %}
 
     <!-- Story Writing Step One Section -->
     <section>

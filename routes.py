@@ -55,9 +55,9 @@ def register():
 
     return render_template('register.html')
 
-# Homepage route
 @app.route('/home')
 def home():
+    # Fetch top 2 users for homepage display
     query = """
         SELECT id, username, first_name, last_name, profile_pic, bio, points_earned
         FROM users
@@ -67,8 +67,18 @@ def home():
     cursor.execute(query)
     top_users = cursor.fetchall()
 
+    # ✅ Set the logged-in user's profile_pic in session (if logged in)
+    if 'username' in session:
+        user_query = "SELECT profile_pic FROM users WHERE username = %s"
+        cursor.execute(user_query, (session['username'],))
+        user_result = cursor.fetchone()
+        if user_result:
+            session['profile_pic'] = (
+                user_result['profile_pic'] if user_result['profile_pic'] else 'profile_pics/default.png'
+            )
+
     # Debugging: Print the top_users to ensure data is fetched correctly
-    print("Top Users Data:", top_users)  # This will show in your terminal
+    print("Top Users Data:", top_users)
 
     return render_template('home.html', top_users=top_users)
 
@@ -469,10 +479,10 @@ def dashboard():
     name_filter = request.args.get('name', '')
     genre_filter = request.args.get('field', '')
     difficulty_filter = request.args.get('difficulty', '')
-    page = request.args.get('page', 1, type=int)  # Get the current page, default is 1
+    page = request.args.get('page', 1, type=int)
     per_page = 10  # Number of stories per page
 
-    # Base query to fetch stories
+    # Base query
     query = """
         SELECT stories.id, stories.title, stories.genre, stories.description, 
                stories.difficulty, users.id AS user_id, users.username AS author_name
@@ -480,32 +490,68 @@ def dashboard():
         JOIN users ON stories.user_id = users.id
         WHERE stories.is_draft = FALSE
     """
-
     params = []
 
-    # Apply filters
+    # Apply combined search (story title + author name)
     if name_filter:
-        query += " AND stories.title LIKE %s"
-        params.append(f"%{name_filter}%")
+        query += """
+            AND (
+                stories.title LIKE %s OR
+                users.username LIKE %s OR
+                users.first_name LIKE %s OR
+                users.last_name LIKE %s
+            )
+        """
+        params.extend([f"%{name_filter}%"] * 4)
+
+    # Genre filter
     if genre_filter:
         query += " AND stories.genre = %s"
         params.append(genre_filter)
+
+    # Difficulty filter
     if difficulty_filter:
         query += " AND LOWER(stories.difficulty) = LOWER(%s)"
         params.append(difficulty_filter)
 
-    # Pagination logic
+    # Add pagination
     query += " ORDER BY stories.id DESC LIMIT %s OFFSET %s"
     params.extend([per_page, (page - 1) * per_page])
 
     cursor.execute(query, params)
     stories = cursor.fetchall()
 
-    # Fetch total count of stories for pagination
-    count_query = "SELECT COUNT(*) FROM stories WHERE stories.is_draft = FALSE"
-    cursor.execute(count_query)
+    # Total count for pagination
+    count_query = """
+        SELECT COUNT(*) 
+        FROM stories 
+        JOIN users ON stories.user_id = users.id 
+        WHERE stories.is_draft = FALSE
+    """
+    count_params = []
+
+    if name_filter:
+        count_query += """
+            AND (
+                stories.title LIKE %s OR
+                users.username LIKE %s OR
+                users.first_name LIKE %s OR
+                users.last_name LIKE %s
+            )
+        """
+        count_params.extend([f"%{name_filter}%"] * 4)
+
+    if genre_filter:
+        count_query += " AND stories.genre = %s"
+        count_params.append(genre_filter)
+
+    if difficulty_filter:
+        count_query += " AND LOWER(stories.difficulty) = LOWER(%s)"
+        count_params.append(difficulty_filter)
+
+    cursor.execute(count_query, count_params)
     total_stories = cursor.fetchone()['COUNT(*)']
-    total_pages = (total_stories + per_page - 1) // per_page  # Calculate total pages
+    total_pages = (total_stories + per_page - 1) // per_page
 
     return render_template(
         'dashboard.html',
@@ -513,6 +559,7 @@ def dashboard():
         page=page,
         total_pages=total_pages
     )
+
 
 
 

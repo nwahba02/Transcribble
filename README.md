@@ -1,6 +1,6 @@
 # ✍️ Transcribble
 
-**Transcribble** is a collaborative writing platform built for our CSUN senior project. It lets users craft, share, and explore creative stories while engaging with others through replies, likes, and follows — all in a social, reader-friendly environment.
+**TranScribble** is a collaborative writing platform built for our CSUN senior project. It lets users craft, share, and explore creative stories while engaging with others through replies, likes, and follows — all in a social, reader-friendly environment.
 
 ---
 

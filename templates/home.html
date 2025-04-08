@@ -14,7 +14,7 @@
 <body>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
-      AOS.init();
+    AOS.init();
   </script>
   {% include 'navbar.html' %}
   <section class="team-slider">
@@ -29,102 +29,141 @@
         </p>
         <a href="{{ url_for('step1') }}" class="button-primary-4 w-button">Start writing...</a>
       </div>
+
+      <h2 class="centered-heading">Featured Stories</h2>
+      <div class="scroll-down-arrow">
+        <span>&#8595;</span> <!-- Unicode Down Arrow -->
+      </div>
+
     </div>
 
-    <div class="container" >
-      <div class="team-slider-wrapper" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" data-aos-offset="300" >
+    <div class="container">
+      <div class="team-slider-wrapper" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300"
+        data-aos-offset="300">
         <h2 class="centered-heading">Featured Stories</h2>
         <div class="w-slider-mask">
+
           <!-- Story 1 -->
           <div class="team-slide-wrapper w-slide">
             <div class="team-block">
-              <img src="{{ url_for('static', filename='png/Story1.png') }}"
-                   alt="Story 1" class="team-member-image-two" />
+              <img src="{{ url_for('static', filename='png/Story1.png') }}" alt="Story 1"
+                class="team-member-image-two" />
               <div class="team-block-info">
-                <h3 class="team-member-name-two">The Hamster That Got Away</h3>
+                <h3 class="team-member-name-two">When The Sky Turned Rose</h3>
+                <p class="team-member-text">Author: nate</p>
                 <p class="team-member-text">Genre: Romance</p>
-                <a href="{{ url_for('read', story_id=84) }}" class="text-link-arrow w-inline-block">
-                  <div>Read</div>
-                  <!-- SVG icon -->
-                </a>
+                <a href="{{ url_for('read', story_id=149) }}" class="read-button">Read</a>
               </div>
             </div>
           </div>
-        
+
           <!-- Story 2 -->
           <div class="team-slide-wrapper w-slide">
             <div class="team-block">
-              <img src="{{ url_for('static', filename='png/Story2.png') }}"
-                   alt="Story 2" class="team-member-image-two" />
+              <img src="{{ url_for('static', filename='png/Story1.png') }}" alt="Story 1"
+                class="team-member-image-two" />
               <div class="team-block-info">
-                <h3 class="team-member-name-two">
-                  The Adventures of Johnny Crook | The Adventure Begins
-                </h3>
-                <p class="team-member-text">Genre: Adventure</p>
-                <a href="{{ url_for('read', story_id=134) }}" class="text-link-arrow w-inline-block">
-                  <div>Read</div>
-                </a>
+                <h3 class="team-member-name-two">When The Sky Turned Rose</h3>
+                <p class="team-member-text">Author: nate</p>
+                <p class="team-member-text">Genre: Romance</p>
+                <a href="{{ url_for('read', story_id=84) }}" class="read-button">Read</a>
               </div>
             </div>
           </div>
-          
-        
+
           <!-- Story 3 -->
           <div class="team-slide-wrapper w-slide">
             <div class="team-block">
-              <img src="{{ url_for('static', filename='png/Story3.png') }}"
-                   alt="Story 3" class="team-member-image-two" />
+              <img src="{{ url_for('static', filename='png/Story3.png') }}" alt="Story 1"
+                class="team-member-image-two" />
               <div class="team-block-info">
-                <h3 class="team-member-name-two">A Chance Encounter</h3>
-                <p class="team-member-text">Genre: Romance</p>
-                <a href="{{ url_for('read', story_id=140) }}" class="text-link-arrow w-inline-block">
-                  <div>Read</div>
-                  <!-- SVG icon -->
-                </a>
+                <h3 class="team-member-name-two">The Adventures of Johnny Crook | The Adventure Begins</h3>
+                <p class="team-member-text">Author: MattyB</p>
+                <p class="team-member-text">Genre: Adventure</p>
+                <a href="{{ url_for('read', story_id=134) }}" class="read-button">Read</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 4 -->
+          <div class="team-slide-wrapper w-slide">
+            <div class="team-block">
+              <img src="{{ url_for('static', filename='png/Story4.png') }}" alt="Story 2"
+                class="team-member-image-two" />
+              <div class="team-block-info">
+                <h3 class="team-member-name-two">
+                 Abracadabra
+                </h3>
+                <p class="team-member-text">Author: EZ321</p>
+                <p class="team-member-text">Genre: Horror</p>
+                <a href="{{ url_for('read', story_id=148) }}" class="read-button">Read</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story 5 -->
+          <div class="team-slide-wrapper w-slide">
+            <div class="team-block">
+              <img src="{{ url_for('static', filename='png/Story5.png') }}" alt="Story 3"
+                class="team-member-image-two" />
+              <div class="team-block-info">
+                <h3 class="team-member-name-two">The Enchanted Forest</h3>
+                <p class="team-member-text">Author: Arpi</p>
+                <p class="team-member-text">Genre: Adventure</p>
+                <a href="{{ url_for('read', story_id=147) }}" class="read-button">Read</a>
               </div>
             </div>
           </div>
         </div>
-        
-        
+
+
+        <div class="spacer-20"></div>
+
         <a href="{{ url_for('dashboard') }}" class="button-primary-5 w-button">Explore More Stories...</a>
+
+        <h2 class="centered-heading">Top Users</h2>
+        <div class="scroll-down-arrow">
+          <span>&#8595;</span> <!-- Unicode Down Arrow -->
+        </div>
+
       </div>
-        <!-- Top Users Section -->
-    <section class="testimonial-slider-small" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" data-aos-offset="300">
+    </div>
+    <!-- Top Users Section -->
+    <section class="testimonial-slider-small" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300"
+      data-aos-offset="300">
       <div class="container-2">
-          <h2 class="centered-heading-2">Top Users</h2>
-          <p class="centered-subheading-2">
-              Users who have earned the most points
-          </p>
-          <div class="w-slider-mask" id="author-slider">
-              {% for user in top_users %}
-              <div class="testimonial-slide-wrapper w-slide">
-                  <div class="testimonial-card">
-                      <p><strong>Username:</strong> {{ user['username'] }}</p>
-                      <p><strong>Bio:</strong> {{ user['bio'] }}</p> <!-- Display user bio -->
-                      <div class="testimonial-info">
-                          <!-- Profile Picture -->
-                          <img
-                          src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}"
-                          alt="Profile Picture" class="profile-picture">
-                          <div>
-                            <h3 class="testimonial-author">
-                              <a href="{{ url_for('UserProfile', user_id=user['id']) }}" class="no-underline">
-                                  {{ user['first_name'] }} {{ user['last_name'] }}
-                              </a>
-                          </h3>
-                          
-                              <div class="tagline">{{ user['points_earned'] }} Points</div>
-                          </div>
-                      </div>
-                  </div>
+        <h2 class="centered-heading-2">Top Users</h2>
+        <p class="centered-subheading-2">
+          Users who have earned the most points
+        </p>
+        <div class="user-grid" id="author-slider">
+          {% for user in top_users[:3] %}
+          <div class="testimonial-slide-wrapper w-slide-2">
+            <div class="testimonial-card">
+              <p><strong>Username:</strong> {{ user['username'] }}</p>
+              <p><strong>Bio:</strong> {{ user['bio'] }}</p> <!-- Display user bio -->
+              <div class="testimonial-info">
+                <!-- Profile Picture -->
+                <img
+                  src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}"
+                  alt="Profile Picture" class="profile-picture-2">
+                <div>
+                  <h3 class="testimonial-author">
+                    <a href="{{ url_for('UserProfile', user_id=user['id']) }}" class="no-underline">
+                      {{ user['first_name'] }} {{ user['last_name'] }}
+                    </a>
+                  </h3>
+                  <div class="tagline">{{ user['points_earned'] }} Points</div>
+                </div>
               </div>
-              {% else %}
-                  <p>No top users found.</p>  <!-- Show message if no data found -->
-              {% endfor %}
+            </div>
           </div>
+          {% else %}
+          <p>No top users found.</p> <!-- Show message if no data found -->
+          {% endfor %}
+        </div>
       </div>
-  </section>
+    </section>
 
   </section>
 

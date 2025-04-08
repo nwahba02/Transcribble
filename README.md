@@ -97,10 +97,8 @@ Senior-Project/
 
 Developed by Team Transcribble for CSUN's Senior Project 2025.  
 Contributors:
-- [Your Name]
-- [Team Member 2]
-- [Team Member 3]
-- [Etc.]
+- [Nathan Wahba]
+- [Matthew Barsoum]
 
 ---
 

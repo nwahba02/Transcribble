@@ -95,7 +95,7 @@ Senior-Project/
 
 ## 🙌 Credits
 
-Developed by Team Transcribble for CSUN's Senior Project 2025.  
+Developed by Team TranScribble for CSUN's Senior Project 2025.  
 Contributors:
 - [Nathan Wahba]
 - [Matthew Barsoum]

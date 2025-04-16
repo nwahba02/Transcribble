@@ -807,6 +807,51 @@ def get_words():
 
     return jsonify({"genre": genre, "difficulty": difficulty, "words": words})
 
+@app.route('/userDashboard')
+def userDashboard():
+    search_query = request.args.get('name', '')
+    page = int(request.args.get('page', 1))
+    per_page = 10
+    offset = (page - 1) * per_page
+
+    if search_query:
+        like_query = f"%{search_query}%"
+
+        cursor.execute("""
+            SELECT COUNT(*) AS total FROM users 
+            WHERE username LIKE %s OR first_name LIKE %s OR last_name LIKE %s
+        """, (like_query, like_query, like_query))
+        result = cursor.fetchone()
+        total_users = result['total']
+
+        cursor.execute("""
+            SELECT * FROM users
+            WHERE username LIKE %s OR first_name LIKE %s OR last_name LIKE %s
+            ORDER BY username
+            LIMIT %s OFFSET %s
+        """, (like_query, like_query, like_query, per_page, offset))
+    else:
+        cursor.execute("SELECT COUNT(*) AS total FROM users")
+        result = cursor.fetchone()
+        total_users = result['total']
+
+        cursor.execute("""
+            SELECT * FROM users
+            ORDER BY username
+            LIMIT %s OFFSET %s
+        """, (per_page, offset))
+
+    users = cursor.fetchall()
+    total_pages = (total_users + per_page - 1) // per_page
+
+    return render_template(
+        'userDashboard.html',
+        users=users,
+        search_query=search_query,
+        page=page,
+        total_pages=total_pages
+    )
+
 @app.route('/tos')
 def tos():
     return render_template('privpol-and-tos.html')

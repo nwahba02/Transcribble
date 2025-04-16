@@ -50,7 +50,7 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    padding-top: 170px;
+    padding-top: 120px;
     line-height: 20px;
     overflow-x: hidden;
     position: relative;
@@ -471,8 +471,10 @@ button {
     max-width: 940px;
     margin-left: auto;
     margin-right: auto;
-    padding: 100px 30px
+    padding: 100px 30px;
+    margin-top: -150px; /* shifts container up */
 }
+
 
 .scroll-down-arrow {
     text-align: center;
@@ -746,6 +748,9 @@ p {
     box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
 }
 
+
+
+
 .button-primary-5:hover {
     color: #fff;
     background-color: #32343a
@@ -761,7 +766,8 @@ p {
 
     padding: 20px 30px;
     position: relative;
-    margin: 250px auto 0; /* Top margin stays, center horizontally */
+    margin: -50px auto 0;
+
     color: #fff;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 
@@ -838,6 +844,19 @@ p {
     margin-top: 24px;
     display: flex
 }
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-row img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 
 .profile-picture {
     width: 50px;

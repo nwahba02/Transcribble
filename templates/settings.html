@@ -1,93 +1,109 @@
 <!DOCTYPE html>
-<html lang="en" data-wf-domain="test-30659b.webflow.io" data-wf-page="672176ff83ded93f425e30f7"
-    data-wf-site="6721752f5bef5c883e4b2931" data-wf-status="1">
+<html lang="en">
 
 <head>
-    <!-- Character Encoding for the Document -->
-    <meta charset="utf-8" />
-
-    <!-- Page Title -->
-    <title>TranScribble - Account Settings</title>
-
-    <!-- Link to External CSS for Styling -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
-    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
+  <meta charset="utf-8" />
+  <title>TranScribble - Account Settings</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
+  <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
 
-    <!-- Navigation Bar Section -->
-    {% include 'navbar.html' %}
+  {% include 'navbar.html' %}
 
+  <section>
+    <div class="section">
+      <div class="profile-wrap">
+        <div class="form-block w-form">
+          <!-- ✅ Single, clean form -->
+          <form id="wf-form-signup" name="wf-form-signup" method="POST" action="{{ url_for('settings') }}"
+            enctype="multipart/form-data" class="profile-container">
 
-    <!-- Account Settings Section -->
-    <section>
-        <div class="section">
-            <div class="profile-wrap">
+         <!-- General Info -->
+         <h1 class="h1-small">General Info</h1>
+         <div class="spacer-10"></div>
+         <div class="text-field">Use the form below to update your profile.</div>
+         <div class="spacer-20"></div>
 
-                <!-- Profile Form for Editing Account Information -->
-                <div class="form-block w-form">
-                    <form id="wf-form-signup" name="wf-form-signup" method="POST" action="{{ url_for('settings') }}"
-                        class="profile-container">
-
-                        <!-- General Info Section -->
-                        <h1 class="h1-small">General Info</h1>
-                        <div class="spacer-10"></div>
-                        <div class="text-field">Use the form below to update your profile.</div>
-                        <div class="spacer-20"></div>
-
-                        <!-- First and Last Name Fields -->
-                        <div class="form-row">
-                            <div class="input-wrapper-settings mr-15">
-                                <label for="First-Name" class="input-label">First Name</label>
-                                <input class="input w-input" maxlength="256" name="first_name"
-                                    value="{{ user['first_name'] }}" placeholder="First Name" type="text"
-                                    id="First-Name" required />
-                            </div>
-                        </div>
-                        <div class="input-wrapper-settings">
-                            <label for="Last-Name" class="input-label">Last Name</label>
-                            <input class="input w-input" maxlength="256" name="last_name"
-                                value="{{ user['last_name'] }}" placeholder="Last Name" type="text" id="Last-Name"
-                                required />
-                        </div>
-
-                        <!-- Username Field -->
-                        <div class="input-wrapper-settings">
-                            <label for="Username" class="input-label">Username</label>
-                            <input class="input w-input" maxlength="256" name="username" value="{{ user['username'] }}"
-                                placeholder="Username" type="text" id="Username" required />
-                        </div>
-
-                        <div class="spacer-20"></div>
-
-                        <!-- Bio Section -->
-                        <div class="profile-info">
-                            <div class="profile-section_heading">
-                            </div>
-                            <div class="input-wrapper-settings">
-                                <label for="Bio" class="input-label">About Me</label>
-                                <textarea class="input w-input" maxlength="5000" name="bio"
-                                    placeholder="Tell us about yourself..." id="Bio">{{ user['bio'] }}</textarea>
-                                <div class="input-note">Write a brief description about yourself.</div>
-                            </div>
-                        </div>
-                        <div class="spacer-20"></div>
-                        <div class="profile-section_heading">
-                            <div class="divider"></div>
-                        </div>
-
-                        <!-- Save Profile Button -->
-                        <input type="submit" data-wait="Please wait..." class="button absolute w-button"
-                            value="Save Profile" />
-                    </form>
-                </div>
+            <!-- Profile Picture + Upload -->
+            {% if current_user_id == user.id %}
+            <div class="profile-upload-vertical">
+            
+              <!-- Profile Image -->
+              <img
+                src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}"
+                alt="Profile Picture" class="profile-picture">
+            
+              <!-- Custom Upload Section -->
+              <div class="custom-upload">
+                <label for="profile_picture" class="upload-label">Upload New Profile Picture:</label>
+                
+                <label for="profile_picture" class="custom-file-label">Choose File</label>
+                <span id="file-name">No file chosen</span>
+                
+                <input type="file" name="profile_picture" id="profile_picture" accept="image/*" class="hidden-file-input">
+              </div>
+            
+              <!-- Upload Button -->
+              <button type="submit" class="button-user w-button">Upload</button>
             </div>
-        </div>
-    </section>
+            {% endif %}
 
-    <!-- Scripts -->
-    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
+            <!-- First Name -->
+            <div class="form-row">
+              <div class="input-wrapper-settings">
+                <label for="First-Name" class="input-label-rte">First Name</label>
+                <input class="input w-input" maxlength="256" name="first_name" value="{{ user['first_name'] }}"
+                  placeholder="First Name" type="text" id="First-Name" required />
+              </div>
+            </div>
+            <div class="spacer-20"></div>
+
+            <!-- Last Name -->
+            <div class="input-wrapper-settings">
+              <label for="Last-Name" class="input-label-rte">Last Name</label>
+              <input class="input w-input" maxlength="256" name="last_name" value="{{ user['last_name'] }}"
+                placeholder="Last Name" type="text" id="Last-Name" required />
+            </div>
+
+            <div class="spacer-20"></div>
+            <!-- Username -->
+            <div class="input-wrapper-settings">
+              <label for="Username" class="input-label-rte">Username</label>
+              <input class="input w-input" maxlength="256" name="username" value="{{ user['username'] }}"
+                placeholder="Username" type="text" id="Username" required />
+            </div>
+
+            <div class="spacer-20"></div>
+
+            <!-- Bio -->
+            <div class="profile-info">
+              <div class="input-wrapper-settings">
+                <label for="Bio" class="input-label-rte">About Me</label>
+                <textarea class="input w-input" maxlength="5000" name="bio"
+                  placeholder="Tell us about yourself..." id="Bio">{{ user['bio'] }}</textarea>
+                <div class="input-note">Write a brief description about yourself.</div>
+              </div>
+            </div>
+
+            <div class="spacer-20"></div>
+
+            <!-- Divider -->
+            <div class="profile-section_heading">
+              <div class="divider"></div>
+            </div>
+
+            <!-- Save Button -->
+            <input type="submit" data-wait="Please wait..." class="button absolute w-button" value="Save Profile" />
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
 
 </body>
 

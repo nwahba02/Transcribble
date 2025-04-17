@@ -54,7 +54,7 @@
                             <!-- Genre Dropdown -->
                             <select id="field" name="field" data-name="Field" r-filter="category"
                                 class="filter-input select w-select">
-                                <option value="">Genre</option>
+                                <option value="" disabled selected hidden>Genre</option>
                                 <option value="Horror">Horror</option>
                                 <option value="Romance">Romance</option>
                                 <option value="Adventure">Adventure</option>
@@ -69,7 +69,7 @@
                             <!-- Rating Dropdown -->
                             <select id="difficulty" name="difficulty" data-name="difficulty" r-filter="difficulty"
                                 class="filter-input select w-select">
-                                <option value="">Difficulty</option>
+                                <option value="" disabled selected hidden>Difficulty</option>
                                 <option value="easy">Easy</option>
                                 <option value="medium">Medium</option>
                                 <option value="hard">Hard</option>
@@ -95,6 +95,7 @@
                                 <div class="category-box difficulty {{ story['difficulty'] | lower }}">{{
                                     story['difficulty'] }}</div> <!-- Difficulty -->
                             </div>
+                            <div class="spacer-10"></div>
                             <p class="paragraph">{{ story['description'] }}</p> <!-- Description -->
 
                             <!-- Clickable Author Name -->

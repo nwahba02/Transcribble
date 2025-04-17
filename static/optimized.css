@@ -1180,11 +1180,31 @@ p {
     display: block
 }
 
+select.filter-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #1f1f1f; /* dark background */
+    color: white;
+    padding: 10px 40px 10px 15px; /* space for arrow */
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Droid Serif', serif;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 18px;
+    cursor: pointer;
+  }
+  
+
+    
 .filter-input {
     border: 1px solid var(--input-borders);
     background-color: var(--body-background);
     box-shadow: 0 3px 6px -2px var(--shadow);
-    color: var(--text);
+    color: white;
+    border: 1px solid #ccc;
     border-radius: 6px;
     min-width: 200px;
     height: 40px;
@@ -1207,7 +1227,7 @@ p {
 }
 
 .filter-input::placeholder {
-    color: #6e6e6e
+    color: white;
 }
 
 .filter-input.select {
@@ -1215,6 +1235,80 @@ p {
     background-repeat: repeat;
     background-size: auto
 }
+
+.filter-input[type="text"] {
+    background-color: #1f1f1f;
+    color: white;
+    border: 1px solid #555;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .filter-input[type="text"]::placeholder {
+    color: #aaa;
+  }
+  
+  /* Style the rating dropdown */
+select.input.w-select {
+    background-color: #1a1a1a;  /* Dark background */
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-family: 'Droid Serif', serif;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    cursor: pointer;
+  }
+  
+  /* Set gold star color */
+  select.input.w-select option {
+    color: #f39c12;
+    background-color: #1a1a1a;
+    font-family: 'Droid Serif', serif;
+  }
+
+  select.input.w-select:hover,
+select.input.w-select:focus {
+  border-color: #7a1ea1;
+  outline: none;
+}
+
+ select.input.w-select-4 {
+    width: 100%; /* Stretch to fill parent */
+    max-width: 100%; /* Prevent overflow */
+    background-color: #1a1a1a;  /* Dark background */
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-family: 'Droid Serif', serif;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    cursor: pointer;
+  }
+  
+  select.input.w-select-4 option {
+    color: white;
+    background-color: #1a1a1a;
+    font-family: 'Droid Serif', serif;
+  }
+
+  select.input.w-select-4:hover,
+select.input.w-select:focus {
+  border-color: #7a1ea1;
+  outline: none;
+}
+
 
 .wrap_content-center {
     text-align: center;
@@ -1396,7 +1490,7 @@ p {
 }
 
 .ms-link {
-    color: #2962ff;
+    color: #00f7e2;
     border-bottom: 1px solid #2962ff03;
     font-weight: 500;
     text-decoration: none;
@@ -1462,6 +1556,13 @@ p {
     line-height: 1.2em;
 }
 
+.h2-small {
+    color: white;
+    margin-bottom: 0;
+    font-size: 16px;
+
+}
+
 .input-wrapper {
     flex-direction: column;
     align-items: flex-start;
@@ -1489,8 +1590,8 @@ p {
 }
 
 .input {
-    color: #072524;
-    background-color: #fff;
+    color: white;
+    background-color: #1f1f1f;
     border: 1px solid #bdbec3;
     border-radius: 6px;
     height: 48px;
@@ -1833,16 +1934,15 @@ p {
 }
 
 .reply-input-wrapper textarea {
-    flex: 1;
-    height: 70px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    resize: none;
-    font-size: 1rem;
-    box-sizing: border-box;
-    margin-bottom: 0;
+    color: #fff;
+    background-color: #1f1f1f;  /* Dark gray background */
+    border-radius: 13px;
+    padding-bottom: 520px;
+    border: 1px solid #555;     /* Optional: subtle border */
+    box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
+    transition: box-shadow 0.3s ease;
 }
+
 
 .reply-button {
     height: 40px;
@@ -1948,10 +2048,35 @@ textarea {
 }
 
 .textarea {
-    color: #000;
+    color: #fff;
+    background-color: #1f1f1f;  /* Dark gray background */
     border-radius: 13px;
     padding-bottom: 420px;
+    border: 1px solid #555;     /* Optional: subtle border */
+    box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
+    transition: box-shadow 0.3s ease;
 }
+
+.textarea-2 {
+    color: #fff;
+    background-color: #1f1f1f;  /* Dark gray background */
+    border-radius: 13px;
+    padding-bottom: 50px;
+    border: 1px solid #555;     /* Optional: subtle border */
+    box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(122, 30, 161, 0.5);
+}
+
+.textarea-2:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(122, 30, 161, 0.5);
+}
+
 
 .word-container {
     display: flex;

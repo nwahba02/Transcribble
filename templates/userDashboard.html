@@ -58,13 +58,16 @@
                         {% for user in users %}
                         <div class="company-profile" data-aos="zoom-in" data-aos-offset="80">
                             <div class="profile-row" style="display: flex; align-items: center; gap: 16px;">
-                                <img
-                                src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}"
-                                alt="Profile Picture" class="profile-picture">
+                                <img src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}"
+                                    alt="Profile Picture" class="profile-picture">
                                 <div>
                                     <h4 class="h4" style="margin: 0;">{{ user['first_name'] }} {{ user['last_name'] }}
                                     </h4>
                                     <p class="paragraph" style="margin: 4px 0 0;">@{{ user['username'] }}</p>
+                                    {% if user['bio'] %}
+                                    <p class="paragraph" style="margin: 2px 0 0; font-size: 14px; color: white;">{{ user['bio'] }}</p>
+                                    {% endif %}
+                                    
                                 </div>
                             </div>
                             <div class="spacer-10"></div>

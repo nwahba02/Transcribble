@@ -143,12 +143,10 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
   console.log("Transcribble.js loaded successfully!"); // Debugging
 
-  // Get elements
   const checkWordsBtn = document.getElementById("checkWordsBtn");
   const storyInput = document.getElementById("storyInput");
   const wordCountDisplay = document.getElementById("wordCountDisplay");
 
-  // Ensure elements exist before proceeding
   if (!checkWordsBtn || !storyInput || !wordCountDisplay) {
     console.error("Error: One or more elements are missing. Check IDs in step3.html.");
     return;
@@ -156,11 +154,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   console.log("Check button found. Attaching event listener...");
 
-  // Event listener for checking words
   checkWordsBtn.addEventListener("click", function () {
-    const storyText = document.getElementById("storyInput").value.trim();
+    const storyText = storyInput.value.trim();
 
-    console.log("✅ Sending story to backend:", storyText); // Debugging
+    console.log("✅ Sending story to backend:", storyText);
 
     fetch('/check-words', {
       method: 'POST',
@@ -169,15 +166,30 @@ document.addEventListener("DOMContentLoaded", function () {
     })
       .then(response => response.json())
       .then(data => {
-        console.log("✅ Server Response:", data); // Debugging
-        document.getElementById("wordCountDisplay").innerText = `Words Used: ${data.words_used}/${data.total_words}`;
+        console.log("✅ Server Response:", data);
+
+        // Update word count display
+        wordCountDisplay.innerText = `Words Used: ${data.words_used}/${data.total_words}`;
+
+        // Highlight used words
+        const usedWords = data.used_words.map(word => word.toLowerCase());
+        const wordElements = document.querySelectorAll('.word-container p');
+
+        wordElements.forEach(el => {
+          const wordText = el.textContent.trim().toLowerCase();
+          if (usedWords.includes(wordText)) {
+            el.classList.add('highlight-blue');
+          } else {
+            el.classList.remove('highlight-blue');
+          }
+        });
       })
       .catch(error => {
         console.error('❌ Error reaching backend:', error);
       });
   });
-
 });
+
 document.getElementById("publishStoryBtn").addEventListener("click", function(event) {
   const storyText = document.getElementById("storyInput").value.trim();
   const minCharLimit = 500;

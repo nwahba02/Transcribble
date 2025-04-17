@@ -247,28 +247,33 @@ def step3():
 
 @app.route('/check-words', methods=['POST'])
 def check_words():
-    # Get story text from the request
-    story_text = request.json.get('story', "").lower().strip()
+    import re
 
-    # Retrieve AI words from the session
+    story_text = request.json.get('story', "").lower().strip()
     ai_words = session.get("ai_words", [])
 
-    # Debugging: Ensure values exist
     print("✅ Received Story Text:", story_text)
     print("✅ AI Words from session:", ai_words)
 
-    # Handle missing AI words case
     if not ai_words:
         print("❌ Error: AI words missing from session!")
         return jsonify({"error": "AI words not found"}), 400
 
-    # Match words properly using exact word boundaries
-    import re
-    words_used = sum(1 for word in ai_words if re.search(rf'\b{re.escape(word.lower())}\b', story_text))
+    used_words = []
+    for word in ai_words:
+        pattern = rf'\b{re.escape(word.lower())}\b'
+        if re.search(pattern, story_text):
+            used_words.append(word)
 
-    print(f"✅ Words Matched: {words_used}/{len(ai_words)}")  # Debugging
+    print(f"✅ Words Matched: {len(used_words)}/{len(ai_words)}")
+    print("✅ Used Words:", used_words)
 
-    return jsonify({"words_used": words_used, "total_words": len(ai_words)})
+    return jsonify({
+        "words_used": len(used_words),
+        "total_words": len(ai_words),
+        "used_words": used_words
+    })
+
 
 
 
@@ -437,38 +442,65 @@ def reply_to_review(story_id, parent_review_id):
 
 
 
+UPLOAD_FOLDER = os.path.join('static', 'uploads')
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+def allowed_file(filename):
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
 @app.route('/settings', methods=['GET', 'POST'])
 def settings():
     if 'user_id' not in session:
-        return redirect(url_for('login'))  # Ensure the user is logged in
+        return redirect(url_for('login'))
+
+    user_id = session.get('user_id')
+
     if request.method == 'POST':
-        # Get the form data
+        # Get form data
         first_name = request.form.get('first_name')
         last_name = request.form.get('last_name')
         username = request.form.get('username')
         bio = request.form.get('bio')
-        user_id = session.get('user_id')  # Assuming the user's ID is stored in the session
 
-        # Update the user's details in the database
-        query = """
-            UPDATE users 
-            SET first_name = %s, last_name = %s, username = %s, bio = %s
-            WHERE id = %s
-        """
-        cursor.execute(query, (first_name, last_name, username, bio, user_id))
-        db_connection.commit()  # Commit the transaction
+        profile_pic_filename = None
+        # Check if a file was uploaded
+        if 'profile_picture' in request.files:
+            file = request.files['profile_picture']
+            if file and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                file.save(filepath)
+                profile_pic_filename = filename
 
-        # Update the session with the new username
+        # Build the SQL query based on whether a profile picture was uploaded
+        if profile_pic_filename:
+            query = """
+                UPDATE users 
+                SET first_name = %s, last_name = %s, username = %s, bio = %s, profile_pic = %s
+                WHERE id = %s
+            """
+            cursor.execute(query, (first_name, last_name, username, bio, profile_pic_filename, user_id))
+        else:
+            query = """
+                UPDATE users 
+                SET first_name = %s, last_name = %s, username = %s, bio = %s
+                WHERE id = %s
+            """
+            cursor.execute(query, (first_name, last_name, username, bio, user_id))
+
+        db_connection.commit()
         session['username'] = username
 
-        # Redirect or show success message
         return redirect(url_for('UserProfile', user_id=user_id))
 
-    # Fetch current user settings to prefill the form
+   # Fetch current user settings to prefill the form
     user_id = session.get('user_id')
-    query = "SELECT first_name, last_name, username, bio FROM users WHERE id = %s"
+    query = "SELECT first_name, last_name, username, bio, profile_pic FROM users WHERE id = %s"
     cursor.execute(query, (user_id,))
     user = cursor.fetchone()
+
 
     return render_template('settings.html', user=user)
 

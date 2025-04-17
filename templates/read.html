@@ -150,7 +150,7 @@
                         action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
                         <textarea name="comment" id="edit-textarea-{{ review.id }}" class="styled-textarea"
                             required>{{ review.comment }}</textarea>
-                        <button type="submit" class="delete-button">Save</button>
+                        <button type="submit" class="save-button">Save</button>
                         <button type="button" class="delete-button cancel-button"
                             onclick="cancelEdit('{{ review.id }}')">Cancel</button>
                     </form>
@@ -165,6 +165,7 @@
                 {% endif %}
 
                 <!-- Reply Form -->
+                 
                 <form method="POST"
                     action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}"
                     class="reply-form">
@@ -201,8 +202,8 @@
                                 action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
                                 <textarea name="comment" id="edit-textarea-{{ reply.id }}" class="styled-textarea"
                                     required>{{ reply.comment }}</textarea>
-                                <button type="submit" class="button2">Save</button>
-                                <button type="button" class="button2 cancel-button"
+                                <button type="submit" class="edit-button">Save</button>
+                                <button type="button" class="delete-button"
                                     onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
                             </form>
 

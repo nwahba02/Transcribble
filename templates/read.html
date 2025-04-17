@@ -93,7 +93,7 @@
                     <!-- Rating Dropdown -->
                     <div class="form-row">
                         <div class="input-wrapper">
-                            <label for="rating" class="input-label">Rating</label>
+                            <label for="rating" class="input-label_rte">Rating</label>
                             <select name="rating" class="input w-select" required>
                                 <option value="">Select one...</option>
                                 <option value="5">★★★★★</option>
@@ -107,8 +107,8 @@
 
                     <!-- Comment Text Area -->
                     <div class="input-wrapper">
-                        <label for="comment" class="input-label">Comment</label>
-                        <textarea name="comment" maxlength="5000" class="input text-area w-input"></textarea>
+                        <label for="comment" class="input-label_rte">Comment</label>
+                        <textarea name="comment" maxlength="5000" class="textarea-2 w-input"></textarea>
                     </div>
 
                     <div class="spacer-10"></div>
@@ -134,10 +134,7 @@
                     <a href="{{ url_for('UserProfile', user_id=review.user_id) }}" class="review-username">
                         {{ review.username }}
                     </a>
-                    <div class="review-rating">
-                        {% for i in range(review.rating) %}★{% endfor %}
-                        {% for i in range(5 - review.rating) %}☆{% endfor %}
-                    </div>
+                    <div class="review-rating">{% for i in range(review.rating) -%}★{% endfor -%}{% for i in range(5 - review.rating) -%}☆{% endfor %}</div>
                 </div>
 
                 <!-- Review Comment + Edit Form -->

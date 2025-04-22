@@ -71,7 +71,6 @@ def save_story(user_id, genre, difficulty, title, description, content, is_draft
 
     return story_id  # Return the new story ID
 
-
 def get_user_points(user_id):
     # Get points based on stories' difficulty
     query = """
@@ -83,33 +82,52 @@ def get_user_points(user_id):
     WHERE user_id = %s AND is_draft = FALSE
     """
     cursor.execute(query, (user_id,))
-    result = cursor.fetchone()  # Fetch the result
-
-    # Get points from stories, handle None if no result
+    result = cursor.fetchone()
     total_points = result['total_points'] if result and result['total_points'] is not None else 0
 
-    # Get the number of followers
+    # Get number of followers
     followers_query = """
     SELECT COUNT(*) AS follower_count
     FROM followers
     WHERE followed_id = %s
     """
     cursor.execute(followers_query, (user_id,))
-    followers_result = cursor.fetchone()  # Fetch the follower count
-
-    # Add 1 point for each follower, handle None if no result
+    followers_result = cursor.fetchone()
     total_points += followers_result['follower_count'] if followers_result and followers_result['follower_count'] is not None else 0
 
-    # Update points_earned in the users table
+    # Bonus: Profile picture uploaded
+    profile_pic_query = """
+    SELECT profile_pic FROM users WHERE id = %s
+    """
+    cursor.execute(profile_pic_query, (user_id,))
+    profile_result = cursor.fetchone()
+    if profile_result and profile_result['profile_pic'] != 'profile_pics/default.png':
+        total_points += 1
+
+    # Bonus: 1 point per unique story reviewed
+    review_query = """
+    SELECT COUNT(DISTINCT story_id) AS review_count
+    FROM reviews
+    WHERE user_id = %s
+    """
+    cursor.execute(review_query, (user_id,))
+    review_result = cursor.fetchone()
+    total_points += review_result['review_count'] if review_result and review_result['review_count'] is not None else 0
+
+
+    # Update user points
     update_points_query = """
     UPDATE users
     SET points_earned = %s
     WHERE id = %s
     """
     cursor.execute(update_points_query, (total_points, user_id))
-    db_connection.commit()  # Commit the changes to the database
+    db_connection.commit()
 
-    return total_points  # Return the calculated total points
+    return total_points
+
+
+
 
 
 def update_draft(draft_id, genre, difficulty, title, description, content):

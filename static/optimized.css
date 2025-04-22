@@ -1371,7 +1371,6 @@ select.filter-input {
 .filter-input[type="text"] {
     background-color: #1f1f1f;
     color: white;
-    border: 1px solid #555;
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 

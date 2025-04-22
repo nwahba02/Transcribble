@@ -11,6 +11,7 @@
             <ul role="list" class="nav-menu w-list-unstyled">
               <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
               <li><a href="{{ url_for('dashboard') }}" class="nav-link">Explore Stories</a></li>
+              <li><a href="{{ url_for('userDashboard') }}" class="nav-link">Explore Users</a></li>
               <li><a href="{{ url_for('step1') }}" class="nav-link">Write a Story</a></li>
               <li><a href="{{ url_for('about') }}" class="nav-link">About</a></li>
   
@@ -40,7 +41,7 @@
               <!-- Show Log in button when not logged in -->
               <li class="mobile-margin-top-10">
                 <div class="nav-button-wrapper">
-                  <a href="{{ url_for('login') }}" class="button-primary w-button">Log in</a>
+                  <a href="{{ url_for('login') }}" class="button-primary-login w-button">Log in</a>
                 </div>
               </li>
               {% endif %}

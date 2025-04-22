@@ -93,7 +93,7 @@
                     <!-- Rating Dropdown -->
                     <div class="form-row">
                         <div class="input-wrapper">
-                            <label for="rating" class="input-label">Rating</label>
+                            <label for="rating" class="input-label_rte">Rating</label>
                             <select name="rating" class="input w-select" required>
                                 <option value="">Select one...</option>
                                 <option value="5">★★★★★</option>
@@ -107,8 +107,8 @@
 
                     <!-- Comment Text Area -->
                     <div class="input-wrapper">
-                        <label for="comment" class="input-label">Comment</label>
-                        <textarea name="comment" maxlength="5000" class="input text-area w-input"></textarea>
+                        <label for="comment" class="input-label_rte">Comment</label>
+                        <textarea name="comment" maxlength="5000" class="textarea-2 w-input"></textarea>
                     </div>
 
                     <div class="spacer-10"></div>
@@ -134,10 +134,7 @@
                     <a href="{{ url_for('UserProfile', user_id=review.user_id) }}" class="review-username">
                         {{ review.username }}
                     </a>
-                    <div class="review-rating">
-                        {% for i in range(review.rating) %}★{% endfor %}
-                        {% for i in range(5 - review.rating) %}☆{% endfor %}
-                    </div>
+                    <div class="review-rating">{% for i in range(review.rating) -%}★{% endfor -%}{% for i in range(5 - review.rating) -%}☆{% endfor %}</div>
                 </div>
 
                 <!-- Review Comment + Edit Form -->
@@ -153,7 +150,7 @@
                         action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
                         <textarea name="comment" id="edit-textarea-{{ review.id }}" class="styled-textarea"
                             required>{{ review.comment }}</textarea>
-                        <button type="submit" class="delete-button">Save</button>
+                        <button type="submit" class="save-button">Save</button>
                         <button type="button" class="delete-button cancel-button"
                             onclick="cancelEdit('{{ review.id }}')">Cancel</button>
                     </form>
@@ -168,6 +165,7 @@
                 {% endif %}
 
                 <!-- Reply Form -->
+                 
                 <form method="POST"
                     action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}"
                     class="reply-form">
@@ -204,8 +202,8 @@
                                 action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
                                 <textarea name="comment" id="edit-textarea-{{ reply.id }}" class="styled-textarea"
                                     required>{{ reply.comment }}</textarea>
-                                <button type="submit" class="button2">Save</button>
-                                <button type="button" class="button2 cancel-button"
+                                <button type="submit" class="edit-button">Save</button>
+                                <button type="button" class="delete-button"
                                     onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
                             </form>
 

@@ -226,3 +226,15 @@ function cancelEdit(id) {
     document.getElementById(`edit-btn-${id}`).style.display = 'inline-block'; // show the Edit button again
 }
 
+
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    const yOffset = 100; // scroll 20px more down from the top of the section
+    const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
+
+

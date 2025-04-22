@@ -27,22 +27,27 @@
         <p class="margin-bottom-24px-2">
           Unleash your imagination, hone your skills, challenge your creativity, and discover your potential.
         </p>
-        <a href="{{ url_for('step1') }}" class="button-primary-4 w-button">Start writing...</a>
+        <div class="cta-group">
+          <a href="{{ url_for('step1') }}" class="cta-button primary">Start Writing</a>
+          <div class="cta-row">
+            <a onclick="scrollToSection('featured-stories')" class="cta-button secondary">Featured Stories</a>
+            <a onclick="scrollToSection('top-users')" class="cta-button secondary">Top Users</a>
+          </div>
+        </div>
+        
+        
+        
+        <!-- This is the target scroll section -->
+        <div id="scroll-target" style="margin-top: 100px;"></div>
       </div>
-
-      <h2 class="centered-heading">Featured Stories</h2>
-      <div class="scroll-down-arrow">
-        <span>&#8595;</span> <!-- Unicode Down Arrow -->
-      </div>
-
     </div>
 
-    <div class="container">
+    <div id="featured-stories" class="container" style="margin-top: 100px;">
       <div class="team-slider-wrapper" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300"
         data-aos-offset="300">
+        <h2 class="centered-heading">Featured Stories</h2>
 
         <div class="w-slider-mask">
-
           <!-- Story 1 -->
           <div class="team-slide-wrapper w-slide">
             <div class="team-block">
@@ -121,17 +126,13 @@
 
         <a href="{{ url_for('dashboard') }}" class="button-primary-5 w-button">Explore More Stories...</a>
 
-        <h2 class="centered-heading">Top Users</h2>
-        <div class="scroll-down-arrow">
-          <span>&#8595;</span> <!-- Unicode Down Arrow -->
-        </div>
-
+        <h2 class="centered-heading" style="margin-top: 100px;">Top Users </h2>
       </div>
     </div>
     <!-- Top Users Section -->
     <section class="testimonial-slider-small" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200"
       data-aos-offset="300">
-      <div class="container-2">
+      <div class="container-2" id="top-users">
         <p class="centered-subheading-2">
           Users who have earned the most points
         </p>

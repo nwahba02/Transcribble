@@ -401,7 +401,7 @@ button {
     color: white;
   }
   
-.container-5 {
+  .container-5 {
     width: 100%;
     max-width: 940px;
     margin-left: auto;
@@ -409,8 +409,10 @@ button {
     font-family: system-ui;
     font-size: 20px;
     padding-top: 120px;
-    line-height: 1.5
+    line-height: 1.5;
+    text-align: center; /* ✅ THIS IS THE KEY */
 }
+
 
 .hero-wrapper-two {
     text-align: center;
@@ -2234,6 +2236,106 @@ textarea {
     outline: none;
     box-shadow: 0 0 10px rgba(122, 30, 161, 0.5);
 }
+.button-group {
+    display: flex;
+    justify-content: center;   /* centers items horizontally */
+    align-items: center;       /* centers items vertically */
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  
+  
+  .btn {
+    background-color: #7a1ea1; /* Primary brand color - purple */
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .btn:hover {
+    background-color: #681a8c; /* Darker shade for hover */
+    transform: translateY(-2px);
+  }
+  
+  /* Save Draft Button (Accent Color) */
+  .draft-btn {
+    background-color: #08aeea; /* Secondary brand color - blue */
+  }
+  .draft-btn:hover {
+    background-color: #0699cc; /* Slightly darker blue */
+  }
+  
+  /* Publish Button (Highlight/Success) */
+  .publish-btn {
+    background-color: #6ecf68; /* A soft green that complements purple/blue */
+  }
+  .publish-btn:hover {
+    background-color: #57b953;
+  }
+  
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100px;
+    gap: 1.5rem;
+  }
+  
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  /* Base button styling */
+  .cta-button {
+    width: 240px;                      /* ✅ Fixed width */
+    text-align: center;               /* ✅ Center text inside */
+    padding: 16px 0;                  /* ✅ Uniform vertical padding */
+    font-size: 20px;
+    color:white;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    display: inline-block;           /* Ensures proper box model behavior */
+  }
+  
+  
+  /* Start Writing - Blue glow */
+  .cta-button.primary {
+    background: rgba(8, 174, 234, 0.2);
+    color: #08aeea;
+    border: 2px solid #08aeea;
+  }
+  
+  .cta-button.primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #08aeea;
+  }
+  
+  /* Featured / Top Users - Purple glow */
+  .cta-button.secondary {
+    background: rgba(122, 30, 161, 0.2);
+    color: #7a1ea1;
+    border: 2px solid #7a1ea1;
+  }
+  
+  .cta-button.secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #7a1ea1;
+  }
+  
 
 .word-container {
     display: flex;

@@ -13,20 +13,9 @@
   <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 
 
-<body>
+  <body class="raised-page">
   <!-- Page Wrapper -->
   <div class="page-wrapper">
-    
-    <!-- Flash Message Section -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        <ul class="flash-messages">
-          {% for category, message in messages %}
-            <li class="flash-message {{ category }}">{{ message }}</li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    {% endwith %}
 
     <!-- Global Styles Embedded (if any) -->
     <div class="global-styles w-embed"></div>
@@ -44,11 +33,7 @@
         <div class="ms-page-wrap">
           
           <!-- Logo/Image Section -->
-          <div class="ms-image is-individual">
-            <a href="#" class="logo-link w-inline-block">
-              <img src="https://cdn.prod.website-files.com/6709850242dce035f0dd4f0f/67098a7cbe6cefd70491a9fa_log.svg" loading="lazy" alt="" class="logo-img" />
-            </a>
-          </div>
+          <div class="ms-image is-login"></div>
           
           <!-- Form Content Section -->
           <div class="ms-content">
@@ -110,16 +95,6 @@
                 <div class="ms-space _20"></div>
                 <div>Already have an account? <a href="{{ url_for('login') }}" class="ms-link">Login here</a></div>
               </form>
-
-              <!-- Form Submission Success Message -->
-              <div class="w-form-done">
-                <div>Thank you! Your submission has been received!</div>
-              </div>
-
-              <!-- Form Submission Failure Message -->
-              <div class="w-form-fail">
-                <div>Oops! Something went wrong while submitting the form.</div>
-              </div>
             </div>
           </div>
         </div>

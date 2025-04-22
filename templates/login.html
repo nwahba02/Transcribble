@@ -8,7 +8,7 @@
   <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
-<body>
+<body class="raised-page">
   <div class="ms-page-wrap">
     <div class="ms-content">
       <div class="ms-form-block w-form">
@@ -38,12 +38,12 @@
           <div>
             <label for="password" class="ms-input-label w-clearfix">
               Password 
-              <a href="{{ url_for('PasswordReset') }}" class="ms-link is-forgot">Forgot Password</a>
+              <a href="{{ url_for('PasswordReset') }}" class="ms-link is-forgot">Forgot Password?</a>
             </label>
             <input class="ms-input w-input" maxlength="256" name="password" placeholder="⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕" type="password" id="password" required />
           </div>
 
-          <!-- Submit Button -->
+          <!-- Log in Button -->
           <input type="submit" class="ms-button is-form w-button" value="Log in" />
 
           
@@ -54,6 +54,8 @@
         </form>
       </div>
     </div>
+    
+    <!-- Logo/Image Section -->
     <div class="ms-image is-login"></div>
   </div>
 

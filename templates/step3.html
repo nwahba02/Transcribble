@@ -63,7 +63,6 @@
 
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
-                    <label for="field-3" class="input-label">Write your story</label>
                     <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content"
                         placeholder="Start writing your story here..."
                         required>{% if content %}{{ content }}{% endif %}</textarea>
@@ -73,15 +72,14 @@
                     <!-- Save Draft and Submit Story Buttons -->
                     <div class="form-row margin-bottom">
                         <!-- Save Draft Button -->
-                        <a href="{{ url_for('step2') }}" class="button-step1 in-form w-button">Previous Step</a>
+                        <a href="{{ url_for('step2') }}" class="button-step1 in-form w-button">Go Back</a>
                         <div class="spacer-10"></div>
                         <button type="submit" name="save_draft" value="true" class="button-step1 in-form w-button">Save
                             Draft</button>
                         <div class="spacer-10"></div>
                         <!-- Submit Story Button -->
                         <button type="submit" name="save_story" value="true"
-                            class="button-step1 in-form w-button">Publish
-                            Story</button>
+                            class="button-step1 in-form w-button">Publish</button>
                     </div>
 
                     <!-- Flash Messages (Error or Success) -->

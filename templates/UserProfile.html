@@ -18,22 +18,11 @@
           src="{{ url_for('static', filename='profile_pics/default.png') if user['profile_pic'] == 'profile_pics/default.png' else url_for('static', filename='uploads/' + user['profile_pic']) }}"
           alt="Profile Picture" class="profile-picture">
       </div>
+      <div class="follow-counts-inline">
+        <p><strong>Followers:</strong> {{ followers|length }}</p>
+        <p><strong>Following:</strong> {{ following|length }}</p>
+      </div>
     </div>
-
-    {% if current_user_id == user.id %}
-    <!-- Upload Profile Picture Form -->
-    <div class="form-container">
-      <form action="{{ url_for('UserProfile', user_id=user.id) }}" method="POST" enctype="multipart/form-data">
-        <label for="profile_picture" class="label-right">Upload New Profile Picture:</label>
-        <input type="file" name="profile_picture" id="profile_picture" accept="image/*">
-        <button type="submit" class="button-user w-button">Upload</button>
-      </form>
-    </div>
-    {% endif %}
-
-
-
-
     <!-- Display Follow/Unfollow button based on follow status -->
     {% if user['id'] != current_user_id %}
     {% if is_following %}

@@ -801,6 +801,7 @@ p {
 
 
 
+
 .button-primary-5:hover {
     color: #fff;
     background-color: #32343a
@@ -2436,7 +2437,6 @@ textarea {
 }
 
 .features-table {
-    border-bottom: 1px solid #e4ebf3;
     padding: 80px 30px;
     position: relative
 }

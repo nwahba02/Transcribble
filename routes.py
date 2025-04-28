@@ -22,7 +22,8 @@ def login():
         user = verify_user(email, password)
         if user:
             session['user_id'] = user['id']
-            session['username'] = user['username']  # Store username in session
+            session['username'] = user['username']
+            session['is_admin'] = user['is_admin']  # Store username in session
             return redirect(url_for('home'))
         else:
             flash('Invalid email or password', 'danger')
@@ -888,3 +889,47 @@ def userDashboard():
 def tos():
     return render_template('privpol-and-tos.html')
 
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get('is_admin'):
+            return redirect(url_for('home'))  # or show a 403 error page
+        return f(*args, **kwargs)
+    return decorated_function
+
+@app.route('/admin')
+@admin_required
+def admin_dashboard():
+    cursor.execute("SELECT s.id, s.title, u.username FROM stories s JOIN users u ON s.user_id = u.id")
+    stories_raw = cursor.fetchall()
+
+    cursor.execute("SELECT id, username, email, is_admin FROM users")
+    users = cursor.fetchall()
+
+    # Prepare a clean stories list
+    stories = []
+    for row in stories_raw:
+        story = {
+            'id': row['id'],        # Make sure 'id' is here
+            'title': row['title'],
+            'author': row['username']  # Get username from JOIN
+        }
+        stories.append(story)
+
+    return render_template('adminDashboard.html', users=users, stories=stories)
+
+
+
+@app.route('/admin/delete_story/<int:story_id>', methods=['POST'])
+@admin_required
+def admin_delete_story(story_id):
+    cursor.execute("DELETE FROM stories WHERE id = %s", (story_id,))
+    db_connection.commit()
+    return redirect(url_for('admin_dashboard'))
+
+@app.route('/admin/delete_user/<int:user_id>', methods=['POST'])
+@admin_required
+def admin_delete_user(user_id):
+    cursor.execute("DELETE FROM users WHERE id = %s", (user_id,))
+    db_connection.commit()
+    return redirect(url_for('admin_dashboard'))

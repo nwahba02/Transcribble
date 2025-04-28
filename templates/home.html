@@ -12,6 +12,7 @@
 </head>
 
 <body>
+  <div class="page-content">
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init();
@@ -166,9 +167,10 @@
     </section>
 
   </section>
+  {% include 'footer.html' %}
 
   <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
-
+</div>
 </body>
 
 </html>

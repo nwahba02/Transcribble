@@ -353,6 +353,11 @@ button {
     cursor: pointer;
     border: 0;
 }
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px; /* Or however much space you want above it */
+  }
 
 .button-primary {
     color: #fff;
@@ -549,7 +554,6 @@ button {
 
 .centered-heading {
     text-align: center;
-    padding-top: 100px;
 }
 
 .team-slider-wrapper {
@@ -793,10 +797,12 @@ p {
     font-family: system-ui;
     border-radius: 10px;
     position: relative;
-    margin-left: 320px;
-    margin-top: -50px;
-    box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, .3);
+    
+    /* NEW - added for clean centering */
+    display: inline-block;
 }
+
 
 
 

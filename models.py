@@ -8,6 +8,8 @@ import openai
 from flask import jsonify
 import smtplib
 import os
+from datetime import datetime, timedelta
+import requests
 
 # Database connection (MySQL using mysql.connector)
 db_connection = mysql.connector.connect(
@@ -22,8 +24,7 @@ db_connection = mysql.connector.connect(
 cursor = db_connection.cursor(dictionary=True)
 
 # Function to add a new user
-def add_user(first_name, last_name, username, email, password):
-    hashed_password = generate_password_hash(password)
+def add_user(first_name, last_name, username, email, hashed_password):
     query = "INSERT INTO users (first_name, last_name, username, email, password) VALUES (%s, %s, %s, %s, %s)"
     cursor.execute(query, (first_name, last_name, username, email, hashed_password))
     db_connection.commit()
@@ -37,9 +38,6 @@ def verify_user(email, password):
     user = cursor.fetchone()
 
     if user:
-        print(f"🔹 Checking password for {email}")  # Debugging
-        print(f"🔹 Stored password hash: {user['password']}")  # Debugging
-
         if check_password_hash(user['password'], password):
             print("✅ Password matched!")  # Debugging
             return user
@@ -291,3 +289,46 @@ def save_ai_words(story_id, words):
     # Execute the SQL query and commit the transaction
     cursor.execute(sql, values)
     db_connection.commit()
+
+def check_login_attempts(user_id):
+    query = """
+    SELECT attempts, last_attempt FROM login_attempts WHERE user_id = %s
+    """
+    cursor.execute(query, (user_id,))
+    result = cursor.fetchone()
+
+    if result:
+        attempts = result['attempts']
+        last_attempt = result['last_attempt']
+
+        # If the last attempt was less than 5 minutes ago and attempts are > 5, block login
+        if attempts >= 5 and (datetime.now() - last_attempt) < timedelta(minutes=5):
+            return False  # Block login attempt
+    return True
+
+def update_login_attempts(user_id, success=False):
+    # If successful login, reset the attempts
+    if success:
+        print(f"✅ Successful login for user {user_id}. Resetting attempts.")
+        query = "UPDATE login_attempts SET attempts = 0, last_attempt = %s WHERE user_id = %s"
+        cursor.execute(query, (datetime.now(), user_id))
+        db_connection.commit()
+    else:
+        # Increment login attempts on failure
+        query = "SELECT attempts FROM login_attempts WHERE user_id = %s"
+        cursor.execute(query, (user_id,))
+        result = cursor.fetchone()
+
+        if result:
+            # If user exists in the login_attempts table, increment attempts
+            attempts = result['attempts'] + 1
+            print(f"❌ Failed login attempt for user {user_id}. Attempts: {attempts}")
+            query = "UPDATE login_attempts SET attempts = %s, last_attempt = %s WHERE user_id = %s"
+            cursor.execute(query, (attempts, datetime.now(), user_id))
+            db_connection.commit()
+        else:
+            # If no record exists, create one with 1 failed attempt
+            print(f"❌ Creating new login attempt record for user {user_id}.")
+            query = "INSERT INTO login_attempts (user_id, attempts, last_attempt) VALUES (%s, %s, %s)"
+            cursor.execute(query, (user_id, 1, datetime.now()))
+            db_connection.commit()

@@ -16,8 +16,11 @@
             <p class="paragraph">Please enter your 6-digit code. Then create and confirm your new password.</p>
             <div class="spacer-10"></div>
 
-            <!-- ✅ Corrected form to submit to reset_confirmation first -->
+            <!-- ✅ Form with CSRF token -->
             <form action="{{ url_for('reset_confirmation') }}" method="POST" onsubmit="return validatePasswords()">
+                <!-- 🔐 CSRF Token -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
                 <div class="input-wrapper">
                     <label for="code" class="input-label">6-digit Code</label>
                     <input class="input w-input" type="text" name="code" id="code" maxlength="6" placeholder="Enter code" required />
@@ -53,11 +56,11 @@
             let errorDiv = document.getElementById("password-error");
 
             if (password !== confirmPassword) {
-                errorDiv.style.display = "block"; // Show error message
-                return false; // Prevent form submission
+                errorDiv.style.display = "block";
+                return false;
             } else {
-                errorDiv.style.display = "none"; // Hide error message
-                return true; // Allow form submission
+                errorDiv.style.display = "none";
+                return true;
             }
         }
     </script>

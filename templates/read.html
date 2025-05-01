@@ -3,60 +3,40 @@
     data-wf-site="6721752f5bef5c883e4b2931" data-wf-status="1">
 
 <head>
-    <!-- Character Encoding for the Document -->
     <meta charset="utf-8" />
-
-    <!-- Page Title -->
     <title>TranScribble - Read A Story</title>
-
-    <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-
-    <!-- Navigation Bar Section -->
     {% include 'navbar.html' %}
 
-    <!-- Story Header Section -->
+    <!-- Story Header -->
     <div class="section">
         <div class="container-read smaller">
             <div class="wrap_content-left">
                 <div class="spacer-10"></div>
-
-                <!-- Story Title -->
                 <h1 class="h1-read">{{ story['title'] }}</h1>
-
-                <!-- Author -->
                 <p class="story-author">
                     <strong>Author:</strong>
                     <a href="{{ url_for('UserProfile', user_id=story['user_id']) }}" class="author-link">
                         {{ story['author_name'] }}
                     </a>
                 </p>
-
                 <div class="spacer-10"></div>
-
-                <!-- Genre & Difficulty Tags -->
                 <div class="story-meta">
                     <span class="story-tag genre">Genre: {{ story['genre'] }}</span>
                     <span class="story-tag difficulty {{ story['difficulty'] | lower }}">
                         Difficulty: {{ story['difficulty'] }}
                     </span>
                 </div>
-
                 <div class="spacer-10"></div>
-
-                <!-- Description -->
                 <p class="story-description">{{ story['description'] }}</p>
             </div>
         </div>
     </div>
 
-
-
-    <!-- Words Used Section -->
     {% if ai_words %}
     <section class="section">
         <div class="container-read">
@@ -67,7 +47,6 @@
     </section>
     {% endif %}
 
-    <!-- Full Story Content -->
     <section class="section">
         <div class="container-read">
             <div>
@@ -78,19 +57,17 @@
         </div>
     </section>
 
-    <!-- Review Form Section -->
-    <section review="false" class="section">
+    <!-- Review Form -->
+    <section class="section">
         <div class="container-read">
             <div>
                 <div class="subheader text-brand">Leave a Review</div>
                 <div class="spacer-10"></div>
             </div>
             <div class="form-block block w-form">
-                <form id="review-form" name="wf-form-Contact-Form" method="post" class="form"
-                    action="{{ url_for('leave_review', story_id=story_id) }}" data-wf-page-id="672176ff83ded93f425e30f7"
-                    data-wf-element-id="f3eb13e8-ceb4-b732-2c99-c82c8dcf45f5">
+                <form id="review-form" method="POST" action="{{ url_for('leave_review', story_id=story_id) }}" class="form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-                    <!-- Rating Dropdown -->
                     <div class="form-row">
                         <div class="input-wrapper">
                             <label for="rating" class="input-label_rte">Rating</label>
@@ -105,17 +82,13 @@
                         </div>
                     </div>
 
-                    <!-- Comment Text Area -->
                     <div class="input-wrapper">
                         <label for="comment" class="input-label_rte">Comment</label>
                         <textarea name="comment" maxlength="5000" class="textarea-2 w-input"></textarea>
                     </div>
 
                     <div class="spacer-10"></div>
-
-                    <!-- Submit Button -->
-                    <input type="submit" data-wait="Please wait..." class="button-read in-form w-button"
-                        value="Submit Review" />
+                    <input type="submit" class="button-read in-form w-button" value="Submit Review" />
                 </form>
             </div>
         </div>
@@ -137,53 +110,39 @@
                     <div class="review-rating">{% for i in range(review.rating) -%}★{% endfor -%}{% for i in range(5 - review.rating) -%}☆{% endfor %}</div>
                 </div>
 
-                <!-- Review Comment + Edit Form -->
                 <p class="review-comment" id="comment-text-{{ review.id }}">{{ review.comment }}</p>
 
                 {% if review.user_id == user_id %}
                 <div class="review-actions">
-                    <button class="edit-button" id="edit-btn-{{ review.id }}"
-                        onclick="startEdit('{{ review.id }}')">Edit</button>
+                    <button class="edit-button" id="edit-btn-{{ review.id }}" onclick="startEdit('{{ review.id }}')">Edit</button>
 
-                    <!-- Inline Edit Form -->
-                    <form id="edit-form-{{ review.id }}" class="edit-form" method="POST"
-                        action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
-                        <textarea name="comment" id="edit-textarea-{{ review.id }}" class="styled-textarea"
-                            required>{{ review.comment }}</textarea>
+                    <form id="edit-form-{{ review.id }}" class="edit-form" method="POST" action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <textarea name="comment" class="styled-textarea" required>{{ review.comment }}</textarea>
                         <button type="submit" class="save-button">Save</button>
-                        <button type="button" class="delete-button cancel-button"
-                            onclick="cancelEdit('{{ review.id }}')">Cancel</button>
+                        <button type="button" class="delete-button cancel-button" onclick="cancelEdit('{{ review.id }}')">Cancel</button>
                     </form>
 
-                    <!-- Delete Form -->
-                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}"
-                        style="display:inline;">
-                        <button type="submit" class="delete-button"
-                            onclick="return confirm('Delete this review?')">Delete</button>
+                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}" style="display:inline;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="delete-button" onclick="return confirm('Delete this review?')">Delete</button>
                     </form>
                 </div>
                 {% endif %}
 
                 <!-- Reply Form -->
-                 
-                <form method="POST"
-                    action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}"
-                    class="reply-form">
+                <form method="POST" action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}" class="reply-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="reply-input-wrapper">
-                        <textarea name="comment" placeholder="Write a reply..." required
-                            class="input text-area w-input"></textarea>
+                        <textarea name="comment" placeholder="Write a reply..." required class="input text-area w-input"></textarea>
                         <button type="submit" class="button2 reply-button">Reply</button>
                     </div>
                 </form>
 
-
-
-                <!-- Replies Section -->
                 {% if review.id in reviews_by_parent %}
                 <button class="show-replies-button" onclick="toggleReplies(this)">
                     Show Replies ({{ reviews_by_parent[review.id]|length }})
                 </button>
-
                 <div class="replies" style="display: none;">
                     {% for reply in reviews_by_parent[review.id] %}
                     <div class="reply-card">
@@ -194,23 +153,18 @@
 
                         {% if reply.user_id == user_id %}
                         <div class="reply-actions">
-                            <button class="edit-button" id="edit-btn-{{ reply.id }}"
-                                onclick="startEdit('{{ reply.id }}')">Edit</button>
+                            <button class="edit-button" onclick="startEdit('{{ reply.id }}')">Edit</button>
 
-                            <!-- Inline Reply Edit Form -->
-                            <form id="edit-form-{{ reply.id }}" method="POST"
-                                action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
-                                <textarea name="comment" id="edit-textarea-{{ reply.id }}" class="styled-textarea"
-                                    required>{{ reply.comment }}</textarea>
+                            <form id="edit-form-{{ reply.id }}" method="POST" action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <textarea name="comment" class="styled-textarea" required>{{ reply.comment }}</textarea>
                                 <button type="submit" class="edit-button">Save</button>
-                                <button type="button" class="delete-button"
-                                    onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
+                                <button type="button" class="delete-button" onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
                             </form>
 
-                            <form method="POST" action="{{ url_for('delete_review', review_id=reply.id) }}"
-                                style="display:inline;">
-                                <button type="submit" class="delete-button"
-                                    onclick="return confirm('Delete this reply?')">Delete</button>
+                            <form method="POST" action="{{ url_for('delete_review', review_id=reply.id) }}" style="display:inline;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="delete-button" onclick="return confirm('Delete this reply?')">Delete</button>
                             </form>
                         </div>
                         {% endif %}
@@ -226,10 +180,7 @@
         </div>
     </section>
 
-
-    <!-- Scripts -->
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
     {% include 'footer.html' %}
 </body>
-
 </html>

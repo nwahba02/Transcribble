@@ -7,6 +7,7 @@
           <img src="{{ url_for('static', filename='png/small_logo.png') }}" loading="lazy" alt="" width="60"
             height="auto" />
         </a>
+        <button class="hamburger">☰</button>
         <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
           <ul role="list" class="nav-menu w-list-unstyled">
             <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
@@ -54,3 +55,12 @@
     </div>
   </div>
 </div>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const navMenu = document.querySelector('.w-nav-menu');
+
+  hamburger?.addEventListener('click', () => {
+    navMenu.classList.toggle('mobile-active');
+  });
+</script>

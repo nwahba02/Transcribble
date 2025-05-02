@@ -1,56 +1,79 @@
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import UPLOAD_FOLDER,allowed_file,save_ai_words,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
+from models import UPLOAD_FOLDER,allowed_file, get_user_by_username,save_ai_words,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
 import os
 from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash
 import re
 from better_profanity import profanity
+import bleach
+from config import Config
 
 # Default route
 @app.route('/')
 def default():
     return redirect(url_for('about'))
 
-# Login route
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
+        # Validate reCAPTCHA
+        recaptcha_response = request.form.get('g-recaptcha-response')
+        verify_url = 'https://www.google.com/recaptcha/api/siteverify'
+        payload = {
+            'secret': Config.RECAPTCHA_SECRET_KEY,
+            'response': recaptcha_response
+        }
+
+        import requests
+        response = requests.post(verify_url, data=payload)
+        result = response.json()
+
+        if not result.get('success'):
+            flash('reCAPTCHA failed. Please try again.', 'danger')
+            return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
+
+        # Continue with login logic
         email = request.form['email']
         password = request.form['password']
         user = verify_user(email, password)
+
         if user:
             session['user_id'] = user['id']
-            session['username'] = user['username']  # Store username in session
+            session['username'] = user['username']
+            session['is_admin'] = user['is_admin']
             return redirect(url_for('home'))
         else:
             flash('Invalid email or password', 'danger')
-    return render_template('login.html')
+
+    return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
 
 # Registration route
 @app.route('/register', methods=['GET', 'POST'])
 def register():
-    from models import add_user, get_user_by_email, get_user_by_username
-
     if request.method == 'POST':
-        first_name = request.form['first_name']
-        last_name = request.form['last_name']
-        username = request.form['Name']
-        email = request.form['Email-Two-2']
-        password = request.form['Password-Two-2']
+        # Get form data and sanitize
+        first_name = bleach.clean(request.form['first_name'], tags=[], strip=True)
+        last_name = bleach.clean(request.form['last_name'], tags=[], strip=True)
+        username = bleach.clean(request.form['Name'], tags=[], strip=True)
+        email = bleach.clean(request.form['Email-Two-2'], tags=[], strip=True)
+        password = request.form['Password-Two-2']  # Hash below, no need to bleach this
 
-        # Check if the username or email already exists
-        existing_user_by_email = get_user_by_email(email)
-        existing_user_by_username = get_user_by_username(username)
-
-        if existing_user_by_email or existing_user_by_username:
+        # Check for duplicate email or username
+        if get_user_by_email(email) or get_user_by_username(username):
             flash("Username or email already exists. Please choose a different one.", "error")
             return redirect(url_for('register'))
 
-        # If the user doesn't exist, proceed to create the user
-        add_user(first_name, last_name, username, email, password)
-        flash("Account created successfully!", "success")
+        # ✅ Secure: hash the password before storing
+        hashed_pw = generate_password_hash(password)
+
+        # Save user
+        add_user(first_name, last_name, username, email, hashed_pw)
+
+        flash("Account created successfully! You may now log in.", "success")
         return redirect(url_for('login'))
 
     return render_template('register.html')
@@ -77,8 +100,6 @@ def home():
                 user_result['profile_pic'] if user_result['profile_pic'] else 'profile_pics/default.png'
             )
 
-    # Debugging: Print the top_users to ensure data is fetched correctly
-    print("Top Users Data:", top_users)
 
     return render_template('home.html', top_users=top_users)
 
@@ -90,21 +111,22 @@ def step1():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
     
-    session.pop('genre', None)
-    session.pop('difficulty', None)
-    session.pop('title', None)
-    session.pop('description', None)
-    session.pop('content', None)
-    session.pop('draft_id', None)
-    session.pop('ai_words', None)
+    # Clear any existing story session data
+    for key in ['genre', 'difficulty', 'title', 'description', 'content', 'draft_id', 'ai_words']:
+        session.pop(key, None)
 
     session['came_from_step1_or_2'] = True  # Mark that we are coming from Step 1
+
     genre = request.args.get('genre')
     difficulty = request.args.get('difficulty')
 
     if genre and difficulty:
-        session['genre'] = genre
-        session['difficulty'] = difficulty
+        # 🔐 Sanitize user selections
+        clean_genre = bleach.clean(genre, tags=[], strip=True)
+        clean_difficulty = bleach.clean(difficulty, tags=[], strip=True)
+
+        session['genre'] = clean_genre
+        session['difficulty'] = clean_difficulty
         return redirect(url_for('step2'))
     
     return render_template('step1.html')
@@ -115,86 +137,69 @@ def step1():
 def step2():
     if 'user_id' not in session:
         return redirect(url_for('login'))  # Ensure the user is logged in
-    # Retrieve query parameters from the URL
+
     session['came_from_step1_or_2'] = True  # Mark that we are coming from Step 2
+
     title = request.args.get('title')
     description = request.args.get('description')
 
     if title and description:
-        session['title'] = title
-        session['description'] = description
+        # 🔐 Sanitize both inputs before storing in session
+        clean_title = bleach.clean(title, tags=[], strip=True)
+        clean_description = bleach.clean(description, tags=[], strip=True)
+
+        session['title'] = clean_title
+        session['description'] = clean_description
         return redirect(url_for('step3'))
 
-    return render_template('step2.html')  # Render step2 form if parameters are not present
+    return render_template('step2.html')
+
 
 
 @app.route('/step3', methods=['GET', 'POST'])
 def step3():
     if 'user_id' not in session:
-        return redirect(url_for('login'))  # Ensure the user is logged in
+        return redirect(url_for('login'))
 
     genre = session.get('genre', 'romance')
     difficulty = session.get('difficulty', 'easy')
 
-    # Ensure AI words stay the same
     if 'ai_words' not in session:
         genre = session.get('genre', 'romance')
         difficulty = session.get('difficulty', 'easy')
         raw_words = generate_words(genre, difficulty)
-
-        # Remove numbers from words like "1. Mystery"
-        ai_words = []
-        for word in raw_words:
-            if ". " in word:
-                ai_words.append(word.split('. ', 1)[1].capitalize())  # Remove number and capitalize
-            else:
-                ai_words.append(word.capitalize())  # Just capitalize if no number exists
-
-        session['ai_words'] = ai_words  # Store cleaned words
-
-    words = session['ai_words']  # Use cleaned words for step3
-
-    print("✅ Cleaned AI Words (Numbers Removed):", words)  # Debugging
+        ai_words = [word.split('. ', 1)[1].capitalize() if '. ' in word else word.capitalize() for word in raw_words]
+        session['ai_words'] = ai_words
 
     words = session["ai_words"]
-    print("✅ AI Words Persisting:", words)  # Debugging
-    
-    # Fix potential IndexError issue
-    words = []
-    for word in session['ai_words']:
-        if ". " in word:
-            words.append(word.split('. ', 1)[1].capitalize())  # Remove number and capitalize
-        else:
-            words.append(word.capitalize())  # Just capitalize if no number exists
+    words = [word.split('. ', 1)[1].capitalize() if '. ' in word else word.capitalize() for word in words]
 
     response = {"status": "success", "message": ""}
-    print("Generated AI Words:", words)  # Debugging
 
     if request.method == 'POST':
-        content = request.form.get('content')
+        raw_content = request.form.get('content')
+        content = bleach.clean(raw_content, tags=[], strip=True)  # 🔐 Clean content
+
         save_draft_flag = request.form.get('save_draft')
         save_story_flag = request.form.get('save_story')
         draft_id = session.get('draft_id')
 
-        # Only validate AI words if submitting the story
         if save_story_flag:
             words_used = sum(1 for word in words if word.lower() in content.lower())
-            # Enforce a minimum character limit (500 characters)
             min_char_limit = 500
             if len(content.strip()) < min_char_limit:
                 flash(f"Your story must be at least {min_char_limit} characters long.", "error")
-                return render_template('step3.html', content=content, words=words)
+                return render_template('step3.html', content=raw_content, words=words)
 
-            # Check for extreme profanity
             if profanity.contains_profanity(content):
                 flash("Your story contains inappropriate language. Please revise and try again.", "error")
-                return render_template('step3.html', content=content, words=words)
-            
+                return render_template('step3.html', content=raw_content, words=words)
+
             if words_used < 10:
                 response["status"] = "error"
                 response["message"] = f"You must use all 10 AI words in your story before submitting!"
                 flash(response["message"], "error")
-                return render_template('step3.html', content=content, words=words)  # Ensure 'content' is passed back
+                return render_template('step3.html', content=raw_content, words=words)
 
         if content:
             user_id = session['user_id']
@@ -203,46 +208,29 @@ def step3():
             title = session.get('title')
             description = session.get('description')
 
-            if save_draft_flag:  # Save draft (no AI word check)
+            if save_draft_flag:
                 if draft_id:
                     update_draft(draft_id, genre, difficulty, title, description, content)
-                    session.pop('genre', None)
-                    session.pop('difficulty', None)
-                    session.pop('title', None)
-                    session.pop('description', None)
-                    session.pop('content', None)
-                    session.pop('draft_id', None)
-                    print("I am editing an old Draft")
                 else:
                     draft_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=True)
-                    session.pop('genre', None)
-                    session.pop('difficulty', None)
-                    session.pop('title', None)
-                    session.pop('description', None)
-                    session.pop('content', None)
-                    session.pop('draft_id', None)
-                    print("This is a new Draft")
 
                 save_ai_words(draft_id, words)
-                print("Session data:", session)
+                clear_story_session()
                 return redirect(url_for('UserDraft'))
 
-            elif save_story_flag:  # Submit completed story
+            elif save_story_flag:
                 story_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=False)
                 save_ai_words(story_id, words)
-
-                # Clear session after saving the story
-                session.pop('ai_words', None)
-                session.pop('genre', None)
-                session.pop('difficulty', None)
-                session.pop('title', None)
-                session.pop('description', None)
-                session.pop('content', None)
-                session.pop('draft_id', None)
-
+                clear_story_session()
                 return redirect(url_for('UserProfile'))
 
     return render_template('step3.html', content=session.get('content', ''), words=words)
+
+
+def clear_story_session():
+    for key in ['ai_words', 'genre', 'difficulty', 'title', 'description', 'content', 'draft_id']:
+        session.pop(key, None)
+
 
 
 @app.route('/check-words', methods=['POST'])
@@ -252,11 +240,7 @@ def check_words():
     story_text = request.json.get('story', "").lower().strip()
     ai_words = session.get("ai_words", [])
 
-    print("✅ Received Story Text:", story_text)
-    print("✅ AI Words from session:", ai_words)
-
     if not ai_words:
-        print("❌ Error: AI words missing from session!")
         return jsonify({"error": "AI words not found"}), 400
 
     used_words = []
@@ -265,16 +249,11 @@ def check_words():
         if re.search(pattern, story_text):
             used_words.append(word)
 
-    print(f"✅ Words Matched: {len(used_words)}/{len(ai_words)}")
-    print("✅ Used Words:", used_words)
-
     return jsonify({
         "words_used": len(used_words),
         "total_words": len(ai_words),
         "used_words": used_words
     })
-
-
 
 
 @app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])
@@ -378,14 +357,15 @@ def edit_review(review_id):
     cursor.execute("SELECT * FROM reviews WHERE id = %s", (review_id,))
     review = cursor.fetchone()
 
-
     if review['user_id'] != session['user_id']:
         return "Unauthorized", 403
 
     if request.method == 'POST':
-        new_comment = request.form['comment']
+        raw_comment = request.form['comment']
+        clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+
         update_query = "UPDATE reviews SET comment = %s WHERE id = %s"
-        cursor.execute(update_query, (new_comment, review_id))
+        cursor.execute(update_query, (clean_comment, review_id))
         db_connection.commit()
 
         return redirect(request.referrer or url_for('read', story_id=review['story_id']))
@@ -419,10 +399,11 @@ def leave_review(story_id):
         data = request.form
 
     user_id = session['user_id']
-    comment = data.get('comment')
+    raw_comment = data.get('comment')
+    clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
     rating = data.get('rating')
 
-    add_review(user_id, story_id, comment, rating)  # No parent_review_id, it's a regular review
+    add_review(user_id, story_id, clean_comment, rating)
     return redirect(url_for('read', story_id=story_id))
 
 
@@ -434,10 +415,11 @@ def reply_to_review(story_id, parent_review_id):
         data = request.form
 
     user_id = session['user_id']
-    comment = data.get('comment')
+    raw_comment = data.get('comment')
+    clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
     rating = data.get('rating')
 
-    add_review(user_id, story_id, comment, rating, parent_review_id)  # Pass parent_review_id
+    add_review(user_id, story_id, clean_comment, rating, parent_review_id)
     return redirect(url_for('read', story_id=story_id))
 
 
@@ -783,11 +765,6 @@ def logout():
     session.clear()
     return redirect(url_for('home'))
 
-@app.route('/password-reset')
-def PasswordReset():
-    return render_template('PasswordReset.html')
-
-
 @app.route('/password-reset', methods=['GET', 'POST'])
 def password_reset():
     if request.method == 'POST':
@@ -888,3 +865,47 @@ def userDashboard():
 def tos():
     return render_template('privpol-and-tos.html')
 
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get('is_admin'):
+            return redirect(url_for('home'))  # or show a 403 error page
+        return f(*args, **kwargs)
+    return decorated_function
+
+@app.route('/admin')
+@admin_required
+def admin_dashboard():
+    cursor.execute("SELECT s.id, s.title, u.username FROM stories s JOIN users u ON s.user_id = u.id")
+    stories_raw = cursor.fetchall()
+
+    cursor.execute("SELECT id, username, email, is_admin FROM users")
+    users = cursor.fetchall()
+
+    # Prepare a clean stories list
+    stories = []
+    for row in stories_raw:
+        story = {
+            'id': row['id'],        # Make sure 'id' is here
+            'title': row['title'],
+            'author': row['username']  # Get username from JOIN
+        }
+        stories.append(story)
+
+    return render_template('adminDashboard.html', users=users, stories=stories)
+
+
+
+@app.route('/admin/delete_story/<int:story_id>', methods=['POST'])
+@admin_required
+def admin_delete_story(story_id):
+    cursor.execute("DELETE FROM stories WHERE id = %s", (story_id,))
+    db_connection.commit()
+    return redirect(url_for('admin_dashboard'))
+
+@app.route('/admin/delete_user/<int:user_id>', methods=['POST'])
+@admin_required
+def admin_delete_user(user_id):
+    cursor.execute("DELETE FROM users WHERE id = %s", (user_id,))
+    db_connection.commit()
+    return redirect(url_for('admin_dashboard'))

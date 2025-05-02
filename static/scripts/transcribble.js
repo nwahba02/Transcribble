@@ -236,5 +236,3 @@ function scrollToSection(sectionId) {
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
 }
-
-

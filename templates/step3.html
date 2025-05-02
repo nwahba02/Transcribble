@@ -3,27 +3,24 @@
     data-wf-site="6721752f5bef5c883e4b2931" data-wf-status="1">
 
 <head>
-    <!-- Character Encoding for the Document -->
     <meta charset="utf-8" />
-
-    <!-- Page Title -->
     <title>TranScribble - Write A Story (3)</title>
-
-    <!-- Link to External CSS for Styling -->
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
-
     {% include 'navbar.html' %}
-
 
     <!-- Story Writing Step Three Section -->
     <div class="section">
         <div class="form-block_medium w-form">
-            <!-- Step Form for Writing Story -->
+
+            <!-- ✅ Story Form with CSRF Protection -->
             <form id="story-form" action="{{ url_for('step3') }}" method="post" class="form-container-step1">
+                <!-- 🔐 CSRF Token -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
                 <div class="spacer-30"></div>
 
                 <!-- Step Indicator -->
@@ -36,26 +33,27 @@
                 <div class="spacer-20"></div>
                 <h1 class="h1-small">Step Three - Write Your Story!</h1>
                 <div class="spacer-10"></div>
+
                 <!-- AI Generated Words Section -->
                 <div class="input-wrapper">
-                    <div>
-                        <div class="input-label_top">Below are the list of words that are generated based on your
-                            selections in Step One. Be sure to include all of them before you publish your story!
-                            Use the "Check" button to keep track of how many words you've used. You may return to the previous steps to view/modify your story selections.
+                    <div class="input-label_top">
+                        Below are the list of words that are generated based on your selections in Step One. Be sure to include all of them before you publish your story!
+                        Use the "Check" button to keep track of how many words you've used. You may return to the previous steps to view/modify your story selections.
+                    </div>
+                    <div class="spacer-10"></div>
+                    <div class="input-label_top">
+                        CAUTION - any modifications made in Step One will reset the current word list and all story progress will be reset!
+                    </div>
+                    <div class="word-container">
+                        <div class="column">
+                            {% for word in words[:5] %}
+                            <p>{{ word }}</p>
+                            {% endfor %}
                         </div>
-                        <div class="spacer-10"></div>
-                        <div class="input-label_top">CAUTION - any modifitcations made in Step One will reset the current word list and all story progress will be reset!</div>
-                        <div class="word-container">
-                            <div class="column">
-                                {% for word in words[:5] %}
-                                <p>{{ word }}</p>
-                                {% endfor %}
-                            </div>
-                            <div class="column">
-                                {% for word in words[5:] %}
-                                <p>{{ word }}</p>
-                                {% endfor %}
-                            </div>
+                        <div class="column">
+                            {% for word in words[5:] %}
+                            <p>{{ word }}</p>
+                            {% endfor %}
                         </div>
                     </div>
                 </div>
@@ -67,40 +65,35 @@
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
                     <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content"
-                        placeholder="Start writing your story here..."
-                        required>{% if content %}{{ content }}{% endif %}</textarea>
+                        placeholder="Start writing your story here..." required>
+                        {% if content %}{{ content }}{% endif %}
+                    </textarea>
+                </div>
 
+                <!-- Save Draft and Submit Story Buttons -->
+                <div style="width: 100%; display: flex; justify-content: center;">
+                    <div class="button-group">
+                        <a href="{{ url_for('step2') }}" class="btn">Go Back</a>
+                        <button type="submit" name="save_draft" value="true" class="btn draft-btn">Save Draft</button>
+                        <button type="submit" name="save_story" value="true" class="btn draft-btn">Publish</button>
+                    </div>
+                </div>
 
-
-                    <!-- Save Draft and Submit Story Buttons -->
-                    <div style="width: 100%; display: flex; justify-content: center;">
-                        <div class="button-group">
-                          <a href="{{ url_for('step2') }}" class="btn">Go Back</a>
-                          <button type="submit" name="save_draft" value="true" class="btn draft-btn">Save Draft</button>
-                          <button type="submit" name="save_story" value="true" class="btn draft-btn">Publish</button>
-                        </div>
-                      </div>
-                      
-                      
-
-                    <!-- Flash Messages (Error or Success) -->
-                    {% with messages = get_flashed_messages(with_categories=true) %}
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
                     {% if messages %}
-                    {% for category, message in messages %}
-                    <div class="flash-message {{ category }}">{{ message }}</div>
-                    {% endfor %}
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
                     {% endif %}
-                    {% endwith %}
-
+                {% endwith %}
             </form>
+
         </div>
     </div>
 
-
-    <!-- Scripts -->
+    {% include 'footer.html' %}
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" defer></script>
-
-
 </body>
 
 </html>

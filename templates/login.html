@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,38 +16,43 @@
 
         <!-- Flash messages for login errors or successes -->
         {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            <ul class="flashes">
-              {% for category, message in messages %}
-                <li class="{{ category }}">{{ message }}</li>
-              {% endfor %}
-            </ul>
-          {% endif %}
+        {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
         {% endwith %}
 
         <form id="login-form" method="POST" action="{{ url_for('login') }}" class="ms-form">
+          <!-- 🔐 CSRF Token -->
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
           <h2 class="ms-form-heading">Log in</h2>
           <div class="ms-form-description">Welcome back!</div>
 
           <!-- Email Field -->
           <div>
             <label for="email" class="ms-input-label">Email Address</label>
-            <input class="ms-input w-input" maxlength="256" name="email" placeholder="e.g. howard@gmail.com" type="email" id="email" required />
+            <input class="ms-input w-input" maxlength="256" name="email" placeholder="e.g. howard@gmail.com"
+              type="email" id="email" required />
           </div>
 
           <!-- Password Field -->
           <div>
             <label for="password" class="ms-input-label w-clearfix">
-              Password 
-              <a href="{{ url_for('PasswordReset') }}" class="ms-link is-forgot">Forgot Password?</a>
+              Password
+              <a href="{{ url_for('password_reset') }}" class="ms-link is-forgot">Forgot Password?</a>
             </label>
-            <input class="ms-input w-input" maxlength="256" name="password" placeholder="⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕" type="password" id="password" required />
+            <input class="ms-input w-input" maxlength="256" name="password" placeholder="⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕"
+              type="password" id="password" required />
           </div>
+          <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+          <div class="g-recaptcha" data-sitekey="{{ site_key }}" style="margin-bottom: 20px;"></div>
 
           <!-- Log in Button -->
           <input type="submit" class="ms-button is-form w-button" value="Log in" />
-
-          
 
           <!-- Signup Link -->
           <div class="ms-space _20"></div>
@@ -54,13 +60,13 @@
         </form>
       </div>
     </div>
-    
+
     <!-- Logo/Image Section -->
     <div class="ms-image is-login"></div>
   </div>
 
   <!-- Scripts -->
   <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
-  
 </body>
+
 </html>

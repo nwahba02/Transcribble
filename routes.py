@@ -1,6 +1,6 @@
 from flask import render_template, request, redirect, url_for, flash, session, jsonify
 from app import app
-from models import UPLOAD_FOLDER,allowed_file, check_login_attempts, update_login_attempts, get_user_by_username,save_ai_words,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
+from models import UPLOAD_FOLDER,allowed_file, get_user_by_username,save_ai_words,add_review,get_user_points, add_user, verify_user, get_user_by_email, update_password, store_reset_code, verify_reset_code,save_story, send_reset_email, generate_words,update_draft, jsonify, cursor, db_connection
 from functools import wraps
 import random
 import os
@@ -9,6 +9,7 @@ from werkzeug.security import generate_password_hash
 import re
 from better_profanity import profanity
 import bleach
+from config import Config
 
 # Default route
 @app.route('/')
@@ -18,56 +19,37 @@ def default():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    app.logger.debug("Login route hit - checking rate limit")  # Debugging
     if request.method == 'POST':
+        # Validate reCAPTCHA
+        recaptcha_response = request.form.get('g-recaptcha-response')
+        verify_url = 'https://www.google.com/recaptcha/api/siteverify'
+        payload = {
+            'secret': Config.RECAPTCHA_SECRET_KEY,
+            'response': recaptcha_response
+        }
+
+        import requests
+        response = requests.post(verify_url, data=payload)
+        result = response.json()
+
+        if not result.get('success'):
+            flash('reCAPTCHA failed. Please try again.', 'danger')
+            return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
+
+        # Continue with login logic
         email = request.form['email']
         password = request.form['password']
-        
-        # Check if the user has too many failed attempts
-        user = get_user_by_email(email)
-        
+        user = verify_user(email, password)
+
         if user:
-            # Check if login attempts should be blocked
-            if not check_login_attempts(user['id']):
-                flash('Your account is temporarily locked due to multiple failed login attempts. Please try again later.', 'danger')
-                return render_template('login.html')
+            session['user_id'] = user['id']
+            session['username'] = user['username']
+            session['is_admin'] = user['is_admin']
+            return redirect(url_for('home'))
+        else:
+            flash('Invalid email or password', 'danger')
 
-            # Proceed to verify user credentials
-            user = verify_user(email, password)
-
-            if user:  # Ensure user is not None before proceeding
-                # Reset login attempts on successful login
-                update_login_attempts(user['id'], success=True)
-                
-                session['user_id'] = user['id']
-                session['username'] = user['username']
-                session['is_admin'] = user['is_admin']
-                return redirect(url_for('home'))
-            else:
-                # Increment failed attempts on invalid login
-                if user:
-                    update_login_attempts(user['id'], success=False)
-
-                flash('Invalid email or password', 'danger')
-
-    return render_template('login.html')
-
-
-
-def check_login_attempts(user_id):
-    query = "SELECT attempts, last_attempt FROM login_attempts WHERE user_id = %s"
-    cursor.execute(query, (user_id,))
-    result = cursor.fetchone()
-
-    if result:
-        attempts = result['attempts']
-        last_attempt = result['last_attempt']
-
-        # Block login if attempts >= 5 and the last attempt was less than 5 minutes ago
-        if attempts >= 5 and (datetime.now() - last_attempt) < timedelta(minutes=5):
-            return False
-    return True
-
+    return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
 
 # Registration route
 @app.route('/register', methods=['GET', 'POST'])
@@ -118,8 +100,6 @@ def home():
                 user_result['profile_pic'] if user_result['profile_pic'] else 'profile_pics/default.png'
             )
 
-    # Debugging: Print the top_users to ensure data is fetched correctly
-    print("Top Users Data:", top_users)
 
     return render_template('home.html', top_users=top_users)
 
@@ -231,10 +211,8 @@ def step3():
             if save_draft_flag:
                 if draft_id:
                     update_draft(draft_id, genre, difficulty, title, description, content)
-                    print("I am editing an old Draft")
                 else:
                     draft_id = save_story(user_id, genre, difficulty, title, description, content, is_draft=True)
-                    print("This is a new Draft")
 
                 save_ai_words(draft_id, words)
                 clear_story_session()
@@ -262,11 +240,7 @@ def check_words():
     story_text = request.json.get('story', "").lower().strip()
     ai_words = session.get("ai_words", [])
 
-    print("✅ Received Story Text:", story_text)
-    print("✅ AI Words from session:", ai_words)
-
     if not ai_words:
-        print("❌ Error: AI words missing from session!")
         return jsonify({"error": "AI words not found"}), 400
 
     used_words = []
@@ -275,16 +249,11 @@ def check_words():
         if re.search(pattern, story_text):
             used_words.append(word)
 
-    print(f"✅ Words Matched: {len(used_words)}/{len(ai_words)}")
-    print("✅ Used Words:", used_words)
-
     return jsonify({
         "words_used": len(used_words),
         "total_words": len(ai_words),
         "used_words": used_words
     })
-
-
 
 
 @app.route('/edit_draft/<int:draft_id>', methods=['GET', 'POST'])

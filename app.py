@@ -30,7 +30,9 @@ def set_security_headers(response):
     response.headers['Content-Security-Policy'] = (
         "default-src 'self'; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; "
-        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com;"
+        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; "
+        "frame-src https://www.google.com/recaptcha/; "
+        "img-src 'self' https://www.transparenttextures.com; "
     )
     response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
     return response

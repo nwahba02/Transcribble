@@ -305,30 +305,3 @@ def check_login_attempts(user_id):
         if attempts >= 5 and (datetime.now() - last_attempt) < timedelta(minutes=5):
             return False  # Block login attempt
     return True
-
-def update_login_attempts(user_id, success=False):
-    # If successful login, reset the attempts
-    if success:
-        print(f"✅ Successful login for user {user_id}. Resetting attempts.")
-        query = "UPDATE login_attempts SET attempts = 0, last_attempt = %s WHERE user_id = %s"
-        cursor.execute(query, (datetime.now(), user_id))
-        db_connection.commit()
-    else:
-        # Increment login attempts on failure
-        query = "SELECT attempts FROM login_attempts WHERE user_id = %s"
-        cursor.execute(query, (user_id,))
-        result = cursor.fetchone()
-
-        if result:
-            # If user exists in the login_attempts table, increment attempts
-            attempts = result['attempts'] + 1
-            print(f"❌ Failed login attempt for user {user_id}. Attempts: {attempts}")
-            query = "UPDATE login_attempts SET attempts = %s, last_attempt = %s WHERE user_id = %s"
-            cursor.execute(query, (attempts, datetime.now(), user_id))
-            db_connection.commit()
-        else:
-            # If no record exists, create one with 1 failed attempt
-            print(f"❌ Creating new login attempt record for user {user_id}.")
-            query = "INSERT INTO login_attempts (user_id, attempts, last_attempt) VALUES (%s, %s, %s)"
-            cursor.execute(query, (user_id, 1, datetime.now()))
-            db_connection.commit()

@@ -56,7 +56,7 @@ body {
     position: relative;
 }
 
-  
+
 
 html,
 body {
@@ -66,7 +66,14 @@ body {
 
 }
 
+.page-content {
+    flex: 1;
+    /* This pushes the footer down */
+}
 
+.footer-wrapper {
+    margin-top: auto;
+}
 
 :root {
     --body-background: white;
@@ -348,6 +355,13 @@ button {
     border: 0;
 }
 
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    /* Or however much space you want above it */
+}
+
 .button-primary {
     color: #fff;
     letter-spacing: 2px;
@@ -392,16 +406,19 @@ button {
     padding: 30px 30px;
     position: relative
 }
+
 .follow-counts-inline {
     display: flex;
-    justify-content: center; /* center the pair */
-    gap: 40px; /* space between followers and following */
+    justify-content: center;
+    /* center the pair */
+    gap: 40px;
+    /* space between followers and following */
     margin-top: 10px;
     font-size: 20px;
     color: white;
-  }
-  
-  .container-5 {
+}
+
+.container-5 {
     width: 100%;
     max-width: 940px;
     margin-left: auto;
@@ -410,7 +427,8 @@ button {
     font-size: 20px;
     padding-top: 120px;
     line-height: 1.5;
-    text-align: center; /* ✅ THIS IS THE KEY */
+    text-align: center;
+    /* ✅ THIS IS THE KEY */
 }
 
 
@@ -543,7 +561,6 @@ button {
 
 .centered-heading {
     text-align: center;
-    padding-top: 100px;
 }
 
 .team-slider-wrapper {
@@ -787,10 +804,13 @@ p {
     font-family: system-ui;
     border-radius: 10px;
     position: relative;
-    margin-left: 320px;
-    margin-top: -50px;
-    box-shadow: 4px 4px 12px rgba(0, 0, 0, .3)
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, .3);
+
+    /* NEW - added for clean centering */
+    display: inline-block;
 }
+
+
 
 
 
@@ -916,42 +936,43 @@ p {
     text-align: center;
     width: 100%;
     margin-bottom: 30px;
-  }
+}
 
-  .profile-upload-vertical input[type="file"] {
+.profile-upload-vertical input[type="file"] {
     padding: 8px 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 14px;
     cursor: pointer;
-  }
-  
-  .profile-upload-vertical label,
-  .profile-upload-vertical button {
+}
+
+.profile-upload-vertical label,
+.profile-upload-vertical button {
     margin-top: 10px;
-  }
-  
-  
-  .profile-upload-vertical form {
+}
+
+
+.profile-upload-vertical form {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-  }
-  .custom-upload {
+}
+
+.custom-upload {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     margin-bottom: 15px;
-  }
+}
 
-  .upload-label {
+.upload-label {
     font-weight: 600;
     font-size: 14px;
-  }
+}
 
-  .custom-file-label {
+.custom-file-label {
     background-color: #7a1ea1;
     color: #fff;
     padding: 8px 16px;
@@ -959,16 +980,17 @@ p {
     cursor: pointer;
     font-weight: bold;
     display: inline-block;
-  }
-  
-  #file-name {
+}
+
+#file-name {
     font-size: 14px;
     color: white;
-  }
-  
-  .hidden-file-input {
+}
+
+.hidden-file-input {
     display: none;
-  }
+}
+
 .profile-picture {
     width: 50px;
     height: 50px;
@@ -1557,12 +1579,12 @@ select.input.w-select:focus {
 }
 
 .ms-content {
-    flex-direction: column;
+    flex: 1;
+    display: flex;
     justify-content: center;
     align-items: center;
-    width: 55%;
-    padding: 25px;
-    display: flex
+    padding: 3rem;
+    min-width: 300px;
 }
 
 .ms-form-description {
@@ -1615,6 +1637,18 @@ select.input.w-select:focus {
     box-shadow: 0 5px 10px -5px #0000001a
 }
 
+g-recaptcha {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 12px 8px 16px;
+    border: 1px solid #12133140;
+    border-radius: 8px;
+}
+
 .ms-input:hover {
     z-index: 2;
     box-shadow: none;
@@ -1642,7 +1676,9 @@ select.input.w-select:focus {
     width: 100%;
     min-height: 100vh;
     padding: 20px;
+    flex-direction: row;
     line-height: 1.5;
+    overflow: hidden;
     display: flex
 }
 
@@ -1710,9 +1746,10 @@ select.input.w-select:focus {
 
 .form {
     width: 100%;
-    max-width: 700px; /* or whatever you want */
+    max-width: 700px;
+    /* or whatever you want */
     margin: 0 auto;
-  }
+}
 
 .input-label {
     z-index: 2;
@@ -1818,14 +1855,14 @@ select.input.w-select:focus {
 
 .efi-h2 {
     padding-top: 50px;
-  }  
-  
+}
 
-  .efi-ft-09-grid-inner {
+
+.efi-ft-09-grid-inner {
     display: block;
     text-align: center;
-  }
-  
+}
+
 
 .efi-h4 {
     color: #ffffff !important;
@@ -1838,8 +1875,8 @@ select.input.w-select:focus {
     font-size: 16px;
     line-height: 1.7;
     color: #ccc;
-  }
-  
+}
+
 
 .text-span {
     text-align: center;
@@ -1969,7 +2006,7 @@ select.input.w-select:focus {
     width: 100%;
     display: flex;
     justify-content: center;
-  }
+}
 
 .form-block.block {
     background: rgba(255, 255, 255, 0.08);
@@ -2224,7 +2261,7 @@ textarea {
     box-shadow: 0 0 20px rgba(156, 39, 176, 0.3);
     transition: box-shadow 0.3s ease;
     resize: vertical;
-}    
+}
 
 .textarea:focus {
     outline: none;
@@ -2235,18 +2272,22 @@ textarea {
     outline: none;
     box-shadow: 0 0 10px rgba(122, 30, 161, 0.5);
 }
+
 .button-group {
     display: flex;
-    justify-content: center;   /* centers items horizontally */
-    align-items: center;       /* centers items vertically */
+    justify-content: center;
+    /* centers items horizontally */
+    align-items: center;
+    /* centers items vertically */
     gap: 1rem;
     flex-wrap: wrap;
     margin-top: 30px;
-  }
-  
-  
-  .btn {
-    background-color: #7a1ea1; /* Primary brand color - purple */
+}
+
+
+.btn {
+    background-color: #7a1ea1;
+    /* Primary brand color - purple */
     color: white;
     padding: 12px 24px;
     font-size: 16px;
@@ -2256,85 +2297,95 @@ textarea {
     cursor: pointer;
     text-decoration: none;
     transition: background-color 0.3s ease, transform 0.2s ease;
-  }
-  
-  .btn:hover {
-    background-color: #681a8c; /* Darker shade for hover */
+}
+
+.btn:hover {
+    background-color: #681a8c;
+    /* Darker shade for hover */
     transform: translateY(-2px);
-  }
-  
-  /* Save Draft Button (Accent Color) */
-  .draft-btn {
-    background-color: #08aeea; /* Secondary brand color - blue */
-  }
-  .draft-btn:hover {
-    background-color: #0699cc; /* Slightly darker blue */
-  }
-  
-  /* Publish Button (Highlight/Success) */
-  .publish-btn {
-    background-color: #6ecf68; /* A soft green that complements purple/blue */
-  }
-  .publish-btn:hover {
+}
+
+/* Save Draft Button (Accent Color) */
+.draft-btn {
+    background-color: #08aeea;
+    /* Secondary brand color - blue */
+}
+
+.draft-btn:hover {
+    background-color: #0699cc;
+    /* Slightly darker blue */
+}
+
+/* Publish Button (Highlight/Success) */
+.publish-btn {
+    background-color: #6ecf68;
+    /* A soft green that complements purple/blue */
+}
+
+.publish-btn:hover {
     background-color: #57b953;
-  }
-  
-  .cta-group {
+}
+
+.cta-group {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 100px;
     gap: 1.5rem;
-  }
-  
-  .cta-row {
+}
+
+.cta-row {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
-  }
-  
-  /* Base button styling */
-  .cta-button {
-    width: 240px;                      /* ✅ Fixed width */
-    text-align: center;               /* ✅ Center text inside */
-    padding: 16px 0;                  /* ✅ Uniform vertical padding */
+}
+
+/* Base button styling */
+.cta-button {
+    width: 240px;
+    /* ✅ Fixed width */
+    text-align: center;
+    /* ✅ Center text inside */
+    padding: 16px 0;
+    /* ✅ Uniform vertical padding */
     font-size: 20px;
-    color:white;
+    color: white;
     font-weight: 700;
     border-radius: 12px;
     text-decoration: none;
     transition: transform 0.3s, box-shadow 0.3s;
     backdrop-filter: blur(8px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    display: inline-block;           /* Ensures proper box model behavior */
-  }
-  
-  
-  /* Start Writing - Blue glow */
-  .cta-button.primary {
+    display: inline-block;
+    /* Ensures proper box model behavior */
+}
+
+
+/* Start Writing - Blue glow */
+.cta-button.primary {
     background: rgba(8, 174, 234, 0.2);
     color: #08aeea;
     border: 2px solid #08aeea;
-  }
-  
-  .cta-button.primary:hover {
+}
+
+.cta-button.primary:hover {
     transform: translateY(-4px);
     box-shadow: 0 0 20px #08aeea;
-  }
-  
-  /* Featured / Top Users - Purple glow */
-  .cta-button.secondary {
+}
+
+/* Featured / Top Users - Purple glow */
+.cta-button.secondary {
     background: rgba(122, 30, 161, 0.2);
     color: #7a1ea1;
     border: 2px solid #7a1ea1;
-  }
-  
-  .cta-button.secondary:hover {
+}
+
+.cta-button.secondary:hover {
     transform: translateY(-4px);
     box-shadow: 0 0 20px #7a1ea1;
-  }
-  
+}
+
 
 .word-container {
     display: flex;
@@ -2430,7 +2481,6 @@ textarea {
 }
 
 .features-table {
-    border-bottom: 1px solid #e4ebf3;
     padding: 80px 30px;
     position: relative
 }
@@ -2550,8 +2600,8 @@ textarea {
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-  
+}
+
 
 /* Profile picture image */
 .profile-picture {
@@ -2805,9 +2855,9 @@ textarea {
     max-width: 900px;
     display: flex;
     justify-content: center;
-  }
-  
-  
+}
+
+
 
 .flash-message {
     text-align: center;
@@ -3115,8 +3165,158 @@ textarea {
 .highlight-blue {
     color: #08aeea;
     font-weight: bold;
+}
+
+.raised-page {
+    margin-top: -120px;
+    /* Adjust as needed */
+}
+
+footer {
+    padding: 20px 0;
+    /* Padding inside footer (top and bottom) */
+    text-align: center;
+    color: white;
+}
+
+.footer-content a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: white;
+    /* Makes the links white */
+}
+
+.footer-content a:hover {
+    text-decoration: underline;
+    color: #cccccc;
+    /* Light gray on hover for better effect */
+}
+
+.hamburger {
+    display: none;
+}
+
+
+@media (max-width: 991px) {
+
+    /* Show hamburger */
+    .hamburger {
+        display: block;
+        font-size: 1.8rem;
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    /* Hide nav menu by default */
+    .w-nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 1rem;
+        z-index: 1000;
+    }
+
+    /* Show nav menu when active */
+    .w-nav-menu.mobile-active {
+        display: flex;
+    }
+
+    /* Stack links vertically */
+    .nav-menu.w-list-unstyled {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-link,
+    .nav-button-wrapper {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        text-align: left;
+    }
+
+    /* Profile dropdown tweaks */
+    .nav-dropdown-list {
+        position: static;
+        background: rgba(0, 0, 0, 0.8);
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0.5rem 0;
+    }
+
+    .nav-dropdown-toggle {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+@media (max-width: 991px) {
+    h1, .text-block {
+      font-size: 1.6rem;  /* smaller font size */
+      line-height: 1.4;   /* prevent overlap */
+      word-break: break-word; /* ensures long words wrap */
+      text-align: center; /* optional, for centering */
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ms-content {
+      padding: 2rem 1rem;
+    }
+  
+    .ms-form-block {
+      max-width: 350px;
+    }
+  
+    .g-recaptcha {
+      transform: scale(0.95);
+      transform-origin: center;
+    }
+  }
+
+  .ms-image.is-login {
+    display: block; /* default for desktop */
   }
   
-  .raised-page {
-    margin-top: -120px; /* Adjust as needed */
+  @media (max-width: 991px) {
+    .ms-page-wrap {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* ✅ helps keep it vertically balanced */
+      width: 100%;
+    }
+  
+    .ms-content {
+      width: 100%;
+      display: flex;
+      justify-content: center;      /* ✅ center horizontally */
+      align-items: center;
+      transform: translateX(-40px); /* 👈 shift left */
+      padding: 2rem 1rem;
+      box-sizing: border-box;
+    }
+  
+    .ms-form-block {
+      width: 100%;
+      max-width: 400px;             /* ✅ sets form max width */
+      margin: 0 auto;               /* ✅ forces horizontal centering */
+      padding: 0;
+      box-sizing: border-box;
+    }
+  
+    .ms-image.is-login {
+      display: none;
+    }
   }
+  
+  

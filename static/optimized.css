@@ -3160,3 +3160,68 @@ footer {
     text-decoration: underline;
     color: #cccccc; /* Light gray on hover for better effect */
   }
+
+  .hamburger {
+    display: none;
+  }
+  @media (max-width: 991px) {
+    /* Show hamburger */
+    .hamburger {
+      display: block;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+    }
+  
+    /* Hide nav menu by default */
+    .w-nav-menu {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 1rem;
+      z-index: 1000;
+    }
+  
+    /* Show nav menu when active */
+    .w-nav-menu.mobile-active {
+      display: flex;
+    }
+  
+    /* Stack links vertically */
+    .nav-menu.w-list-unstyled {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    .nav-link,
+    .nav-button-wrapper {
+      margin-left: 0;
+      margin-right: 0;
+      width: 100%;
+      text-align: left;
+    }
+  
+    /* Profile dropdown tweaks */
+    .nav-dropdown-list {
+      position: static;
+      background: rgba(0, 0, 0, 0.8);
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0.5rem 0;
+    }
+  
+    .nav-dropdown-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+  

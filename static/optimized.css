@@ -1579,12 +1579,12 @@ select.input.w-select:focus {
 }
 
 .ms-content {
-    flex-direction: column;
+    flex: 1;
+    display: flex;
     justify-content: center;
     align-items: center;
-    width: 55%;
-    padding: 25px;
-    display: flex
+    padding: 3rem;
+    min-width: 300px;
 }
 
 .ms-form-description {
@@ -1676,7 +1676,9 @@ g-recaptcha {
     width: 100%;
     min-height: 100vh;
     padding: 20px;
+    flex-direction: row;
     line-height: 1.5;
+    overflow: hidden;
     display: flex
 }
 
@@ -3194,6 +3196,7 @@ footer {
     display: none;
 }
 
+
 @media (max-width: 991px) {
 
     /* Show hamburger */
@@ -3265,3 +3268,55 @@ footer {
       margin-top: 1rem;
     }
   }
+
+  @media (max-width: 768px) {
+    .ms-content {
+      padding: 2rem 1rem;
+    }
+  
+    .ms-form-block {
+      max-width: 350px;
+    }
+  
+    .g-recaptcha {
+      transform: scale(0.95);
+      transform-origin: center;
+    }
+  }
+
+  .ms-image.is-login {
+    display: block; /* default for desktop */
+  }
+  
+  @media (max-width: 991px) {
+    .ms-page-wrap {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* ✅ helps keep it vertically balanced */
+      width: 100%;
+    }
+  
+    .ms-content {
+      width: 100%;
+      display: flex;
+      justify-content: center;      /* ✅ center horizontally */
+      align-items: center;
+      transform: translateX(-40px); /* 👈 shift left */
+      padding: 2rem 1rem;
+      box-sizing: border-box;
+    }
+  
+    .ms-form-block {
+      width: 100%;
+      max-width: 400px;             /* ✅ sets form max width */
+      margin: 0 auto;               /* ✅ forces horizontal centering */
+      padding: 0;
+      box-sizing: border-box;
+    }
+  
+    .ms-image.is-login {
+      display: none;
+    }
+  }
+  
+  

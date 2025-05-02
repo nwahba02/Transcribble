@@ -1628,6 +1628,18 @@ select.input.w-select:focus {
     box-shadow: 0 5px 10px -5px #0000001a
 }
 
+g-recaptcha {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px 12px 8px 16px;
+    border: 1px solid #12133140;
+    border-radius: 8px;
+}
+
 .ms-input:hover {
     z-index: 2;
     box-shadow: none;
@@ -3133,120 +3145,6 @@ textarea {
     margin-top: -120px; /* Adjust as needed */
   }
 
-  @media (max-width: 768px) {
-    .container,
-    .container-regular,
-    .container-5,
-    .container-2,
-    .container-3,
-    .container-6,
-    .container-drafts {
-        padding: 20px;
-        max-width: 95%;
-    }
-
-    .hero-wrapper-two {
-        max-width: 90%;
-    }
-
-    .nav-menu {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .nav-link {
-        margin: 10px 0;
-    }
-
-    .follow-counts-inline {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .button,
-    .button-4,
-    .button-primary-4,
-    .button-primary-login {
-        width: 100%;
-    }
-
-    .user-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .team-slide-wrapper {
-        max-width: 100%;
-    }
-}
-
-
-@media (max-width: 480px) {
-    h1, .h1, .h1-small {
-        font-size: 28px;
-    }
-
-    h2, .h2-small {
-        font-size: 22px;
-    }
-
-    p, .paragraph, .paragraph-read {
-        font-size: 15px;
-    }
-
-    .container,
-    .container-regular,
-    .container-5,
-    .container-2,
-    .container-3,
-    .container-6,
-    .container-drafts {
-        padding: 10px;
-        max-width: 100%;
-    }
-
-    .navbar-no-shadow {
-        padding: 5px 15px;
-    }
-
-    .nav-menu {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .nav-link {
-        font-size: 14px;
-        margin: 5px 0;
-    }
-
-    .hero-wrapper-two {
-        max-width: 100%;
-        padding: 0 10px;
-    }
-
-    .follow-counts-inline {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .user-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .cta-button {
-        width: 100%;
-    }
-
-    .profile-container {
-        width: 100%;
-        padding: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .navbar-no-shadow {
-        padding: 5px 15px;
-    }
-}
 footer {
     padding: 20px 0; /* Padding inside footer (top and bottom) */
     text-align: center;
@@ -3262,4 +3160,3 @@ footer {
     text-decoration: underline;
     color: #cccccc; /* Light gray on hover for better effect */
   }
-  

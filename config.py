@@ -1,6 +1,7 @@
 import os
-import os
+from dotenv import load_dotenv
 
+load_dotenv()
 class Config:
     # Flask secret key
     SECRET_KEY = os.getenv('SECRET_KEY')
@@ -18,7 +19,11 @@ class Config:
     MAIL_PORT = int(os.getenv("MAIL_PORT", 465))
     MAIL_USERNAME = os.getenv("MAIL_USERNAME")
     MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
+
     MAIL_USE_TLS = False
     MAIL_USE_SSL = True
+
+    RECAPTCHA_SITE_KEY = os.getenv('RECAPTCHA_SITE_KEY')
+    RECAPTCHA_SECRET_KEY = os.getenv('RECAPTCHA_SECRET_KEY')
 
     WTF_CSRF_ENABLED = True

@@ -14,16 +14,6 @@
     <div class="ms-content">
       <div class="ms-form-block w-form">
 
-        <!-- Flash messages for login errors or successes -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        <ul class="flashes">
-          {% for category, message in messages %}
-          <li class="{{ category }}">{{ message }}</li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        {% endwith %}
 
         <form id="login-form" method="POST" action="{{ url_for('login') }}" class="ms-form">
           <!-- 🔐 CSRF Token -->
@@ -53,6 +43,18 @@
 
           <!-- Log in Button -->
           <input type="submit" class="ms-button is-form w-button" value="Log in" />
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+          <ul class="flashes">
+            {% for category, message in messages %}
+            {% if category == 'login_error' %}
+            <li class="{{ category }}" style="color: red; font-weight: bold;">{{ message }}</li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% endwith %}
 
           <!-- Signup Link -->
           <div class="ms-space _20"></div>

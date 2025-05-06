@@ -33,8 +33,7 @@ def login():
         result = response.json()
 
         if not result.get('success'):
-            flash('reCAPTCHA failed. Please try again.', 'danger')
-            return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
+            flash('reCAPTCHA failed. Please try again.', 'login_error')
 
         # Continue with login logic
         email = request.form['email']
@@ -47,7 +46,7 @@ def login():
             session['is_admin'] = user['is_admin']
             return redirect(url_for('home'))
         else:
-            flash('Invalid email or password', 'danger')
+            flash('Invalid email or password', 'login_error')
 
     return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
 
@@ -64,7 +63,8 @@ def register():
 
         # Check for duplicate email or username
         if get_user_by_email(email) or get_user_by_username(username):
-            flash("Username or email already exists. Please choose a different one.", "error")
+            print("⚠️ Duplicate found!")  # Debug line
+            flash("Username or email already exists. Please choose a different one.", "register_error")
             return redirect(url_for('register'))
 
         # ✅ Secure: hash the password before storing
@@ -72,8 +72,6 @@ def register():
 
         # Save user
         add_user(first_name, last_name, username, email, hashed_pw)
-
-        flash("Account created successfully! You may now log in.", "success")
         return redirect(url_for('login'))
 
     return render_template('register.html')
@@ -783,7 +781,7 @@ def password_reset():
             session['reset_email'] = email  # Store email in session for verification
             return redirect(url_for('reset_confirmation'))
         else:
-            flash("Email not found.", "danger")
+            flash("Email not found.", "reset_error")
     return render_template('PasswordReset.html')
 
 
@@ -792,16 +790,26 @@ def reset_confirmation():
     if request.method == 'POST':
         email = session.get('reset_email')
         entered_code = request.form.get('code')
-        new_password = request.form.get('password')  # ✅ Get new password from form
+        new_password = request.form.get('password')
+        confirm_password = request.form.get('confirm_password')
 
-        if verify_reset_code(email, entered_code):  # ✅ Check if code matches
-            update_password(email, new_password)  # ✅ Call function to update password
-            flash("Password reset successful. You can now log in with your new password.", "success")
-            return redirect(url_for('reset_success'))
-        else:
-            flash("Invalid code. Please try again.", "danger")
-    
+        # Check if the code is correct
+        if not verify_reset_code(email, entered_code):
+            flash("Invalid code. Please try again.", "reset_confirm_error")
+            return redirect(url_for('reset_confirmation'))
+
+        # Check if passwords match
+        if new_password != confirm_password:
+            flash("Passwords do not match.", "reset_confirm_error")
+            return redirect(url_for('reset_confirmation'))
+
+        # All good – update password
+        update_password(email, new_password)
+        flash("Password reset successful. You can now log in with your new password.", "success")
+        return redirect(url_for('reset_success'))
+
     return render_template('ResetConfirmation.html')
+
 
 
 @app.route('/reset-success', methods=['GET', 'POST'])

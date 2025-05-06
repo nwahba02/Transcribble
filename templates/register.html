@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html data-wf-domain="register-22ed9f.webflow.io" data-wf-page="6709850442dce035f0dd50cf" data-wf-site="6709850242dce035f0dd4f0f" data-wf-status="1">
+<html data-wf-domain="register-22ed9f.webflow.io" data-wf-page="6709850442dce035f0dd50cf"
+  data-wf-site="6709850242dce035f0dd4f0f" data-wf-status="1">
 
 <head>
   <meta charset="utf-8" />
@@ -26,7 +27,8 @@
             <div class="ms-form-block w-form">
 
               <!-- ✅ REGISTER FORM START -->
-              <form id="wf-form-Signup-Form-Two" name="wf-form-Signup-Form-Two" method="POST" action="{{ url_for('register') }}" class="ms-form">
+              <form id="wf-form-Signup-Form-Two" name="wf-form-Signup-Form-Two" method="POST"
+                action="{{ url_for('register') }}" class="ms-form">
                 <!-- ✅ CSRF TOKEN -->
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -36,31 +38,36 @@
                 <!-- First Name -->
                 <div>
                   <label for="First-Name" class="ms-input-label">First Name</label>
-                  <input class="ms-input w-input" maxlength="256" name="first_name" placeholder="e.g. Anthony" type="text" id="First-Name" required />
+                  <input class="ms-input w-input" maxlength="256" name="first_name" placeholder="e.g. Anthony"
+                    type="text" id="First-Name" required />
                 </div>
 
                 <!-- Last Name -->
                 <div>
                   <label for="Last-Name" class="ms-input-label">Last Name</label>
-                  <input class="ms-input w-input" maxlength="256" name="last_name" placeholder="e.g. Alvarez" type="text" id="Last-Name" required />
+                  <input class="ms-input w-input" maxlength="256" name="last_name" placeholder="e.g. Alvarez"
+                    type="text" id="Last-Name" required />
                 </div>
-                
+
                 <!-- Username -->
                 <div>
                   <label for="Name" class="ms-input-label">Username</label>
-                  <input class="ms-input w-input" maxlength="256" name="Name" placeholder="e.g. AnthonyA419" type="text" id="Name" required />
+                  <input class="ms-input w-input" maxlength="256" name="Name" placeholder="e.g. AnthonyA419" type="text"
+                    id="Name" required />
                 </div>
 
                 <!-- Email -->
                 <div>
                   <label for="Email-Two" class="ms-input-label">Email Address</label>
-                  <input class="ms-input w-input" maxlength="256" name="Email-Two-2" placeholder="e.g. anthony.alvarez@gmail.com" type="email" id="Email-Two-2" required />
+                  <input class="ms-input w-input" maxlength="256" name="Email-Two-2"
+                    placeholder="e.g. anthony.alvarez@gmail.com" type="email" id="Email-Two-2" required />
                 </div>
 
                 <!-- Password -->
                 <div>
                   <label for="Password-Two" class="ms-input-label">Password</label>
-                  <input class="ms-input w-input" maxlength="256" name="Password-Two-2" placeholder="⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕" type="password" id="Password-Two-2" required />
+                  <input class="ms-input w-input" maxlength="256" name="Password-Two-2" placeholder="⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕ ⁕"
+                    type="password" id="Password-Two-2" required />
                 </div>
 
                 <!-- Terms and Conditions -->
@@ -76,6 +83,18 @@
                 <div class="ms-space _20"></div>
                 <input type="submit" data-wait="Please wait..." class="ms-button is-form w-button" value="Submit" />
 
+                <!-- ✅ Flash messages for register errors only -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <ul class="flashes">
+                  {% for category, message in messages %}
+                  {% if category == 'register_error' %}
+                  <li class="{{ category }}">{{ message }}</li>
+                  {% endif %}
+                  {% endfor %}
+                </ul>
+                {% endif %}
+                {% endwith %}
                 <!-- Already have account -->
                 <div class="ms-space _20"></div>
                 <div>Already have an account? <a href="{{ url_for('login') }}" class="ms-link">Login here</a></div>

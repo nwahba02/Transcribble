@@ -3325,5 +3325,13 @@ footer {
       display: none;
     }
   }
-  
+  .flashes {
+    list-style: none;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .register_error {
+    color: red;
+    font-weight: bold;
+  }
   

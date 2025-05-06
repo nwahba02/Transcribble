@@ -37,6 +37,7 @@
 
                         <div class="spacer-20"></div>
                         <h1 class="h1-small">Step Two - Set Your Title and Description</h1>
+                        <h1 class="h2-small">You will not be able to modify these entries later.</h1>
                         <div class="spacer-10"></div>
 
                         <!-- Title Input -->
@@ -52,6 +53,15 @@
                             <textarea class="input w-input" maxlength="5000" name="description"
                                 placeholder="Your description..." id="description" required></textarea>
                         </div>
+
+                        <!-- Flash Messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="flash-message {{ category }}">{{ message }}</div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
 
                         <!-- Button to Proceed to Next Step -->
                         <input type="submit" data-wait="Please wait..." class="button-step1 in-form w-button"

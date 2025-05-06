@@ -134,22 +134,23 @@ def step1():
 
 
 @app.route('/step2', methods=['GET'])
+@app.route('/step2', methods=['GET'])
 def step2():
     if 'user_id' not in session:
-        return redirect(url_for('login'))  # Ensure the user is logged in
+        return redirect(url_for('login'))
 
-    session['came_from_step1_or_2'] = True  # Mark that we are coming from Step 2
-
+    session['came_from_step1_or_2'] = True
     title = request.args.get('title')
     description = request.args.get('description')
 
+    # ✅ Profanity check for title & description
     if title and description:
-        # 🔐 Sanitize both inputs before storing in session
-        clean_title = bleach.clean(title, tags=[], strip=True)
-        clean_description = bleach.clean(description, tags=[], strip=True)
+        if profanity.contains_profanity(title) or profanity.contains_profanity(description):
+            flash("Your title or description contains inappropriate language. Please revise.", "error")
+            return render_template('step2.html')
 
-        session['title'] = clean_title
-        session['description'] = clean_description
+        session['title'] = title
+        session['description'] = description
         return redirect(url_for('step3'))
 
     return render_template('step2.html')
@@ -186,9 +187,8 @@ def step3():
 
         if save_story_flag:
             words_used = sum(1 for word in words if word.lower() in content.lower())
-            min_char_limit = 500
-            if len(content.strip()) < min_char_limit:
-                flash(f"Your story must be at least {min_char_limit} characters long.", "error")
+            if len(content) < 300:
+                flash(f"Your story must be at least 500 characters long.", "error")
                 return render_template('step3.html', content=raw_content, words=words)
 
             if profanity.contains_profanity(content):
@@ -197,7 +197,7 @@ def step3():
 
             if words_used < 10:
                 response["status"] = "error"
-                response["message"] = f"You must use all 10 AI words in your story before submitting!"
+                response["message"] = f"You must use all ten generated words in your story before submitting!"
                 flash(response["message"], "error")
                 return render_template('step3.html', content=raw_content, words=words)
 
@@ -361,16 +361,17 @@ def edit_review(review_id):
         return "Unauthorized", 403
 
     if request.method == 'POST':
-        raw_comment = request.form['comment']
-        clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+        new_comment = request.form['comment']
+        if profanity.contains_profanity(new_comment):
+            flash("Your edited comment contains inappropriate language. Please revise.", "error")
+            return redirect(request.referrer or url_for('read', story_id=review['story_id']))
+    
+    update_query = "UPDATE reviews SET comment = %s WHERE id = %s"
+    cursor.execute(update_query, (new_comment, review_id))
+    db_connection.commit()
+    
+    return redirect(request.referrer or url_for('read', story_id=review['story_id']))
 
-        update_query = "UPDATE reviews SET comment = %s WHERE id = %s"
-        cursor.execute(update_query, (clean_comment, review_id))
-        db_connection.commit()
-
-        return redirect(request.referrer or url_for('read', story_id=review['story_id']))
-
-    return render_template('edit_review.html', review=review)
 
 @app.route('/delete_review/<int:review_id>', methods=['POST'])
 def delete_review(review_id):
@@ -399,11 +400,14 @@ def leave_review(story_id):
         data = request.form
 
     user_id = session['user_id']
-    raw_comment = data.get('comment')
-    clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+    comment = data.get('comment')
     rating = data.get('rating')
 
-    add_review(user_id, story_id, clean_comment, rating)
+    if profanity.contains_profanity(comment):
+        flash("Your comment contains inappropriate language. Please revise.", "comment_error")
+        return redirect(url_for('read', story_id=story_id))
+
+    add_review(user_id, story_id, comment, rating)
     return redirect(url_for('read', story_id=story_id))
 
 
@@ -415,13 +419,15 @@ def reply_to_review(story_id, parent_review_id):
         data = request.form
 
     user_id = session['user_id']
-    raw_comment = data.get('comment')
-    clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+    comment = data.get('comment')
     rating = data.get('rating')
 
-    add_review(user_id, story_id, clean_comment, rating, parent_review_id)
+    if profanity.contains_profanity(comment):
+        flash("Your reply contains inappropriate language. Please revise.", "reply_error")
+        return redirect(url_for('read', story_id=story_id))
+    
+    add_review(user_id, story_id, comment, rating, parent_review_id)
     return redirect(url_for('read', story_id=story_id))
-
 
 
 UPLOAD_FOLDER = os.path.join('static', 'uploads')

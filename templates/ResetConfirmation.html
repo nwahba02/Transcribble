@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
     <title>Reset Confirmation</title>
-    <link
-        href="https://cdn.prod.website-files.com/679bd90765dae834dc8d6dc9/css/matthews-marvelous-site-53c6c6.webflow.a1f0ef2a4.css"
-        rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body class="raised-page">
@@ -22,17 +20,17 @@
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <div class="input-wrapper">
-                    <label for="code" class="input-label">6-digit Code</label>
+                    <label for="code" class="input-label-rte">6-digit Code</label>
                     <input class="input w-input" type="text" name="code" id="code" maxlength="6" placeholder="Enter code" required />
                 </div>
 
                 <div class="input-wrapper">
-                    <label for="password" class="input-label">New Password</label>
+                    <label for="password" class="input-label-rte">New Password</label>
                     <input class="input w-input" type="password" name="password" id="password" placeholder="Enter new password" minlength="8" required />
                 </div>
 
                 <div class="input-wrapper">
-                    <label for="confirm-password" class="input-label">Confirm Password</label>
+                    <label for="confirm-password" class="input-label-rte">Confirm Password</label>
                     <input class="input w-input" type="password" name="confirm_password" id="confirm-password" placeholder="Confirm new password" minlength="8" required />
                 </div>
 

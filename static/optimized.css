@@ -1467,6 +1467,13 @@ select.input.w-select:focus {
     outline: none;
 }
 
+.wrap-utility {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
 
 .wrap_content-center {
     text-align: center;

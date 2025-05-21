@@ -1058,6 +1058,8 @@ p {
     margin-top: 0;
     margin-bottom: 0;
     padding: 3px 10px;
+    word-wrap: break-word;
+    white-space: normal;
     font-weight: 300;
     color: #5a3d8d;
     /* darker purple for readable contrast */
@@ -3333,5 +3335,61 @@ footer {
   .register_error {
     color: red;
     font-weight: bold;
+  }
+
+  @media (max-width: 480px) {
+    .h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      word-break: break-word;
+      text-align: center;
+      padding: 0 10px; /* optional padding for spacing */
+    }
+  }
+  
+  
+
+  @media (max-width: 768px) {
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .h4 {
+      font-size: 22px;
+      word-break: break-word;
+    }
+  }
+  @media (max-width: 480px) {
+    .button-primary-6 {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .company-profile {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20px;
+    }
+  
+    .title-category-wrapper {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .h4 {
+      font-size: 20px;
+      word-break: normal;
+      overflow-wrap: break-word;
+      white-space: normal;
+      width: 100%;
+      display: block;
+    }
   }
   

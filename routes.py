@@ -63,7 +63,6 @@ def register():
 
         # Check for duplicate email or username
         if get_user_by_email(email) or get_user_by_username(username):
-            print("⚠️ Duplicate found!")  # Debug line
             flash("Username or email already exists. Please choose a different one.", "register_error")
             return redirect(url_for('register'))
 

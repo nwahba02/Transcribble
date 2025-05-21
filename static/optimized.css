@@ -63,7 +63,11 @@ body {
     overscroll-behavior: none;
     /* Prevent rubber-band scroll bounce */
     scroll-behavior: smooth;
+}
 
+/* ✅ Add this right below */
+html {
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
 }
 
 .page-content {
@@ -3645,3 +3649,15 @@ footer {
     }
   }
   
+  @media (max-width: 768px) {
+  body {
+    background-attachment: scroll !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll !important;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%) !important;
+  }
+}

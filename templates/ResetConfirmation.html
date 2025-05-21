@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
     <title>Reset Confirmation</title>
-    <link
-        href="https://cdn.prod.website-files.com/679bd90765dae834dc8d6dc9/css/matthews-marvelous-site-53c6c6.webflow.a1f0ef2a4.css"
-        rel="stylesheet" type="text/css" />
+    <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
 </head>
 
 <body class="raised-page">
@@ -16,53 +14,49 @@
             <p class="paragraph">Please enter your 6-digit code. Then create and confirm your new password.</p>
             <div class="spacer-10"></div>
 
+
             <!-- ✅ Form with CSRF token -->
-            <form action="{{ url_for('reset_confirmation') }}" method="POST" onsubmit="return validatePasswords()">
-                <!-- 🔐 CSRF Token -->
+            <form action="{{ url_for('reset_confirmation') }}" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                 <div class="input-wrapper">
-                    <label for="code" class="input-label">6-digit Code</label>
-                    <input class="input w-input" type="text" name="code" id="code" maxlength="6" placeholder="Enter code" required />
+                    <label for="code" class="input-label-rte">6-digit Code</label>
+                    <input class="input w-input" type="text" name="code" id="code" maxlength="6"
+                        placeholder="Enter code" required />
                 </div>
 
                 <div class="input-wrapper">
-                    <label for="password" class="input-label">New Password</label>
-                    <input class="input w-input" type="password" name="password" id="password" placeholder="Enter new password" minlength="8" required />
+                    <label for="password" class="input-label-rte">New Password</label>
+                    <input class="input w-input" type="password" name="password" id="password"
+                        placeholder="Enter new password" minlength="8" required />
                 </div>
 
                 <div class="input-wrapper">
-                    <label for="confirm-password" class="input-label">Confirm Password</label>
-                    <input class="input w-input" type="password" name="confirm_password" id="confirm-password" placeholder="Confirm new password" minlength="8" required />
-                </div>
-
-                <div id="password-error" style="color: red; display: none; margin-top: 5px;">
-                    Passwords do not match!
+                    <label for="confirm-password" class="input-label-rte">Confirm Password</label>
+                    <input class="input w-input" type="password" name="confirm_password" id="confirm-password"
+                        placeholder="Confirm new password" minlength="8" required />
                 </div>
 
                 <div class="spacer-10"></div>
                 <input type="submit" class="button in-form w-button" value="Verify Code & Reset Password" />
+                <!-- ✅ Flash messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <ul class="flashes">
+                    {% for category, message in messages %}
+                    {% if category == 'reset_confirm_error' %}
+                    <li class="{{ category }}" style="color:red; font-weight:bold;">{{ message }}</li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% endwith %}
             </form>
 
             <div class="spacer-15"></div>
-            <a href="{{ url_for('login') }}">Back to login</a>
+            <a href="{{ url_for('login') }}" class="ms-link is-forgot">Back to login</a>
         </div>
     </div>
-
-    <script>
-        function validatePasswords() {
-            let password = document.getElementById("password").value;
-            let confirmPassword = document.getElementById("confirm-password").value;
-            let errorDiv = document.getElementById("password-error");
-
-            if (password !== confirmPassword) {
-                errorDiv.style.display = "block";
-                return false;
-            } else {
-                errorDiv.style.display = "none";
-                return true;
-            }
-        }
-    </script>
 </body>
+
 </html>

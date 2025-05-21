@@ -7,6 +7,7 @@
     <title>TranScribble - Write A Story (3)</title>
     <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='png/small_logo.png') }}">
     <link href="{{ url_for('static', filename='optimized.css') }}" rel="stylesheet" type="text/css" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body>
@@ -38,11 +39,11 @@
                 <div class="input-wrapper">
                     <div class="input-label_top">
                         Below are the list of words that are generated based on your selections in Step One. Be sure to include all of them before you publish your story!
-                        Use the "Check" button to keep track of how many words you've used. You may return to the previous steps to view/modify your story selections.
+                        Use the "Check" button to keep track of how many words you've used.
                     </div>
                     <div class="spacer-10"></div>
                     <div class="input-label_top">
-                        CAUTION - any modifications made in Step One will reset the current word list and all story progress will be reset!
+                        CAUTION - Navigating away from this page might cause you to lose any progress! Click the "Save Draft" button to save your work.
                     </div>
                     <div class="word-container">
                         <div class="column">
@@ -64,16 +65,12 @@
 
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
-                    <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content"
-                        placeholder="Start writing your story here..." required>
-                        {% if content %}{{ content }}{% endif %}
-                    </textarea>
+                    <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content" placeholder="Start writing your story here..." required>{{ content | default('') }}</textarea>
                 </div>
 
                 <!-- Save Draft and Submit Story Buttons -->
                 <div style="width: 100%; display: flex; justify-content: center;">
                     <div class="button-group">
-                        <a href="{{ url_for('step2') }}" class="btn">Go Back</a>
                         <button type="submit" name="save_draft" value="true" class="btn draft-btn">Save Draft</button>
                         <button type="submit" name="save_story" value="true" class="btn draft-btn">Publish</button>
                     </div>
@@ -93,7 +90,7 @@
     </div>
 
     {% include 'footer.html' %}
-    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
 </body>
 
 </html>

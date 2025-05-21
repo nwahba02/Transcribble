@@ -156,15 +156,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
   checkWordsBtn.addEventListener("click", function () {
     const storyText = storyInput.value.trim();
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
     console.log("✅ Sending story to backend:", storyText);
 
     fetch('/check-words', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken
+      },
       body: JSON.stringify({ story: storyText })
     })
-      .then(response => response.json())
+      .then(response => {
+        if (!response.ok) throw new Error(`Server returned ${response.status}`);
+        return response.json();
+      })
       .then(data => {
         console.log("✅ Server Response:", data);
 
@@ -189,6 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   });
 });
+
 
 document.getElementById("publishStoryBtn").addEventListener("click", function(event) {
   const storyText = document.getElementById("storyInput").value.trim();

@@ -33,8 +33,7 @@ def login():
         result = response.json()
 
         if not result.get('success'):
-            flash('reCAPTCHA failed. Please try again.', 'danger')
-            return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
+            flash('reCAPTCHA failed. Please try again.', 'login_error')
 
         # Continue with login logic
         email = request.form['email']
@@ -47,7 +46,7 @@ def login():
             session['is_admin'] = user['is_admin']
             return redirect(url_for('home'))
         else:
-            flash('Invalid email or password', 'danger')
+            flash('Invalid email or password', 'login_error')
 
     return render_template('login.html', site_key=Config.RECAPTCHA_SITE_KEY)
 
@@ -64,7 +63,8 @@ def register():
 
         # Check for duplicate email or username
         if get_user_by_email(email) or get_user_by_username(username):
-            flash("Username or email already exists. Please choose a different one.", "error")
+            print("⚠️ Duplicate found!")  # Debug line
+            flash("Username or email already exists. Please choose a different one.", "register_error")
             return redirect(url_for('register'))
 
         # ✅ Secure: hash the password before storing
@@ -72,8 +72,6 @@ def register():
 
         # Save user
         add_user(first_name, last_name, username, email, hashed_pw)
-
-        flash("Account created successfully! You may now log in.", "success")
         return redirect(url_for('login'))
 
     return render_template('register.html')
@@ -134,22 +132,23 @@ def step1():
 
 
 @app.route('/step2', methods=['GET'])
+@app.route('/step2', methods=['GET'])
 def step2():
     if 'user_id' not in session:
-        return redirect(url_for('login'))  # Ensure the user is logged in
+        return redirect(url_for('login'))
 
-    session['came_from_step1_or_2'] = True  # Mark that we are coming from Step 2
-
+    session['came_from_step1_or_2'] = True
     title = request.args.get('title')
     description = request.args.get('description')
 
+    # ✅ Profanity check for title & description
     if title and description:
-        # 🔐 Sanitize both inputs before storing in session
-        clean_title = bleach.clean(title, tags=[], strip=True)
-        clean_description = bleach.clean(description, tags=[], strip=True)
+        if profanity.contains_profanity(title) or profanity.contains_profanity(description):
+            flash("Your title or description contains inappropriate language. Please revise.", "error")
+            return render_template('step2.html')
 
-        session['title'] = clean_title
-        session['description'] = clean_description
+        session['title'] = title
+        session['description'] = description
         return redirect(url_for('step3'))
 
     return render_template('step2.html')
@@ -186,9 +185,8 @@ def step3():
 
         if save_story_flag:
             words_used = sum(1 for word in words if word.lower() in content.lower())
-            min_char_limit = 500
-            if len(content.strip()) < min_char_limit:
-                flash(f"Your story must be at least {min_char_limit} characters long.", "error")
+            if len(content) < 300:
+                flash(f"Your story must be at least 500 characters long.", "error")
                 return render_template('step3.html', content=raw_content, words=words)
 
             if profanity.contains_profanity(content):
@@ -197,7 +195,7 @@ def step3():
 
             if words_used < 10:
                 response["status"] = "error"
-                response["message"] = f"You must use all 10 AI words in your story before submitting!"
+                response["message"] = f"You must use all ten generated words in your story before submitting!"
                 flash(response["message"], "error")
                 return render_template('step3.html', content=raw_content, words=words)
 
@@ -361,16 +359,17 @@ def edit_review(review_id):
         return "Unauthorized", 403
 
     if request.method == 'POST':
-        raw_comment = request.form['comment']
-        clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+        new_comment = request.form['comment']
+        if profanity.contains_profanity(new_comment):
+            flash("Your edited comment contains inappropriate language. Please revise.", "error")
+            return redirect(request.referrer or url_for('read', story_id=review['story_id']))
+    
+    update_query = "UPDATE reviews SET comment = %s WHERE id = %s"
+    cursor.execute(update_query, (new_comment, review_id))
+    db_connection.commit()
+    
+    return redirect(request.referrer or url_for('read', story_id=review['story_id']))
 
-        update_query = "UPDATE reviews SET comment = %s WHERE id = %s"
-        cursor.execute(update_query, (clean_comment, review_id))
-        db_connection.commit()
-
-        return redirect(request.referrer or url_for('read', story_id=review['story_id']))
-
-    return render_template('edit_review.html', review=review)
 
 @app.route('/delete_review/<int:review_id>', methods=['POST'])
 def delete_review(review_id):
@@ -399,11 +398,14 @@ def leave_review(story_id):
         data = request.form
 
     user_id = session['user_id']
-    raw_comment = data.get('comment')
-    clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+    comment = data.get('comment')
     rating = data.get('rating')
 
-    add_review(user_id, story_id, clean_comment, rating)
+    if profanity.contains_profanity(comment):
+        flash("Your comment contains inappropriate language. Please revise.", "comment_error")
+        return redirect(url_for('read', story_id=story_id))
+
+    add_review(user_id, story_id, comment, rating)
     return redirect(url_for('read', story_id=story_id))
 
 
@@ -415,13 +417,15 @@ def reply_to_review(story_id, parent_review_id):
         data = request.form
 
     user_id = session['user_id']
-    raw_comment = data.get('comment')
-    clean_comment = bleach.clean(raw_comment, tags=[], strip=True)
+    comment = data.get('comment')
     rating = data.get('rating')
 
-    add_review(user_id, story_id, clean_comment, rating, parent_review_id)
+    if profanity.contains_profanity(comment):
+        flash("Your reply contains inappropriate language. Please revise.", "reply_error")
+        return redirect(url_for('read', story_id=story_id))
+    
+    add_review(user_id, story_id, comment, rating, parent_review_id)
     return redirect(url_for('read', story_id=story_id))
-
 
 
 UPLOAD_FOLDER = os.path.join('static', 'uploads')
@@ -777,7 +781,7 @@ def password_reset():
             session['reset_email'] = email  # Store email in session for verification
             return redirect(url_for('reset_confirmation'))
         else:
-            flash("Email not found.", "danger")
+            flash("Email not found.", "reset_error")
     return render_template('PasswordReset.html')
 
 
@@ -786,16 +790,26 @@ def reset_confirmation():
     if request.method == 'POST':
         email = session.get('reset_email')
         entered_code = request.form.get('code')
-        new_password = request.form.get('password')  # ✅ Get new password from form
+        new_password = request.form.get('password')
+        confirm_password = request.form.get('confirm_password')
 
-        if verify_reset_code(email, entered_code):  # ✅ Check if code matches
-            update_password(email, new_password)  # ✅ Call function to update password
-            flash("Password reset successful. You can now log in with your new password.", "success")
-            return redirect(url_for('reset_success'))
-        else:
-            flash("Invalid code. Please try again.", "danger")
-    
+        # Check if the code is correct
+        if not verify_reset_code(email, entered_code):
+            flash("Invalid code. Please try again.", "reset_confirm_error")
+            return redirect(url_for('reset_confirmation'))
+
+        # Check if passwords match
+        if new_password != confirm_password:
+            flash("Passwords do not match.", "reset_confirm_error")
+            return redirect(url_for('reset_confirmation'))
+
+        # All good – update password
+        update_password(email, new_password)
+        flash("Password reset successful. You can now log in with your new password.", "success")
+        return redirect(url_for('reset_success'))
+
     return render_template('ResetConfirmation.html')
+
 
 
 @app.route('/reset-success', methods=['GET', 'POST'])

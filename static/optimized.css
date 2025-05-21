@@ -1467,6 +1467,13 @@ select.input.w-select:focus {
     outline: none;
 }
 
+.wrap-utility {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
 
 .wrap_content-center {
     text-align: center;
@@ -3318,5 +3325,13 @@ footer {
       display: none;
     }
   }
-  
+  .flashes {
+    list-style: none;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .register_error {
+    color: red;
+    font-weight: bold;
+  }
   

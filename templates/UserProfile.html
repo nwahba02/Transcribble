@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-72RNVBZTD6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-72RNVBZTD6');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TranScribble - Profile Page</title>
@@ -26,17 +35,17 @@
     </div>
 
     {% if user['id'] != current_user_id %}
-      {% if is_following %}
-        <form action="{{ url_for('unfollow_user', followed_id=user['id']) }}" method="POST">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="button-4 w-button">FOLLOWED</button>
-        </form>
-      {% else %}
-        <form action="{{ url_for('follow_user', followed_id=user['id']) }}" method="POST">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="button-4 w-button">FOLLOW</button>
-        </form>
-      {% endif %}
+    {% if is_following %}
+    <form action="{{ url_for('unfollow_user', followed_id=user['id']) }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="button-4 w-button">FOLLOWED</button>
+    </form>
+    {% else %}
+    <form action="{{ url_for('follow_user', followed_id=user['id']) }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="button-4 w-button">FOLLOW</button>
+    </form>
+    {% endif %}
     {% endif %}
 
     <div class="combine-container-medium">
@@ -59,28 +68,29 @@
           </div>
           <div class="combine-faq1_answer">
             {% if stories %}
-              <ul>
-                {% for story in stories %}
-                <li>
-                  <h3>{{ story['title'] }}</h3>
-                  <p>{{ story['description'] }}</p>
-                  <p><strong>Difficulty:</strong> {{ story['difficulty'] }}</p>
-                  <p><strong>Genre:</strong> {{ story['genre'] }}</p>
-                  <div class="button-container-left">
-                    <a href="{{ url_for('read', story_id=story['id']) }}" class="read-link">Read</a>
-                    {% if session['user_id'] == user['id'] %}
-                      <form action="{{ url_for('delete_story', story_id=story['id']) }}" method="POST" style="display:inline;">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <a href="#" class="delete-link"
-                          onclick="if(confirm('Are you sure you want to delete this story?')) { this.closest('form').submit(); } return false;">Delete</a>
-                      </form>
-                    {% endif %}
-                  </div>
-                </li>
-                {% endfor %}
-              </ul>
+            <ul>
+              {% for story in stories %}
+              <li>
+                <h3>{{ story['title'] }}</h3>
+                <p>{{ story['description'] }}</p>
+                <p><strong>Difficulty:</strong> {{ story['difficulty'] }}</p>
+                <p><strong>Genre:</strong> {{ story['genre'] }}</p>
+                <div class="button-container-left">
+                  <a href="{{ url_for('read', story_id=story['id']) }}" class="read-link">Read</a>
+                  {% if session['user_id'] == user['id'] %}
+                  <form action="{{ url_for('delete_story', story_id=story['id']) }}" method="POST"
+                    style="display:inline;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <a href="#" class="delete-link"
+                      onclick="if(confirm('Are you sure you want to delete this story?')) { this.closest('form').submit(); } return false;">Delete</a>
+                  </form>
+                  {% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
             {% else %}
-              <p>No stories submitted yet.</p>
+            <p>No stories submitted yet.</p>
             {% endif %}
           </div>
         </div>
@@ -100,13 +110,13 @@
           </div>
           <div class="combine-faq1_answer">
             {% if followers %}
-              <ol class="list-2 w-list-unstyled">
-                {% for follower in followers %}
-                  <li>{{ follower['username'] }}</li>
-                {% endfor %}
-              </ol>
+            <ol class="list-2 w-list-unstyled">
+              {% for follower in followers %}
+              <li>{{ follower['username'] }}</li>
+              {% endfor %}
+            </ol>
             {% else %}
-              <p>No followers yet.</p>
+            <p>No followers yet.</p>
             {% endif %}
           </div>
         </div>
@@ -117,13 +127,13 @@
           </div>
           <div class="combine-faq1_answer">
             {% if following %}
-              <ol class="list-2 w-list-unstyled">
-                {% for follow in following %}
-                  <li>{{ follow['username'] }}</li>
-                {% endfor %}
-              </ol>
+            <ol class="list-2 w-list-unstyled">
+              {% for follow in following %}
+              <li>{{ follow['username'] }}</li>
+              {% endfor %}
+            </ol>
             {% else %}
-              <p>Not following anyone yet.</p>
+            <p>Not following anyone yet.</p>
             {% endif %}
           </div>
         </div>

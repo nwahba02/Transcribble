@@ -3,6 +3,15 @@
     data-wf-site="6721752f5bef5c883e4b2931" data-wf-status="1">
 
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-72RNVBZTD6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-72RNVBZTD6');
+    </script>
     <meta charset="utf-8" />
     <title>TranScribble - Read A Story</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,7 +75,8 @@
                 <div class="spacer-10"></div>
             </div>
             <div class="form-block block w-form">
-                <form id="review-form" method="POST" action="{{ url_for('leave_review', story_id=story_id) }}" class="form">
+                <form id="review-form" method="POST" action="{{ url_for('leave_review', story_id=story_id) }}"
+                    class="form">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                     <div class="form-row">
@@ -91,11 +101,11 @@
                     <!-- Flash Messages -->
                     {% with messages = get_flashed_messages(with_categories=true) %}
                     {% for category, message in messages %}
-                      {% if category == 'comment_error' %}
-                        <div class="flash-message error">{{ message }}</div>
-                      {% endif %}
+                    {% if category == 'comment_error' %}
+                    <div class="flash-message error">{{ message }}</div>
+                    {% endif %}
                     {% endfor %}
-                  {% endwith %}                  
+                    {% endwith %}
 
                     <div class="spacer-10"></div>
                     <input type="submit" class="button-read in-form w-button" value="Submit Review" />
@@ -117,34 +127,43 @@
                     <a href="{{ url_for('UserProfile', user_id=review.user_id) }}" class="review-username">
                         {{ review.username }}
                     </a>
-                    <div class="review-rating">{% for i in range(review.rating) -%}★{% endfor -%}{% for i in range(5 - review.rating) -%}☆{% endfor %}</div>
+                    <div class="review-rating">{% for i in range(review.rating) -%}★{% endfor -%}{% for i in range(5 -
+                        review.rating) -%}☆{% endfor %}</div>
                 </div>
 
                 <p class="review-comment" id="comment-text-{{ review.id }}">{{ review.comment }}</p>
 
                 {% if review.user_id == user_id %}
                 <div class="review-actions">
-                    <button class="edit-button" id="edit-btn-{{ review.id }}" onclick="startEdit('{{ review.id }}')">Edit</button>
+                    <button class="edit-button" id="edit-btn-{{ review.id }}"
+                        onclick="startEdit('{{ review.id }}')">Edit</button>
 
-                    <form id="edit-form-{{ review.id }}" class="edit-form" method="POST" action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
+                    <form id="edit-form-{{ review.id }}" class="edit-form" method="POST"
+                        action="{{ url_for('edit_review', review_id=review.id) }}" style="display: none;">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <textarea name="comment" class="styled-textarea" required>{{ review.comment }}</textarea>
                         <button type="submit" class="save-button">Save</button>
-                        <button type="button" class="delete-button cancel-button" onclick="cancelEdit('{{ review.id }}')">Cancel</button>
+                        <button type="button" class="delete-button cancel-button"
+                            onclick="cancelEdit('{{ review.id }}')">Cancel</button>
                     </form>
 
-                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}" style="display:inline;">
+                    <form method="POST" action="{{ url_for('delete_review', review_id=review.id) }}"
+                        style="display:inline;">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="delete-button" onclick="return confirm('Delete this review?')">Delete</button>
+                        <button type="submit" class="delete-button"
+                            onclick="return confirm('Delete this review?')">Delete</button>
                     </form>
                 </div>
                 {% endif %}
 
                 <!-- Reply Form -->
-                <form method="POST" action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}" class="reply-form">
+                <form method="POST"
+                    action="{{ url_for('reply_to_review', story_id=story_id, parent_review_id=review.id) }}"
+                    class="reply-form">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="reply-input-wrapper">
-                        <textarea name="comment" placeholder="Write a reply..." required class="input text-area w-input"></textarea>
+                        <textarea name="comment" placeholder="Write a reply..." required
+                            class="input text-area w-input"></textarea>
                         <button type="submit" class="button2 reply-button">Reply</button>
                     </div>
                 </form>
@@ -152,9 +171,9 @@
                 <!-- Flash Messages -->
                 {% with messages = get_flashed_messages(with_categories=true) %}
                 {% for category, message in messages %}
-                    {% if category == 'reply_error' %}
-                    <div class="flash-message error">{{ message }}</div>
-                    {% endif %}
+                {% if category == 'reply_error' %}
+                <div class="flash-message error">{{ message }}</div>
+                {% endif %}
                 {% endfor %}
                 {% endwith %}
 
@@ -174,16 +193,20 @@
                         <div class="reply-actions">
                             <button class="edit-button" onclick="startEdit('{{ reply.id }}')">Edit</button>
 
-                            <form id="edit-form-{{ reply.id }}" method="POST" action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
+                            <form id="edit-form-{{ reply.id }}" method="POST"
+                                action="{{ url_for('edit_review', review_id=reply.id) }}" style="display: none;">
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <textarea name="comment" class="styled-textarea" required>{{ reply.comment }}</textarea>
                                 <button type="submit" class="edit-button">Save</button>
-                                <button type="button" class="delete-button" onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
+                                <button type="button" class="delete-button"
+                                    onclick="cancelEdit('{{ reply.id }}')">Cancel</button>
                             </form>
 
-                            <form method="POST" action="{{ url_for('delete_review', review_id=reply.id) }}" style="display:inline;">
+                            <form method="POST" action="{{ url_for('delete_review', review_id=reply.id) }}"
+                                style="display:inline;">
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="delete-button" onclick="return confirm('Delete this reply?')">Delete</button>
+                                <button type="submit" class="delete-button"
+                                    onclick="return confirm('Delete this reply?')">Delete</button>
                             </form>
                         </div>
                         {% endif %}
@@ -201,6 +224,7 @@
     {% include 'footer.html' %}
 
     <script src="{{ url_for('static', filename='scripts/transcribble.js') }}" type="text/javascript"></script>
-    
+
 </body>
+
 </html>

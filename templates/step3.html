@@ -3,6 +3,15 @@
     data-wf-site="6721752f5bef5c883e4b2931" data-wf-status="1">
 
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-72RNVBZTD6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-72RNVBZTD6');
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TranScribble - Write A Story (3)</title>
@@ -39,12 +48,14 @@
                 <!-- AI Generated Words Section -->
                 <div class="input-wrapper">
                     <div class="input-label_top">
-                        Below are the list of words that are generated based on your selections in Step One. Be sure to include all of them before you publish your story!
+                        Below are the list of words that are generated based on your selections in Step One. Be sure to
+                        include all of them before you publish your story!
                         Use the "Check" button to keep track of how many words you've used.
                     </div>
                     <div class="spacer-10"></div>
                     <div class="input-label_top">
-                        CAUTION - Navigating away from this page might cause you to lose any progress! Click the "Save Draft" button to save your work.
+                        CAUTION - Navigating away from this page might cause you to lose any progress! Click the "Save
+                        Draft" button to save your work.
                     </div>
                     <div class="word-container">
                         <div class="column">
@@ -66,7 +77,8 @@
 
                 <!-- Story Text Area -->
                 <div class="input-wrapper">
-                    <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content" placeholder="Start writing your story here..." required>{{ content | default('') }}</textarea>
+                    <textarea id="storyInput" class="textarea w-input" maxlength="10000" name="content"
+                        placeholder="Start writing your story here..." required>{{ content | default('') }}</textarea>
                 </div>
 
                 <!-- Save Draft and Submit Story Buttons -->
@@ -79,11 +91,11 @@
 
                 <!-- Flash Messages -->
                 {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        {% for category, message in messages %}
-                            <div class="flash-message {{ category }}">{{ message }}</div>
-                        {% endfor %}
-                    {% endif %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
                 {% endwith %}
             </form>
 

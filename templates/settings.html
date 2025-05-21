@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-72RNVBZTD6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-72RNVBZTD6');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TranScribble - Account Settings</title>
@@ -19,7 +29,7 @@
           <!-- ✅ Updated Form With CSRF Token -->
           <form id="wf-form-signup" name="wf-form-signup" method="POST" action="{{ url_for('settings') }}"
             enctype="multipart/form-data" class="profile-container">
-            
+
             <!-- 🔐 CSRF Token -->
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -39,7 +49,8 @@
                 <label for="profile_picture" class="upload-label">Upload New Profile Picture:</label>
                 <label for="profile_picture" class="custom-file-label">Choose File</label>
                 <span id="file-name">No file chosen</span>
-                <input type="file" name="profile_picture" id="profile_picture" accept="image/*" class="hidden-file-input">
+                <input type="file" name="profile_picture" id="profile_picture" accept="image/*"
+                  class="hidden-file-input">
               </div>
 
               <button type="submit" class="button-user w-button">Upload</button>
@@ -47,11 +58,11 @@
             {% endif %}
 
             <!-- First Name -->
-              <div class="input-wrapper-settings">
-                <label for="First-Name" class="input-label-rte">First Name</label>
-                <input class="input w-input" maxlength="100" name="first_name" value="{{ user['first_name'] }}"
-                  placeholder="First Name" type="text" id="First-Name" required />
-              </div>
+            <div class="input-wrapper-settings">
+              <label for="First-Name" class="input-label-rte">First Name</label>
+              <input class="input w-input" maxlength="100" name="first_name" value="{{ user['first_name'] }}"
+                placeholder="First Name" type="text" id="First-Name" required />
+            </div>
 
             <div class="spacer-20"></div>
 
@@ -74,14 +85,14 @@
             <div class="spacer-20"></div>
 
             <!-- Bio -->
-           
-              <div class="input-wrapper-settings">
-                <label for="Bio" class="input-label-rte">About Me</label>
-                <textarea class="input w-input" maxlength="5000" name="bio"
-                  placeholder="Tell us about yourself..." id="Bio">{{ user['bio'] }}</textarea>
-                <div class="input-note">Write a brief description about yourself.</div>
-              </div>
-            
+
+            <div class="input-wrapper-settings">
+              <label for="Bio" class="input-label-rte">About Me</label>
+              <textarea class="input w-input" maxlength="5000" name="bio" placeholder="Tell us about yourself..."
+                id="Bio">{{ user['bio'] }}</textarea>
+              <div class="input-note">Write a brief description about yourself.</div>
+            </div>
+
 
             <div class="spacer-20"></div>
 
@@ -103,4 +114,5 @@
 </body>
 
 {% include 'footer.html' %}
+
 </html>

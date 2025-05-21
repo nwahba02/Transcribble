@@ -3592,4 +3592,13 @@ footer {
       }
   }
   
+  @media (max-width: 768px) {
+    textarea.textarea-2 {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      display: block;
+    }
+  }
   

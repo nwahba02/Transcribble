@@ -3637,4 +3637,11 @@ footer {
     }
   }
   
+  @media (max-width: 1024px) {
+    .combine-container-medium {
+      width: 92%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
   

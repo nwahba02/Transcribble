@@ -3657,7 +3657,7 @@ footer {
     background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%) !important;
   }
 }
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   html {
     background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
   }

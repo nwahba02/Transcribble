@@ -2545,25 +2545,30 @@ textarea {
 }
 
 .w-layout-hflex {
-    flex-direction: row;
-    align-items: flex-start;
-    display: flex
-}
-
-.heading {
-    object-fit: fill;
-    margin-top: 15px;
-    padding-left: 20px;
-    font-family: PT Serif, serif;
-    overflow: visible
-}
-
-.div-block-drafts {
-    margin-top: 15px;
-    margin-bottom: 15px;
-    padding-left: 15px;
-    font-family: Georgia, Times, Times New Roman, serif
-}
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .heading {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1 1 100%; /* Full width on smaller screens */
+  }
+  
+  .div-block-drafts {
+    flex: 1 1 auto;
+    min-width: 200px;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
 .button-draft {
     background-color: #7a1ea1;
@@ -2585,6 +2590,11 @@ textarea {
     padding-bottom: 8px
 }
 
+.button-draft,
+.button-2-draft {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 /* General Container for the section */
 .combine-section_faq1 {
     display: flex;

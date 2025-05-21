@@ -3601,4 +3601,30 @@ footer {
       display: block;
     }
   }
+
+  @media (max-width: 768px) {
+    .profile-container input[type="text"],
+    .profile-container textarea,
+    .profile-container select {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+      display: block;
+      margin: 0 auto 10px auto;
+    }
+  
+    .input-wrapper-settings,
+    .profile-info,
+    .form-row {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+  
+    .profile-container {
+      width: 90%;
+      margin: 0 auto;
+    }
+  }
+  
   
